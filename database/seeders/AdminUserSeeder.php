@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Models\School;
 use App\Models\District;
 use App\Models\Province;
+use App\Models\School;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -69,17 +69,25 @@ class AdminUserSeeder extends Seeder
     private function schoolScope(array $account): ?array
     {
         $name = trim((string) ($account['school_name'] ?? ''));
-        if ($name === '' || ! empty($account['district_id']) || ! empty($account['province_id']) || ! School::where('school_name', $name)->exists()) {
+        if ($name === '' || ! empty($account['district_id']) || ! empty($account['province_id'])) {
             return null;
         }
 
-        return ['role' => 'school', 'school_name' => $name, 'district_id' => null, 'province_id' => null];
+        // Match using the database's collation, then retain the canonical name
+        // used by report authorization. Names are not stable school identities:
+        // never provision when the configured name identifies multiple schools.
+        $schools = School::where('school_name', $name)->limit(2)->get();
+        if ($schools->count() !== 1) {
+            return null;
+        }
+
+        return ['role' => 'school', 'school_name' => $schools->first()->school_name, 'district_id' => null, 'province_id' => null];
     }
 
     private function districtScope(array $account): ?array
     {
         $id = filter_var($account['district_id'] ?? null, FILTER_VALIDATE_INT);
-        if (!$id || ! empty($account['school_name']) || ! empty($account['province_id']) || ! District::where('district_id', $id)->exists()) {
+        if (! $id || ! empty($account['school_name']) || ! empty($account['province_id']) || ! District::where('district_id', $id)->exists()) {
             return null;
         }
 
@@ -89,7 +97,7 @@ class AdminUserSeeder extends Seeder
     private function provinceScope(array $account): ?array
     {
         $id = filter_var($account['province_id'] ?? null, FILTER_VALIDATE_INT);
-        if (!$id || ! empty($account['school_name']) || ! empty($account['district_id']) || ! Province::where('province_id', $id)->exists()) {
+        if (! $id || ! empty($account['school_name']) || ! empty($account['district_id']) || ! Province::where('province_id', $id)->exists()) {
             return null;
         }
 
