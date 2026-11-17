@@ -176,4 +176,22 @@ SQL;
 
         return $query->whereRaw('('.$expr.') = ?', [$canonical]); // security-lint:ignore $expr is a fixed internal SQL expression; value is bound
     }
+
+    /**
+     * Limit a query to what a school admin may see: THEIR school, matched by id (names are not
+     * unique). Fails closed: a school admin with no school_id sees nothing. Other roles (and a
+     * missing user) are left alone here; they are scoped by their own province/district rules.
+     */
+    public function scopeForSchoolAdmin(Builder $query, ?User $user): Builder
+    {
+        if (! $user || $user->role !== 'school') {
+            return $query;
+        }
+
+        if (blank($user->school_id)) {
+            return $query->whereKey([]);
+        }
+
+        return $query->where($query->getModel()->getTable() . '.school_id', (int) $user->school_id);
+    }
 }

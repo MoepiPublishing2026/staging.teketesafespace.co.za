@@ -22,10 +22,7 @@ class AdminDashboardController extends Controller
 
 
       
-        if ($user && $user->role === 'school') {  
-            $reportsQuery->where('school_name', $user->school_name);
-        }
-
+        $reportsQuery->forSchoolAdmin($user);
        
         if ($year) {
             $reportsQuery->whereYear('created_at', $year);

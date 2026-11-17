@@ -23,7 +23,8 @@ class MigrateLegacyAttachments extends Command
 {
     protected $signature = 'attachments:migrate-legacy
                             {--dry-run : Report what would happen without writing or deleting anything}
-                            {--keep-originals : Migrate but leave the old public copies in place}';
+                            {--keep-originals : Migrate but leave the old public copies in place}
+                            {--backup= : Copy every original into this folder (same relative path) before it can be deleted}';
 
     protected $description = 'Move legacy publicly-served report attachments to private storage';
 
@@ -31,6 +32,7 @@ class MigrateLegacyAttachments extends Command
     {
         $dry  = (bool) $this->option('dry-run');
         $keep = (bool) $this->option('keep-originals');
+        $backup = $this->option('backup') ? (string) $this->option('backup') : null;
         $disk = Storage::disk(config('attachments.disk'));
 
         $tally = ['migrated' => 0, 'already_private' => 0, 'missing' => 0, 'blocked' => 0, 'kept_unsupported' => 0];
@@ -38,7 +40,7 @@ class MigrateLegacyAttachments extends Command
         $this->info($dry ? 'DRY RUN - nothing will be changed.' : 'Migrating legacy attachments...');
 
         Report::whereNotNull('image_path')->where('image_path', '!=', '')
-            ->chunkById(100, function ($reports) use ($store, $disk, $dry, $keep, &$tally) {
+            ->chunkById(100, function ($reports) use ($store, $disk, $dry, $keep, $backup, &$tally) {
                 foreach ($reports as $report) {
                     $entries = $this->entries($report->image_path);
                     $result  = [];
@@ -92,6 +94,24 @@ class MigrateLegacyAttachments extends Command
                             $this->warn("  report {$report->id}: {$clean} is not an allowed type; kept, but download-only");
                         }
 
+                        // Never trust the write. The private copy must read back, and (if asked) the
+                        // original must be safely backed up, before anything may be deleted.
+                        if (! $this->isReadable($disk, $new)) {
+                            $this->error("  report {$report->id}: private copy of {$clean} is not readable - original kept");
+                            $disk->delete($new);
+                            $result[] = $entry;
+                            $tally['blocked']++;
+                            continue;
+                        }
+
+                        if ($backup !== null && ! $this->backUp($backup, $clean, $sources[0])) {
+                            $this->error("  report {$report->id}: could not back up {$clean} to {$backup} - original kept");
+                            $disk->delete($new);
+                            $result[] = $entry;
+                            $tally['blocked']++;
+                            continue;
+                        }
+
                         $result[] = $new;
                         $delete   = array_merge($delete, $sources);
                         $changed  = true;
@@ -99,10 +119,12 @@ class MigrateLegacyAttachments extends Command
                     }
 
                     if ($changed && ! $dry) {
-                        // Query builder on purpose: don't bump updated_at on the report.
-                        DB::table('reports')->where('id', $report->id)->update(['image_path' => json_encode($result)]);
+                       // Query builder on purpose: don't bump updated_at on the report.
+                        $saved = DB::table('reports')->where('id', $report->id)->update(['image_path' => json_encode($result)]);
 
-                        if (! $keep) {
+                        if ($saved !== 1) {
+                            $this->error("  report {$report->id}: database row was not updated - originals kept");
+                        } elseif (! $keep) {
                             foreach ($delete as $old) {
                                 @unlink($old);
                             }
@@ -119,6 +141,37 @@ class MigrateLegacyAttachments extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    /** True when the file is on the private disk and its first byte can be read back. */
+    private function isReadable($disk, string $path): bool
+    {
+        try {
+            $stream = $disk->readStream($path);
+        } catch (\Throwable) {
+            return false;
+        }
+
+        if (! is_resource($stream)) {
+            return false;
+        }
+
+        $first = fread($stream, 1);
+        fclose($stream);
+
+        return $first !== false && $first !== '';
+    }
+
+    /** Copy an original into the backup folder (same relative path) and confirm the copy matches. */
+    private function backUp(string $dir, string $relative, string $source): bool
+    {
+        $target = rtrim($dir, '/\\') . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
+
+        if (! is_dir(dirname($target)) && ! @mkdir(dirname($target), 0700, true) && ! is_dir(dirname($target))) {
+            return false;
+        }
+
+        return @copy($source, $target) && hash_file('sha256', $target) === hash_file('sha256', $source);
     }
 
     /** image_path is normally a JSON list; tolerate a legacy bare string. */

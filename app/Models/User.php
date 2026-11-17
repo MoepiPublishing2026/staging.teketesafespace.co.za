@@ -119,9 +119,8 @@ class User extends Authenticatable
             return true;
         }
 
-        return strcasecmp(
-            trim((string) $report->school_name),
-            trim((string) $this->school_name)
-        ) === 0;
+        return filled($this->school_id)
+            && filled($report->school_id)
+            && (int) $this->school_id === (int) $report->school_id;
     }
 }

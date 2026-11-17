@@ -100,7 +100,7 @@ class AdminHome extends Component
 
         $query = Report::selectRaw('abuse_types.type_name as abuse_name, COUNT(reports.id) as count')
             ->join('abuse_types', 'reports.abuse_type_id', '=', 'abuse_types.id')
-            ->when($schoolName, fn($q) => $q->where('reports.school_name', $schoolName))
+            ->forSchoolAdmin(Auth::user())
             ->whereYear('reports.created_at', $this->selectedYear);
 
         // Age filter
@@ -161,7 +161,7 @@ class AdminHome extends Component
         $schoolName = Auth::check() ? Auth::user()->school_name : null;
 
         $query = Report::with(['abuseType', 'subtype'])
-            ->when($schoolName, fn($q) => $q->where('school_name', $schoolName))
+            ->forSchoolAdmin(Auth::user())
             ->whereYear('created_at', $this->selectedYear);
 
         // Apply all active filters
@@ -198,7 +198,7 @@ class AdminHome extends Component
 
         // Total Reports by Status with filters applied
         $statusQuery = Report::select('status', DB::raw('count(*) as total'))
-            ->when($schoolName, fn($q) => $q->where('school_name', $schoolName))
+            ->forSchoolAdmin(Auth::user())
             ->whereYear('created_at', $this->selectedYear);
 
         
@@ -276,7 +276,7 @@ class AdminHome extends Component
         $schoolName = Auth::check() ? Auth::user()->school_name : null;
 
         // Distinct Grades
-        $grades = Report::when($schoolName, fn($q) => $q->where('school_name', $schoolName))
+        $grades = Report::forSchoolAdmin(Auth::user())
             ->whereYear('created_at', $this->selectedYear)
             ->distinct('grade')
             ->whereNotNull('grade')
@@ -293,7 +293,7 @@ class AdminHome extends Component
 
 
         // Distinct Ages grouped into categories
-        $ages = Report::when($schoolName, fn($q) => $q->where('school_name', $schoolName))
+        $ages = Report::forSchoolAdmin(Auth::user())
             ->whereYear('created_at', $this->selectedYear)
             ->distinct('age')
             ->whereNotNull('age')
@@ -332,7 +332,7 @@ class AdminHome extends Component
             Log::info("Filtering counts by School: '{$schoolName}' and Year: {$this->selectedYear}");
 
         $baseQuery = Report::query()
-            ->when($schoolName, fn($q) => $q->where('school_name', $schoolName))
+            ->forSchoolAdmin(Auth::user())
             ->whereYear('created_at', $this->selectedYear);
 
         $reports = $baseQuery->get();
@@ -423,7 +423,7 @@ class AdminHome extends Component
     $currentYear = $this->selectedYear ?? now()->year;
     $query = Report::query()
      ->select(DB::raw('MONTH(created_at) as month'), DB::raw('COUNT(id) as count'))
-      ->when($schoolName, fn($q) => $q->where('school_name', $schoolName))
+      ->forSchoolAdmin(Auth::user())
       ->whereYear('created_at', $currentYear);
       if ($this->selectedAge !== null) {
         if ($this->selectedAge === '<=10') {
@@ -469,16 +469,16 @@ class AdminHome extends Component
         $schoolName = Auth::check() ? Auth::user()->school_name : null;
 
         $baseQuery = Report::query()
-            ->when($schoolName, fn($q) => $q->where('school_name', $schoolName))
+            ->forSchoolAdmin(Auth::user())
             ->whereYear('created_at', $this->selectedYear);
 
-        $this->escalatedCount = Report::where('status', 'escalated')->where('school_name', $schoolName)->count();
-        $this->falseCount = Report::where('status', 'false')->where('school_name', $schoolName)->count();
-        $this->inProcessCount = Report::where('status', 'in-process')->where('school_name', $schoolName)->count();
-        $this->pendingCount = Report::where('status', 'pending')->where('school_name', $schoolName)->count();
-        $this->unresolvedCount = Report::where('status', 'unresolved')->where('school_name', $schoolName)->count();
-        $this->resolvedCount = Report::where('status', 'resolved')->where('school_name', $schoolName)->count();
-        $this->totalCount = Report::where('school_name', $schoolName)->count();
+        $this->escalatedCount = Report::forSchoolAdmin(Auth::user())->where('status', 'escalated')->count();
+        $this->falseCount = Report::forSchoolAdmin(Auth::user())->where('status', 'false')->count();
+        $this->inProcessCount = Report::forSchoolAdmin(Auth::user())->where('status', 'in-process')->count();
+        $this->pendingCount = Report::forSchoolAdmin(Auth::user())->where('status', 'pending')->count();
+        $this->unresolvedCount = Report::forSchoolAdmin(Auth::user())->where('status', 'unresolved')->count();
+        $this->resolvedCount = Report::forSchoolAdmin(Auth::user())->where('status', 'resolved')->count();
+        $this->totalCount = Report::forSchoolAdmin(Auth::user())->count();
     }
     
  protected function fetchAnonymityCounts()
@@ -486,7 +486,7 @@ class AdminHome extends Component
     $schoolName = Auth::check() ? Auth::user()->school_name : null;
 
     $baseQuery = Report::query()
-        ->when($schoolName, fn($q) => $q->where('school_name', $schoolName))
+        ->forSchoolAdmin(Auth::user())
         ->whereYear('created_at', $this->selectedYear);
 
     // Filter by Age/Grade if selected (matching fetchAbuseTypeData logic)

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 class TurnstileVerifier
@@ -28,6 +29,16 @@ class TurnstileVerifier
         if (! $response->successful() || ! is_array($result) || ($result['success'] ?? null) !== true
             || ! in_array($result['hostname'] ?? null, $config['hostnames'], true)
             || ($result['action'] ?? null) !== $action) {
+            // Diagnostics only: never log the token or secret.
+            Log::notice('Turnstile verification rejected', [
+                'expected_action' => $action,
+                'action' => is_array($result) ? ($result['action'] ?? null) : null,
+                'success' => is_array($result) ? ($result['success'] ?? null) : null,
+                'error_codes' => is_array($result) ? ($result['error-codes'] ?? []) : [],
+                'hostname' => is_array($result) ? ($result['hostname'] ?? null) : null,
+                'hostname_allowed' => is_array($result) && in_array($result['hostname'] ?? null, $config['hostnames'], true),
+                'http_status' => $response->status(),
+            ]);
             $this->reject();
         }
     }
