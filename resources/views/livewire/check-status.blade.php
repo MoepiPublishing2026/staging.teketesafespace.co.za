@@ -122,12 +122,17 @@
             <div x-data="{
                 show: false,
                 message: '',
+                hideTimer: null,
                 hideMessage() {
-                    setTimeout(() => {
+                    clearTimeout(this.hideTimer);
+                    this.hideTimer = setTimeout(() => {
                         this.show = false;
                     }, 5000);
+                },
+                destroy() {
+                    clearTimeout(this.hideTimer);
                 }
-            }" x-show="show" x-transition:enter="transition ease-out duration-300"
+            }" x-show="$data.show" x-transition:enter="transition ease-out duration-300"
                 x-transition:enter-start="opacity-0 translate-y-[-10px]"
                 x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150"
                 x-transition:leave-start="opacity-100 translate-y-0"
@@ -145,7 +150,7 @@
                                 d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
                                 clip-rule="evenodd" />
                         </svg>
-                        <span class="font-medium text-sm" x-text="message"></span>
+                        <span class="font-medium text-sm" x-text="$data.message ?? ''"></span>
                     </div>
                     <button @click="show = false" class="text-green-700 hover:text-green-900 focus:outline-none">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

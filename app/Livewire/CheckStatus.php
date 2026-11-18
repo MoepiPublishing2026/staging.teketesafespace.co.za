@@ -42,12 +42,18 @@ class CheckStatus extends Component
     public function updatedCaseNumber()
     {
         $this->caseNumber = strtoupper(trim($this->caseNumber, " "));
+
+        if (($this->reportData['case_number'] ?? $this->caseNumber) !== $this->caseNumber) {
+            $this->reportData = [];
+            $this->message = '';
+        }
     }
 
     public function checkStatus()
     {
-        $this->validate();
         $this->reportData = [];
+        $this->message = '';
+        $this->validate();
         $this->turnstileToken = '';
         $this->captchaPassed = false;
         $this->resetErrorBag('turnstileToken');
