@@ -160,6 +160,11 @@
             <div class="check-card w-full border-2 sm:border-4 border-[#c7da30] rounded-2xl p-4 sm:p-8 bg-white">
 
                 <form wire:submit.prevent="checkStatus" class="check-form space-y-4 w-full">
+                    @if (!$showCaptcha)
+                        <div wire:loading.flex wire:target="checkStatus" class="fixed inset-0 z-[300] items-center justify-center bg-black/60 p-4" role="status">
+                            <div class="rounded-xl bg-white px-6 py-5 font-semibold text-gray-800 shadow-xl">Preparing security check…</div>
+                        </div>
+                    @endif
                     <div>
                         <input type="text" id="caseNumber" wire:model.live="caseNumber" placeholder="Case Number"
                             class="w-full py-4 px-4 rounded-xl border-4 border-[#c7da30] focus:outline-none text-sm font-[Montserrat]"
@@ -181,13 +186,24 @@
                         @enderror
                     </div>
 
-                    <x-report-turnstile action="check_status" />
-
                     <button type="submit" wire:loading.attr="disabled" wire:target="checkStatus"
     class="w-full py-4 px-4 border-2 sm:border-4 border-[#c7da30] rounded-full text-[#38b6ff] hover:opacity-90 transition font-[Montserrat] text-lg">
     <span wire:loading.remove wire:target="checkStatus">Search</span>
     <span wire:loading wire:target="checkStatus">Searching...</span>
 </button>
+
+                    @if ($showCaptcha)
+                        <div class="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="check-status-captcha-title">
+                            <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+                                <h2 id="check-status-captcha-title" class="text-xl font-bold text-gray-900">Security check</h2>
+                                <p class="mt-2 text-sm text-gray-600">Complete the security check to view your case status.</p>
+                               
+                                <div class="mt-5" wire:key="check-status-turnstile">
+                                    <x-report-turnstile action="check_status" auto-submit verify-method="verifyTurnstile" />
+                                </div>
+                            </div>
+                        </div>
+                    @endif
 
                 </form>
 

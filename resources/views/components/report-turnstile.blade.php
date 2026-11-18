@@ -1,6 +1,6 @@
-@props(['action' => 'report_submit'])
+@props(['action' => 'report_submit', 'autoSubmit' => false, 'verifyMethod' => ''])
 <div class="mt-7 text-center" wire:key="report-turnstile" x-data="reportTurnstile($wire, $el)"
-     data-sitekey="{{ config('turnstile.site_key') }}" data-action="{{ $action }}"
+     data-sitekey="{{ config('turnstile.site_key') }}" data-action="{{ $action }}" data-auto-submit="{{ $autoSubmit ? 'true' : 'false' }}" data-verify-method="{{ $verifyMethod }}"
      @report-verification-reset.window="reset()" @resize.window.debounce.200ms="resize()">
     <p class="text-sm mb-2">Human verification</p>
     @if (config('turnstile.site_key'))

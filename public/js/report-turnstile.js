@@ -53,7 +53,16 @@ window.reportTurnstile = function (wire, root) {
                 this.size = root.clientWidth < 300 ? 'compact' : 'flexible';
                 this.widget = provider.render(challenge, {
                     sitekey, action, size: this.size,
-                    callback: token => { if (this.disposed) return; this.failed = false; wire.set('turnstileToken', token, false); },
+                    callback: async token => {
+                        if (this.disposed) return;
+                        this.failed = false;
+                        if (root.dataset.autoSubmit === 'true') {
+                            const method = root.dataset.verifyMethod || 'checkStatus';
+                            await wire.call(method, token);
+                        } else {
+                            await wire.set('turnstileToken', token, false);
+                        }
+                    },
                     'expired-callback': () => this.reset(),
                     'timeout-callback': () => this.reset(),
                     'error-callback': () => { if (this.disposed) return; wire.set('turnstileToken', '', false); this.failed = true; },

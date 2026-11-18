@@ -19,6 +19,7 @@ class CheckStatus extends Component
     #[Locked] public array $reportData = []; //stops clients tampering with id/status
     public $message = '';
     public $turnstileToken = '';
+    public bool $showCaptcha = false;
 
     protected $rules = [
         'caseNumber' => ['required', 'string', 'max:40', 'regex:/^[A-Za-z0-9-]{3,40}$/D'],
@@ -43,8 +44,10 @@ class CheckStatus extends Component
         $this->validate();
 
         if (blank($this->turnstileToken)) {
-            $this->addError('turnstileToken', 'Please complete the verification and try again.');
             $this->reportData = [];
+            $this->showCaptcha = true;
+            $this->resetErrorBag('turnstileToken');
+            $this->dispatch('check-status-turnstile-open');
             return;
         }
 
@@ -63,6 +66,8 @@ class CheckStatus extends Component
             $this->reportData = [];
             return;
         }
+
+        $this->showCaptcha = false;
 
         $report = Report::with(['abuseType', 'subtype'])
             ->where('case_number', trim($this->caseNumber, " "))
@@ -99,6 +104,12 @@ class CheckStatus extends Component
         ];
 
         $this->message = '';
+    }
+
+    public function verifyTurnstile(string $token): void
+    {
+        $this->turnstileToken = $token;
+        $this->checkStatus();
     }
 
     //CAPTCHA verification using Cloudflare Turnstile
