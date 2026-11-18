@@ -392,10 +392,10 @@
                     </div>
 
                     <nav class="mt-8 px-6 space-y-2 pb-8 text-[17px]">
-                        <a href="{{ route('landing-page') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Home</a>
-                        <a href="{{ route('about-us') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">About Us</a>
+                       <a href="{{ route('landing-page') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('landing-page') ? 'font-bold' : '' }}">Home</a>
+                        <a href="{{ route('about-us') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('about-us') ? 'font-bold' : '' }}">About Us</a>
                         <a href="{{ $workshopBookingUrl }}/workshops" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Workshops</a>
-                        <a href="{{ route('contact-us') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Contact Us</a>
+                        <a href="{{ route('contact-us') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('contact-us') ? 'font-bold' : '' }}">Contact Us</a>
                     </nav>
                 </div>
             </div>

@@ -101,17 +101,17 @@
               <a href="javascript:void(0);"
        onclick="window.history.back(); toggleMobileMenu();"class="block py-3 text-[#38b6ff]"> Back</a>
 
-            <a href="{{ route('landing-page') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Home</a>
-            <a href="{{ route('about-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">About Us</a>
+            <a href="{{ route('landing-page') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('landing-page') ? 'font-bold' : '' }}">Home</a>
+            <a href="{{ route('about-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('about-us') ? 'font-bold' : '' }}">About Us</a>
             <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Workshops</a>
-           <a href="{{ route('contact-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Contact Us</a>
+           <a href="{{ route('contact-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('contact-us') ? 'font-bold' : '' }}">Contact Us</a>
 
         </nav>
     </div>
 </div>
 
     <!-- ================= MAIN CONTENT ================= -->
-    <div class="check-main flex-1 pt-[120px] pb-16 px-4 sm:px-6">
+    <div class="check-main flex flex-col flex-1 pt-[120px] px-4 sm:px-6">
 
         <h1 class="text-2xl sm:text-3xl font-bold text-center uppercase mb-8 tracking-wider font-[Montserrat]">TRACK
             STATUS</h1>
@@ -447,7 +447,7 @@
             flex: 1 1 auto;
             min-height: 0;
             padding-top: 4px !important;
-            padding-bottom: 8px !important;
+            padding-bottom: 0 !important;
         }
 
         .check-main > h1 {
@@ -494,6 +494,32 @@
         #check-status-footer-container footer {
             padding-top: 12px !important;
             padding-bottom: 12px !important;
+        }
+    }
+
+    /* Sit the footer on the bottom edge. Extra space stays above it,
+       and the bar itself keeps its height. */
+    .check-page .check-main {
+        padding-bottom: 0;
+    }
+
+    .check-page .check-stack {
+        margin-bottom: 24px;
+    }
+
+    .check-page footer {
+        margin-top: auto;
+        flex-shrink: 0;
+        width: calc(100% + 2rem);
+        margin-left: -1rem;
+        margin-right: -1rem;
+    }
+
+    @media (min-width: 640px) {
+        .check-page footer {
+            width: calc(100% + 3rem);
+            margin-left: -1.5rem;
+            margin-right: -1.5rem;
         }
     }
 
