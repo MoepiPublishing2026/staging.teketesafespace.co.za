@@ -216,24 +216,142 @@ button:hover, button:focus {
 }
 
 h1 {
-    margin: 0 0 0.5rem;
-   font-weight: 900 !important;
-  font-size: 32px  !important;
-   font-family: 'Montserrat', sans-serif !important;
-    letter-spacing: 0.03em;
-    text-transform: uppercase !important;
-  color: #545454 !important;
-    text-align: center;
+    Font-family: Montserrat;
+    Font-weight: Bold;
+    font-size: 26px;
+    Width: 688.1px;
+    Height: 76.1px;
+    X: 276.9px;
+    Y: 52.1px;
+    text-align: left;
 }
+
 h2 {
-  color: #38b6ff !important;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 900;
+  color: #080808 !important;
+  font-family: 'Montserrat';
+  font-weight: bold;
 }
+
+.school-name{
+    color: #c9db41ff;
+}
+
 .subtitle {
-    margin-bottom: 2rem;
     color: #5f6b7b;
+    Font-family: Montserrat;
+    Font-weight: Regular;
+    font-size: 14px;
+    Width: 484px;
+    Height: 22.3px;
+    X: 281.5px;
+    Y: 159.7px;
+    text-align: left;
 }
+
+.filter-logo{
+    height: 16px;
+    margin-bottom: -2px !important;
+    justify-content: space-between;
+}
+
+.btn-logo{
+    height: 14px;
+    margin-left: -1px !important;
+    margin-bottom: -2px !important;
+    justify-content: space-between;
+}
+
+.ano-logo, .iden-logo, .tort-logo, .trt-logo{
+    height: 48px;
+    width: 48px;
+    background-color: #38b6ff !important;
+    border-radius: 70%;
+    object-fit: contain;
+    padding: 5px; /* Padding inside the white circle for the icon */
+    flex-shrink: 0;
+}
+
+.trts-logo{
+    height: 40px;
+    width: 40px;
+    /*background-color: #ffca38 !important;*/
+    justify-content: space-between;
+    margin-bottom: -13px !important;
+    border-radius: 70%;
+    object-fit: contain;
+    padding: 5px; /* Padding inside the white circle for the icon */
+    flex-shrink: 0;
+}
+
+.sb-logo{
+    height: 45px;
+    width: 45px;
+    /*background-color: #ffca38 !important;*/
+    justify-content: space-between;
+    margin-bottom: -15px !important;
+    border-radius: 70%;
+    object-fit: contain;
+    /*padding: 5px;  Padding inside the white circle for the icon */
+    flex-shrink: 0;
+}
+
+.AI-logo{
+    height: 55px;
+    width: 55px;
+    /*background-color: #ffca38 !important;*/
+    justify-content: space-between;
+    margin-bottom: -17px !important;
+    border-radius: 70%;
+    object-fit: contain;
+    /*padding: 5px;  Padding inside the white circle for the icon */
+    flex-shrink: 0;
+}
+
+.extras-row .metric-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 96px;
+    padding: 12px 16px;
+}
+
+.extras-row .metric-card img {
+    width: 45px;
+    height: 45px;
+    flex: 0 0 48px;
+    object-fit: contain;
+}
+
+.extras-row .metric-card .card-title {
+    flex: 1 1 auto;
+    min-height: 0;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 13px !important;
+    line-height: 1.25;
+}
+
+.extras-row .metric-card .card-value {
+    flex: 0 0 auto;
+    font-size: 45px;
+    line-height: 4;
+}
+
+.tr-logo, .ar-logo, .f-logo, .ur-logo, .c-logo, .u-logo, .fr-logo{
+    border-radius: 70%;
+    object-fit: contain;
+    height: 30px;
+    width: 30px;
+    background-color: #ffffff !important;
+    padding: 5px; /* Padding inside the white circle for the icon */
+    flex-shrink: 0;
+}
+
+/*.tr-logo{
+    color: #38b6ff !important;
+}*/
 
 .metrics-row, .extras-row {
     display: flex;
@@ -265,22 +383,22 @@ h2 {
 }
 
 .metric-card .card-value {
-   font-weight: 800 !important;
-  font-size: 30px !important;
-  color: inherit !important;
-  font-family: 'Montserrat', sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 22px !important;
+    color: inherit !important;
+    font-family: 'Montserrat'!important;
     display: flex;
     justify-content: center;
     align-items: center;
     flex: 1;
-    line-height: 1;
+    line-height: 1.1;
 }
 
 .card-title {
-  font-weight: 900 !important;
-  font-size: 14px !important;
-  font-family: 'Montserrat', sans-serif !important;
-    margin-bottom: 0;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    font-family: 'Montserrat' !important;
+    margin-bottom: 04px;
     color: inherit;
     min-height: 32px;
     display: flex;
@@ -292,37 +410,50 @@ h2 {
 /* Colored status cards */
 .metrics-row > .metric-card.status-total {
     background-color: #38b6ff;
-    color: white;
 }
 
 .metrics-row > .metric-card.status-awaiting {
-    background-color: #fcb825;
-    color: white;
+    background-color: #c9db41ff;
 }
 
 .metrics-row > .metric-card.status-forwarded {
     background-color: #64d58f;
-    color: white;
 }
 
 .metrics-row > .metric-card.status-review {
     background-color: #9b57cc;
-    color: white;
 }
 
 .metrics-row > .metric-card.status-closed {
     background-color: #81acef;
-    color: white;
 }
 
 .metrics-row > .metric-card.status-unresolved {
     background-color: #99c4d3;
-    color: white;
 }
 
 .metrics-row > .metric-card.status-false {
     background-color: #ff66c4;
+}
+
+.metrics-row > .metric-card.status-total,
+.metrics-row > .metric-card.status-awaiting,
+.metrics-row > .metric-card.status-forwarded,
+.metrics-row > .metric-card.status-review,
+.metrics-row > .metric-card.status-closed,
+.metrics-row > .metric-card.status-unresolved,
+.metrics-row > .metric-card.status-false{
     color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 150px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(56, 182, 255, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Extras cards with white background, box shadow, and border matching Filter section */
@@ -330,9 +461,9 @@ h2 {
     background: white;
     color: #1f2933;
     cursor: default;
-    font-family: 'Montserrat', sans-serif;
-    box-shadow: 0 4px 8px rgba(199, 218, 48, 0.2);
-    border: 2px solid var(--sidebar-border);
+    font-family: 'Montserrat';
+    border-left: 2px solid #38b6ff;
+    border-bottom: 2px solid #38b6ff;
 }
 
 .metric-card.extras-anonymous .card-value,
@@ -343,7 +474,7 @@ h2 {
     font-weight: 800;
     margin-bottom: 0.17rem;
     color: #38b6ff !important;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Montserrat';
     line-height: 1;
 }
 
@@ -372,7 +503,7 @@ h2 {
 
 /* Filters panel */
 section[aria-label="Filters"] {
-    border: 2px solid var(--sidebar-border);
+    border-left: 2px solid var(--sidebar-border);
     padding: 1rem 1.5rem;
     border-radius: 1rem;
     margin-bottom: 1.5rem;
@@ -385,11 +516,9 @@ form.filters {
     align-items: flex-end;
 }
 
-form.filters select,
-form.filters input[type="date"],
+
 form.filters input[type="number"],
-form.filters input[type="text"],
-form.filters button {
+form.filters input[type="text"] {
     padding: 0.65rem 0.85rem;
     border-radius: 0.75rem;
     border: 2px solid #c9db41ff;
@@ -398,6 +527,39 @@ form.filters button {
     min-width: 160px;
     box-shadow: inset 0 1px 3px rgba(92, 120, 88, 0.08);
     cursor: pointer;
+}
+
+form.filters select,
+form.filters input[type="date"]{
+    border-radius: 0.5rem;
+    border: 4px solid rgb(145, 145, 145);
+    background: white;
+    Font-family: 'Montserrat';
+    Font-weight: 'Regular';
+    font-size: 11px;
+    Width: 150px;
+    Height: 27px;
+    padding: 0 6px;
+    outline: none;
+}
+
+/* 2. Style the dropdown options */
+form.filters select option {
+    background-color: #ffffff;
+    border-radius: 0.5rem !important;
+    border: 4px solid rgb(145, 145, 145) !important;
+    color: #4b5563; /* Muted grey text by default */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    padding: 10px 14px;
+}
+
+/* 3. Style selected or active option to match your blue highlight & underline look */
+form.filters select option:checked,
+form.filters select option:hover {
+    background-color: #ffffff !important;
+    color: #38b6ff !important; /* Bright blue text matching your image */
+    font-weight: 700;
 }
 
 form.filters label {
@@ -414,11 +576,11 @@ form.filters label input[type="date"] {
     margin: 0;
 }
 
-form.filters button {
+/*form.filters button {
     background: linear-gradient(90deg, var(--green) 0%, var(--green-light) 100%);
     border: none;
     color: white;
-}
+}*/
 
 .filter-chips {
     display: flex;
@@ -517,17 +679,23 @@ canvas {
 }
 
 .filters button#refreshBtn {
-    
-    color: white;
-    border: none;
-    padding: 0.65rem 0.85rem;
-    border-radius: 0.75rem;
-    font-weight: 600;
     cursor: pointer;
     margin-left: 0.5rem;
     transition: background-color 0.2s;
+    font-family: 'Montserrat' !important;
+    font-weight: 100 !important;
+    background: #38b6ff !important;
+    color: white !important;
+    font-size: 13px !important;
+    text-align: center !important;
+    border: none !important;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+    Width: 150px;
+    Height: 27px;
+    X: 350.9px;
+    Y: 351.8px;
 }
-
 
 /* Responsive sidebar and elements */
 /* Tablet breakpoint (768px - 1024px) */
@@ -589,10 +757,7 @@ canvas {
         box-shadow: none;
         border: 0;
     }
-    /* Title alignment: padding comes from .dashboard-scroll in school-admin-mobile.css */
-    h1, .subtitle {
-        text-align: left;
-    }
+    
     .charts-grid {
         grid-template-columns: 1fr;
     }
@@ -632,10 +797,6 @@ canvas {
     .chart-container {
         height: 200px !important;
         padding: 5px;
-    }
-    
-    h1 {
-        font-size: 16px;
     }
     
     .topbar {
@@ -687,21 +848,19 @@ canvas {
 
         
         <!-- Scrollable dashboard content -->
-        <div class="dashboard-scroll" id="main-content">
-           <h1>
- Tekete SafeSpace School Admin Dashboard - 
-  <span class="school-name">{{ $school->school_name }}</span>
-</h1>
-
-            <p class="subtitle">School case intelligence and live report monitoring.</p>
+<div class="dashboard-scroll" id="main-content">
+    <h1>
+        Tekete SafeSpace School Admin </br> Dashboard - <span class="school-name">{{ $school->school_name }}</span>
+    </h1>
+    <p class="subtitle">School case intelligence and live report monitoring.</p>
             
            <!-- Filters panel with 'Refresh Table' button and silver line -->
 <section class="panel" aria-label="Filters">
-    <h2>Filters</h2>
+    <h2><img src="{{ asset('images/2.png') }}" alt="reports" class="filter-logo">Filters</h2>
     <hr class="filter-separator"/>
     <form method="GET" action="{{ url()->current() }}" class="filters" id="filtersForm">
        <select name="abuse_type" onchange="this.form.submit()">
-            <option value="">Any Reports Type</option>
+            <option class="styled-dropdown" value="">Reports Type</option>
             @foreach ($abuseTypes->sortBy('type_name') as $type)
                 <option value="{{ $type->id }}" {{ $abuseTypeFilter == $type->id ? 'selected' : '' }}>
                     {{ $type->type_name }}
@@ -709,7 +868,7 @@ canvas {
             @endforeach
         </select>
         <select name="age_range" id="ageSelect" onchange="syncGradeFromAge(this.value); this.form.submit();">
-            <option value="">Any Age</option>
+            <option class="styled-dropdown" value="">Age</option>
             @foreach ($ageOptions as $ageOption)
                 <option value="{{ $ageOption }}" {{ (string) $ageRange === (string) $ageOption ? 'selected' : '' }}>
                     {{ $ageOption }}
@@ -717,22 +876,22 @@ canvas {
             @endforeach
         </select>
         <select name="grade" id="gradeSelect" onchange="this.form.submit()">
-            <option value="">Any Grade</option>
+            <option class="styled-dropdown" value="">Grade</option>
             @foreach ($applicableGrades as $gradeOption)
                 <option value="{{ $gradeOption }}" {{ (string) $gradeFilter === (string) $gradeOption ? 'selected' : '' }}>
                     {{ $gradeOption }}
                 </option>
             @endforeach
         </select>
-        <label>
+        <label class="date-filter-label">
             From
-            <input type="date" name="date_from" value="{{ $fromDate }}" onchange="this.form.submit()">
+            <input type="date" name="date_from" value="{{ $fromDate }}" class="styled-input" onchange="this.form.submit()">
         </label>
-        <label>
+        <label class="date-filter-label">
             To
-            <input type="date" name="date_to" value="{{ $toDate }}" onchange="this.form.submit()">
+            <input type="date" name="date_to" value="{{ $toDate }}" class="styled-input" onchange="this.form.submit()">
         </label>
-        <button type="button" id="refreshBtn">Refresh Table</button>
+        </br><button id="refreshBtn"><img src="{{ asset('images/14.png') }}" alt="reports" class="btn-logo">Refresh Table</button>
     </form>
 
     <script>
@@ -806,51 +965,50 @@ canvas {
             
             <!-- Metrics Cards (Clickable, themed, open modal, auto-active) -->
             <section class="metrics-row" aria-label="Headline metrics">
-                <div class="metric-card status-total" onclick="activateCard(this, 'total')">
+                <div class="metric-card status-total" onclick="activateCard(this, 'total')"><img src="{{ asset('images/15.png') }}" alt="reports" class="tr-logo">
                     <span class="card-title">Total Reports</span>
                     <div class="card-value">{{ number_format($summaryCounts['total'] ?? 0) }}</div>
                 </div>
-                <div class="metric-card status-awaiting" onclick="activateCard(this, 'awaiting-resolution')">
+                <div class="metric-card status-awaiting" onclick="activateCard(this, 'awaiting-resolution')"><img src="{{ asset('images/8.png') }}" alt="reports" class="ar-logo">
                     <span class="card-title">Awaiting Resolution</span>
                     <div class="card-value">{{ number_format($summaryCounts['statuses']['awaiting-resolution'] ?? 0) }}</div>
                 </div>
-                <div class="metric-card status-forwarded" onclick="activateCard(this, 'forwarded')">
+                <div class="metric-card status-forwarded" onclick="activateCard(this, 'forwarded')"><img src="{{ asset('images/9.png') }}" alt="reports" class="f-logo">
                     <span class="card-title">Forwarded</span>
                     <div class="card-value">{{ number_format($summaryCounts['statuses']['forwarded'] ?? 0) }}</div>
                 </div>
-                <div class="metric-card status-review" onclick="activateCard(this, 'under-review')">
+                <div class="metric-card status-review" onclick="activateCard(this, 'under-review')"><img src="{{ asset('images/10.png') }}" alt="reports" class="ur-logo">
                     <span class="card-title">Under Review</span>
                     <div class="card-value">{{ number_format($summaryCounts['statuses']['under-review'] ?? 0) }}</div>
                 </div>
-                <div class="metric-card status-closed" onclick="activateCard(this, 'closed')">
+                <div class="metric-card status-closed" onclick="activateCard(this, 'closed')"><img src="{{ asset('images/11.png') }}" alt="reports" class="c-logo">
                     <span class="card-title">Closed</span>
                     <div class="card-value">{{ number_format($summaryCounts['statuses']['closed'] ?? 0) }}</div>
                 </div>
-                <div class="metric-card status-unresolved" onclick="activateCard(this, 'unresolved')">
+                <div class="metric-card status-unresolved" onclick="activateCard(this, 'unresolved')"><img src="{{ asset('images/12.png') }}" alt="reports" class="u-logo">
                     <span class="card-title">Unresolved</span>
                     <div class="card-value">{{ number_format($summaryCounts['statuses']['unresolved'] ?? 0) }}</div>
                 </div>
-                <div class="metric-card status-false" onclick="activateCard(this, 'false-report')">
+                <div class="metric-card status-false" onclick="activateCard(this, 'false-report')"><img src="{{ asset('images/13.png') }}" alt="reports" class="fr-logo">
                     <span class="card-title">False-Report</span>
                     <div class="card-value">{{ number_format($summaryCounts['statuses']['false-report'] ?? 0) }}</div>
                 </div>
             </section>
             <section class="extras-row" aria-label="Extra metrics">
-                <div class="metric-card extras-anonymous" onclick="openExtrasModal('anonymous')">
+                <div class="metric-card extras-anonymous" onclick="openExtrasModal('anonymous')"><img src="{{ asset('images/15.png') }}" alt="reports" class="ano-logo">
                     <span class="card-title">Anonymous</span>
                     <div class="card-value">{{ number_format($anonymousCounts['anonymous'] ?? 0) }}</div>
                 </div>
-                <div class="metric-card extras-identified" onclick="openExtrasModal('identified')">
+                <div class="metric-card extras-identified" onclick="openExtrasModal('identified')"><img src="{{ asset('images/16.png') }}" alt="reports" class="iden-logo">
                     <span class="card-title">Identified</span>
                     <div class="card-value">{{ number_format($anonymousCounts['identified'] ?? 0) }}</div>
                 </div>
-                <div class="metric-card extras-abuse" onclick="openExtrasModal('abuse-types')">
+                <div class="metric-card extras-abuse" onclick="openExtrasModal('abuse-types')"><img src="{{ asset('images/17.png') }}" alt="reports" class="tort-logo">
                     <span class="card-title">Types Of Report Tracked</span>
                     <div class="card-value">{{ count($abuseTypeLabels) }}</div>
                 </div>
-                <div class="metric-card extras-schools" onclick="openExtrasModal('top-types')">
-                    <span class="card-title">Top Report Types</span>
-                    <div class="card-value">{{ count($topAbuseTypes ?? []) }}</div>
+                <div class="metric-card extras-schools" onclick="openExtrasModal('top-types')"><img src="{{ asset('images/18.png') }}" alt="reports" class="trt-logo">
+                    <span class="card-title">Top Report Types</span><div class="card-value">{{ count($topAbuseTypes ?? []) }}</div>
                 </div>
             </section>
 
@@ -895,28 +1053,28 @@ canvas {
     <div class="charts-grid">
 
         <div class="chart-card chart-top-abuse">
-            <h2>Top Report Types</h2>
+            <h2><img src="{{ asset('images/19.png') }}" alt="reports" class="trts-logo">Top Report Types</h2>
             <div class="chart-canvas-host" style="height: {{ $topAbuseHostH }}px;">
                 <canvas id="topAbuseTypesChart"></canvas>
             </div>
         </div>
 
         <div class="chart-card chart-monthly">
-            <h2>Monthly Trends</h2>
+            <h2><img src="{{ asset('images/20.png') }}" alt="reports" class="trts-logo">Monthly Trends</h2>
             <div class="chart-canvas-host" style="height: {{ $monthlyTrendHostH }}px;">
                 <canvas id="monthlyTrendChart"></canvas>
             </div>
         </div>
 
         <div class="chart-card chart-anonymous">
-            <h2>Anonymous vs Identified</h2>
+            <h2><img src="{{ asset('images/43.png') }}" alt="reports" class="AI-logo">Anonymous vs Identified</h2>
             <div class="chart-canvas-host" style="height: {{ $anonymousHostH }}px;">
                 <canvas id="anonymousChart"></canvas>
             </div>
         </div>
 
         <div class="chart-card chart-abuse-pie">
-            <h2>Report Types Distribution</h2>
+            <h2><img src="{{ asset('images/19.png') }}" alt="reports" class="trts-logo">Report Types Distribution</h2>
             <div class="chart-canvas-host" style="height: {{ $abusePieHostHeight }}px;">
                 <canvas id="abuseTypeChart"></canvas>
             </div>
@@ -927,7 +1085,7 @@ canvas {
             $statusChartHostH = max(300, min(680, 110 + $statusBreakdownN * 54));
         @endphp
         <div class="chart-card chart-status">
-            <h2>Status Breakdown</h2>
+            <h2><img src="{{ asset('images/44.png') }}" alt="reports" class="sb-logo">Status Breakdown</h2>
             <div class="chart-status-host" style="height: {{ $statusChartHostH }}px;">
                 <canvas id="statusChart" aria-label="Reports by status"></canvas>
             </div>
