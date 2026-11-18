@@ -1,7 +1,7 @@
-@props(['action' => 'report_submit'])
-<div class="mt-7 text-center" wire:key="report-turnstile" x-data="reportTurnstile($wire, $el)"
-     data-sitekey="{{ config('turnstile.site_key') }}" data-action="{{ $action }}"
-     @report-verification-reset.window="reset()" @resize.window.debounce.200ms="resize()">
+@props(['action' => 'report_submit', 'autoSubmit' => false, 'verifyMethod' => '', 'challengeId' => ''])
+<div class="mt-7 text-center" wire:key="report-turnstile{{ $challengeId === '' ? '' : '-'.$challengeId }}" x-data="reportTurnstile($wire, $el)"
+     data-sitekey="{{ config('turnstile.site_key') }}" data-action="{{ $action }}" data-auto-submit="{{ $autoSubmit ? 'true' : 'false' }}" data-verify-method="{{ $verifyMethod }}" data-challenge-id="{{ $challengeId }}"
+     @report-verification-reset.window="reset()" @report-turnstile-cancel.window="cancel()" @resize.window.debounce.200ms="resize()">
     <p class="text-sm mb-2">Human verification</p>
     @if (config('turnstile.site_key'))
         <div wire:ignore class="flex justify-center" data-turnstile-host></div>
