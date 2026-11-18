@@ -171,14 +171,15 @@
                             style="font-family: 'Montserrat', sans-serif; font-size: 14px;" required>
 
                         @error('caseNumber')
-                            <div x-data="{ open: true }" x-show="open"
+                            {{-- Focus the visible error so rate-limit and missing-case messages remain accessible. --}}
+                            <div x-data="{ open: true }" x-init="$nextTick(() => $el.querySelector('.check-case-error-close')?.focus())" x-show="open" role="alertdialog" aria-modal="true" aria-label="Case lookup message"
                                 class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 p-4">
                                 <div
                                     class="w-[90vw] sm:w-[90%] md:w-[95%] max-w-[635px] h-[250px] sm:h-[300px] md:h-[342px] border-2 border-[#c6d933] rounded-[10px] bg-white flex flex-col items-center justify-center p-4 text-center shadow-lg relative font-[Montserrat]">
                                     <p class="text-sm sm:text-[18px] md:text-[19px] text-black mb-4">{{ $message }}
                                     </p>
-                                    <button @click="open = false"
-                                        class="w-[160px] sm:w-[190px] h-[48px] sm:h-[56px] md:h-[64px] border-4 border-solid border-[#c7da30] rounded-[100px] text-[#38b6ff] text-sm sm:text-[15px] font-normal transition duration-200 hover:opacity-80 shadow-md flex items-center justify-center">
+                                    <button @click="open = false" wire:click="clearCaseError"
+                                        class="check-case-error-close w-[160px] sm:w-[190px] h-[48px] sm:h-[56px] md:h-[64px] border-4 border-solid border-[#c7da30] rounded-[100px] text-[#38b6ff] text-sm sm:text-[15px] font-normal transition duration-200 hover:opacity-80 shadow-md flex items-center justify-center">
                                         Close
                                     </button>
                                 </div>
@@ -193,14 +194,35 @@
 </button>
 
                     @if ($showCaptcha)
-                        <div class="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="check-status-captcha-title">
+                        {{-- Keep keyboard focus inside the security dialog and restore it after cancel or completion. --}}
+                        <div x-data="checkStatusCaptchaDialog($wire, $el)" x-init="init()" @keydown.window="onKeydown($event)" @focusin.window="keepFocus($event)"
+                             class="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="check-status-captcha-title" tabindex="-1">
                             <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
                                 <h2 id="check-status-captcha-title" class="text-xl font-bold text-gray-900">Security check</h2>
                                 <p class="mt-2 text-sm text-gray-600">Complete the security check to view your case status.</p>
-                               
-                                <div class="mt-5" wire:key="check-status-turnstile">
-                                    <x-report-turnstile action="check_status" auto-submit verify-method="verifyTurnstile" />
-                                </div>
+                                @if ($captchaPassed)
+                                    {{-- The success screen leaves a short, cancelable window before finishCaptcha looks up the case. --}}
+                                    <div wire:poll.750ms="finishCaptcha" class="mt-5 rounded-xl border border-green-200 bg-green-50 p-5 text-center" role="status" aria-live="polite">
+                                        <span class="text-4xl text-green-700" aria-hidden="true">✓</span>
+                                        <p class="mt-2 font-semibold text-green-800">Security check passed.</p>
+                                        <p class="mt-1 text-sm text-green-700">Loading your case status…</p>
+                                    </div>
+                                    <button type="button" data-dialog-cancel @click="$wire.cancelCaptcha()"
+                                        class="mt-5 w-full rounded-full border border-gray-300 px-5 py-2 font-semibold text-gray-700 hover:bg-gray-50">
+                                        Cancel
+                                    </button>
+                                @else
+                                    <div wire:loading.flex wire:target="verifyTurnstile" class="mt-5 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 p-5 text-center text-sm font-semibold text-gray-700" role="status" aria-live="polite">
+                                        Verifying security check…
+                                    </div>
+                                    <div class="mt-5">
+                                        <x-report-turnstile action="check_status" auto-submit verify-method="verifyTurnstile" :challenge-id="$captchaChallengeId" />
+                                    </div>
+                                    <button type="button" data-dialog-cancel @click="$dispatch('report-turnstile-cancel'); $wire.cancelCaptcha()"
+                                        class="mt-5 w-full rounded-full border border-gray-300 px-5 py-2 font-semibold text-gray-700 hover:bg-gray-50">
+                                        Cancel
+                                    </button>
+                                @endif
                             </div>
                         </div>
                     @endif
@@ -539,6 +561,61 @@
 </style>
 
 <script>
+    window.checkStatusCaptchaDialog = function (wire, element) {
+        return {
+            previousFocus: null,
+            init() {
+                this.previousFocus = document.activeElement;
+                window.__checkStatusCaptchaReturnFocus = this.previousFocus;
+                this.focusCancel();
+            },
+            focusCancel() {
+                this.$nextTick(() => element.querySelector('[data-dialog-cancel]')?.focus());
+            },
+            onKeydown(event) {
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    window.dispatchEvent(new CustomEvent('report-turnstile-cancel'));
+                    wire.call('cancelCaptcha');
+                    return;
+                }
+                if (event.key !== 'Tab') return;
+                const items = [...element.querySelectorAll('button:not([disabled]), iframe, a[href], [tabindex]:not([tabindex="-1"])')]
+                    .filter(item => item.getClientRects().length > 0);
+                if (!items.length) { event.preventDefault(); element.focus(); return; }
+                const first = items[0];
+                const last = items[items.length - 1];
+                if (event.shiftKey && (document.activeElement === first || !element.contains(document.activeElement))) {
+                    event.preventDefault(); last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault(); first.focus();
+                }
+            },
+            keepFocus(event) {
+                if (!element.contains(event.target)) this.focusCancel();
+            },
+            destroy() {
+                // Focus return is handled by the Livewire close event below.
+            },
+        };
+    };
+
+    window.addEventListener('check-status-captcha-closed', function () {
+        setTimeout(() => {
+            const previous = window.__checkStatusCaptchaReturnFocus;
+            const target = previous?.isConnected ? previous : (document.querySelector('.check-case-error-close') || document.getElementById('caseNumber'));
+            target?.focus();
+        }, 0);
+    });
+
+    window.addEventListener('check-status-focus-case-number', function () {
+        setTimeout(() => {
+            const target = document.querySelector('.check-case-error-close') || document.getElementById('caseNumber');
+            target?.focus();
+        }, 0);
+    });
+
     function toggleMobileMenu() {
         const menu = document.getElementById('mobile-menu');
         const slide = document.getElementById('mobile-menu-slide');
