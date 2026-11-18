@@ -1,23 +1,48 @@
 <div class="min-h-screen bg-white flex flex-col font-[Montserrat] w-full overflow-x-hidden">
-    <script src="//unpkg.com/alpinejs" defer></script>
+    {{-- Livewire supplies Alpine; loading another copy breaks widget lifecycle. --}}
+    <script src="{{ asset('js/report-turnstile.js') }}?v={{ substr(hash_file('sha256', base_path('public/js/report-turnstile.js')), 0, 12) }}" defer></script>
+    
+    <style>
+        .native-file-input::file-selector-button {
+            background-color: #efefef;
+            color: #000;
+            border: 1px solid #767676;
+            border-radius: 3px;
+            padding: 1px 6px;
+            margin-right: 4px;
+            font: 13.3333px Arial, sans-serif;
+            cursor: pointer;
+        }
+        .native-file-input::file-selector-button:hover { background-color: #e5e5e5; border-color: #4f4f4f; }
+        @media (max-width: 1023px) {
+            .report-header > div { padding-left: 1rem !important; padding-right: 1rem !important; }
+            .report-header img { width: 120px !important; margin-left: 0 !important; }
+        }
+        .page-footer { padding-top: 25px !important; padding-bottom: 22px !important; }
+        @media (min-width: 1024px) {
+            .page-footer p { position: relative !important; left: 50px !important; }
+        }
+        @media (min-width: 1440px) {
+            .page-footer img { position: relative !important; left: -15px !important; }
+        }
+    </style>
 
     <header
-    class="fixed top-0 left-0 w-full bg-white z-50 ">
+    class="report-header fixed top-0 left-0 w-full bg-white z-50 ">
 
-    <div class="flex justify-between items-center w-full px-6 lg:px-8 py-2">
+    <div class="flex justify-between items-center w-full px-6 lg:px-12 py-4">
 
         <!-- Logo -->
-        <div class="flex items-center">
+        <div class="flex items-center ml-4 lg:ml-10">
     <img
         src="{{ asset('images/logo.png') }}"
         alt="Safe Space Logo"
         class="
             w-[120px]
             sm:w-[140px]
-            md:w-[170px]
-            lg:w-[190px]
-            xl:w-[200px]
-            2xl:w-[300px]
+            md:w-[200px]
+            lg:w-[300px]
+            xl:w-[300px]
             h-auto
             object-contain
             flex-shrink-0">
@@ -109,7 +134,7 @@
 
 
   <main class="flex-1">
-    <div style="font-family: 'Montserrat', sans-serif; background-color: #fff; min-height: auto; padding: 120px 1.5rem 40px; position: relative;">
+    <div class="pt-[104px] lg:pt-[188px] px-6 pb-10" style="font-family: 'Montserrat', sans-serif; background-color: #fff; min-height: auto; position: relative;">
         <div style="max-width: 1280px; margin: 0 auto; width: 100%;">
 
             <h1 class="text-center text-[20px] sm:text-[22px] font-[700] uppercase text-black mb-2">
@@ -139,7 +164,7 @@
                              h-[300px] sm:h-[342px] p-4 text-center shadow-lg relative">
 
                         <p class="text-[18px] sm:text-[19px] text-black mb-4">
-                            REPORT SUBMITTED SUCCESSFULL!
+                            REPORT SUBMITTED SUCCESSFULLY!
                         </p>
 
                         <img src="{{ asset('images/tick.png') }}" alt="Success Tick"
@@ -149,6 +174,12 @@
                             CASE NUMBER:
                             {{ str_replace('Your report has been submitted successfully! Case number: ', '', session('success_message')) }}
                         </p>
+
+                        @if (session('case_email_failed'))
+                            <p class="text-[14px] text-black mb-4">
+                                We could not email your case number to you, so please write it down.
+                            </p>
+                        @endif
 
                        <button
    
@@ -162,8 +193,8 @@
        rounded-[100px] text-[#38b6ff] 
        text-[16px] sm:text-[15px] font-semibold sm:font-normal transition duration-200 
        hover:opacity-80 sm:shadow-md flex items-center justify-center bg-white">
-    <span class="sm:hidden">Ok</span>
-    <span class="hidden sm:inline">Ok</span>
+    <span class="sm:hidden">Close</span>
+    <span class="hidden sm:inline">Close</span>
 </button>
 
                     </div>
@@ -326,7 +357,7 @@
                             <label for="phoneNumber" class="block text-[12px] text-black mb-1">Phone Number</label>
                             <input type="text" wire:model.blur="phoneNumber" id="phoneNumber"
                                 class="box-border w-full h-[50px] sm:h-[57px] border-[3px] border-[#c7da30] rounded-[6px] px-2 sm:px-3 text-[13px] sm:text-[14.8px] placeholder:text-[11px] sm:placeholder:text-[14px] text-black bg-white"
-                                placeholder="e.g 08267836743" maxlength="15">
+                                placeholder="e.g 0826783674" maxlength="15">
                             @error('phoneNumber')
                                 <p class="text-red-600 text-[12px] mt-1">{{ $message }}</p>
                             @enderror
@@ -365,13 +396,18 @@
                     <div class="form-group mt-6">
                         <label for="fileUpload" class="block text-[12px] text-black mb-1">Attachment <span class="text-gray-500">(Optional)</span></label>
                         <input type="file" wire:model="newUploads" multiple
-                            accept="image/*,video/*,audio/*,.mp3,.wav,.m4a,.mp4,.ogg,.webm,.amr,.aac,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
-                            class="form-control border-[3px] border-[#c7da30] rounded-[6px] p-2 sm:p-3 w-full text-[14px] text-black"
-                            id="fileUpload">
+                            accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,text/plain,video/mp4,video/quicktime,video/webm,video/3gpp,audio/*,.txt,.mp3,.wav,.m4a,.ogg,.webm,.amr,.aac"
+                            class="native-file-input form-control border-[3px] border-[#c7da30] rounded-[6px] p-2 sm:p-3 w-full text-[14px] text-black"
+                            id="fileUpload"
+                            x-on:livewire-upload-finish="$el.value = ''"
+                            x-on:livewire-upload-error="$el.value = ''">
 
-                        @error('newUploads.*')
-                            <p class="text-red-600 text-[12px] mt-1">{{ $message }}</p>
-                        @enderror
+                       {{-- Hidden while a new upload is in flight so the previous attempt's message never lingers. --}}
+                        <div wire:loading.remove wire:target="newUploads">
+                            @error('newUploads.*')
+                                <p class="text-red-600 text-[12px] mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
 
                         <div class="mt-3">
                             @if ($image)
@@ -401,7 +437,7 @@
                                                         <div class="font-medium text-sm truncate">{{ $file->getClientOriginalName() }}</div>
                                                         <div class="text-xs text-gray-500">
                                                             {{ number_format($file->getSize() / 1024, 1) }} KB
-                                                            <span class="ml-1">{{ strtoupper(str_replace(['audio/', 'video/', 'image/'], '', $file->getMimeType())) }}</span>
+                                                            <span class="ml-1">{{ strtoupper(str_replace(['text/plain', 'audio/', 'video/', 'image/'], ['txt', 'audio', 'video', 'image'], $file->getMimeType())) }}</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -446,6 +482,12 @@
                             @endif
                         </div>
 
+                        @error('reportSubmission')
+                            <p role="alert" class="text-sm text-red-700 mt-2">{{ $message }}</p>
+                        @enderror
+
+                        <x-report-turnstile />
+
                         <div class="mt-7 text-center">
                             <button type="submit" wire:loading.attr="disabled" wire:target="submitReport"
                                 class="w-full h-[50px] sm:h-[52px] border-4 border-solid border-[#c7da30] rounded-[100px] text-[#38b6ff] text-[15px] font-medium cursor-pointer transition duration-200 hover:opacity-80 shadow-md">
@@ -460,7 +502,7 @@
     </div>
     </main>
 
-    <x-site-footer />
+    <x-site-footer class="page-footer" />
 
 
     <script>
@@ -792,7 +834,7 @@ clearTimeout(timer);
                 const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
                 const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-                display.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+                display.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`; // security-lint:ignore numeric countdown only
             }, 1000);
         }
 
@@ -801,4 +843,13 @@ clearTimeout(timer);
         window.addEventListener('restart-timer', () => { setTimeout(startCountdown, 100); });
     </script>
 
+
+     <!-- Honeypot field (hidden from legitimate users) -->
+    <div style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input type="text" id="website" wire:model="website" tabindex="-1" autocomplete="off"
+               data-lpignore="true" data-1p-ignore="true" data-form-type="other">
+    </div>
 </div>
+</div>
+

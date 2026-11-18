@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forgot Password</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
-<script src="https://cdn.tailwindcss.com"></script>    <style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
         /* Apply Montserrat font globally */
         body {
             font-family: 'Montserrat', sans-serif;
@@ -188,7 +189,7 @@
                         </button>
 
                         <!-- Back button (KEEP as secondary option) -->
-                        <a href="{{ url('/school-admin') }}"
+                        <a href="{{ route('school-admin') }}"
                             class="w-full mx-auto block shadow-md text-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#c7da30] btn-outline-safe"
                             style="height: 60px; font-size: 15px; display: flex; align-items: center; justify-content: center;">
                             Back to Login

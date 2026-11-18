@@ -1,4 +1,15 @@
+# Environment files
 .env
+.env.*
+!.env.example
+!.env.encrypted
+
+# Never expose environment backups
+/public/.env_old
+/public/.env
+/public/.env.*
+
+
 storage/framework/views/*
 storage/framework/cache/*
 storage/logs/*
@@ -8,3 +19,6 @@ scripts/data/education_districts/*.shp
 scripts/data/education_districts/*.shx
 scripts/data/education_districts/*.dbf
 scripts/data/education_districts/*.prj
+
+/node_modules/
+/tests/Tailwind/.runtime/

@@ -15,14 +15,15 @@ class ResetPasswordController extends Controller
 {
     use ResetsPasswords;
 
-    protected $redirectTo = '/school-admin';
+    protected $redirectTo = '/secure-portal-auth-9x7/login';
+
 
    public function showResetForm(Request $request, $token = null)
     {
         return view('auth.passwords.reset', [
             'token' => $token ?? $request->route('token'),
             'email' => $request->email
-        ])->layout('components.layouts.app');
+        ]);
     }
 
     protected function rules()

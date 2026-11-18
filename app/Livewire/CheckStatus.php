@@ -8,15 +8,20 @@ use App\Models\User;
 use App\Mail\TrackStatusChange;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use Livewire\Attributes\Locked;
+use Illuminate\Support\Facades\RateLimiter;
+use App\Services\TurnstileVerifier;
+use Illuminate\Validation\ValidationException;
 
 class CheckStatus extends Component
 {
     public $caseNumber = '';
-    public $reportData = [];
+    #[Locked] public array $reportData = []; //stops clients tampering with id/status
     public $message = '';
+    public $turnstileToken = '';
 
     protected $rules = [
-        'caseNumber' => 'required|string',
+        'caseNumber' => ['required', 'string', 'max:40', 'regex:/^[A-Za-z0-9-]{3,40}$/D'],
     ];
 
     protected $queryString = ['caseNumber'];
@@ -24,22 +29,43 @@ class CheckStatus extends Component
     public function mount()
     {
         if (!empty($this->caseNumber)) {
-            $this->caseNumber = strtoupper(trim($this->caseNumber));
-            $this->checkStatus();
+            $this->caseNumber = strtoupper(trim($this->caseNumber, " "));
         }
     }
 
     public function updatedCaseNumber()
     {
-        $this->caseNumber = strtoupper(trim($this->caseNumber));
+        $this->caseNumber = strtoupper(trim($this->caseNumber, " "));
     }
 
     public function checkStatus()
     {
         $this->validate();
 
+        if (blank($this->turnstileToken)) {
+            $this->addError('turnstileToken', 'Please complete the verification and try again.');
+            $this->reportData = [];
+            return;
+        }
+
+        //rate limiting and bot check
+        $ipKey = 'check-status:ip:' . request()->ip();
+        $globalKey = 'check-status:global';
+        if (RateLimiter::tooManyAttempts($ipKey, 5)) {
+            $this->addError('caseNumber', 'Too many attempts. Please try again in a few minutes.');
+            $this->reportData = [];
+            return;
+        }
+        RateLimiter::hit($ipKey, 900);
+        RateLimiter::hit($globalKey, 900);
+
+        if (! $this->passesBotCheck()) {
+            $this->reportData = [];
+            return;
+        }
+
         $report = Report::with(['abuseType', 'subtype'])
-            ->where('case_number', trim($this->caseNumber))
+            ->where('case_number', trim($this->caseNumber, " "))
             ->first();
 
         if (!$report) {
@@ -73,6 +99,27 @@ class CheckStatus extends Component
         ];
 
         $this->message = '';
+    }
+
+    //CAPTCHA verification using Cloudflare Turnstile
+    protected function passesBotCheck(): bool
+    {
+        try {
+            app(TurnstileVerifier::class)->verify($this->turnstileToken, 'check_status');
+
+            return true;
+        } catch (ValidationException $e) {
+            $this->addError(
+                'turnstileToken',
+                $e->errors()['turnstileToken'][0] ?? 'Please complete a fresh verification and try again.'
+            );
+
+            return false;
+        } finally {
+            // Tokens are single-use: clear it and have the widget issue a new one.
+            $this->turnstileToken = '';
+            $this->dispatch('report-verification-reset');
+        }
     }
 
     protected function findSchoolAdmin(Report $report)
