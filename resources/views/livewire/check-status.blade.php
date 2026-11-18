@@ -159,14 +159,17 @@
             <!-- ================= SEARCH CARD ================= -->
             <div class="check-card w-full border-2 sm:border-4 border-[#c7da30] rounded-2xl p-4 sm:p-8 bg-white">
 
-                <form wire:submit.prevent="checkStatus" class="check-form space-y-4 w-full">
+                <form wire:submit.prevent="checkStatus" class="check-form space-y-4 w-full"
+                    x-data="{ captchaReturnFocus: null }"
+                    @submit.capture="captchaReturnFocus = document.activeElement === $refs.caseNumber ? $refs.caseNumber : $event.submitter"
+                    @check-status-captcha-closed.window="$nextTick(() => (captchaReturnFocus?.isConnected && !captchaReturnFocus.disabled ? captchaReturnFocus : $refs.caseNumber).focus())">
                     @if (!$showCaptcha)
                         <div wire:loading.flex wire:target="checkStatus" class="fixed inset-0 z-[300] items-center justify-center bg-black/60 p-4" role="status">
                             <div class="rounded-xl bg-white px-6 py-5 font-semibold text-gray-800 shadow-xl">Preparing security check…</div>
                         </div>
                     @endif
                     <div>
-                        <input type="text" id="caseNumber" wire:model.live="caseNumber" placeholder="Case Number"
+                        <input type="text" id="caseNumber" x-ref="caseNumber" wire:model.live="caseNumber" placeholder="Case Number"
                             class="w-full py-4 px-4 rounded-xl border-4 border-[#c7da30] focus:outline-none text-sm font-[Montserrat]"
                             style="font-family: 'Montserrat', sans-serif; font-size: 14px;" required>
 
@@ -178,7 +181,7 @@
                                     class="w-[90vw] sm:w-[90%] md:w-[95%] max-w-[635px] h-[250px] sm:h-[300px] md:h-[342px] border-2 border-[#c6d933] rounded-[10px] bg-white flex flex-col items-center justify-center p-4 text-center shadow-lg relative font-[Montserrat]">
                                     <p class="text-sm sm:text-[18px] md:text-[19px] text-black mb-4">{{ $message }}
                                     </p>
-                                    <button @click="open = false" wire:click="clearCaseError"
+                                    <button type="button" @click="open = false; $nextTick(() => $refs.caseNumber.focus())" wire:click="clearCaseError"
                                         class="check-case-error-close w-[160px] sm:w-[190px] h-[48px] sm:h-[56px] md:h-[64px] border-4 border-solid border-[#c7da30] rounded-[100px] text-[#38b6ff] text-sm sm:text-[15px] font-normal transition duration-200 hover:opacity-80 shadow-md flex items-center justify-center">
                                         Close
                                     </button>
@@ -563,10 +566,7 @@
 <script>
     window.checkStatusCaptchaDialog = function (wire, element) {
         return {
-            previousFocus: null,
             init() {
-                this.previousFocus = document.activeElement;
-                window.__checkStatusCaptchaReturnFocus = this.previousFocus;
                 this.focusCancel();
             },
             focusCancel() {
@@ -595,19 +595,8 @@
             keepFocus(event) {
                 if (!element.contains(event.target)) this.focusCancel();
             },
-            destroy() {
-                // Focus return is handled by the Livewire close event below.
-            },
         };
     };
-
-    window.addEventListener('check-status-captcha-closed', function () {
-        setTimeout(() => {
-            const previous = window.__checkStatusCaptchaReturnFocus;
-            const target = previous?.isConnected ? previous : (document.querySelector('.check-case-error-close') || document.getElementById('caseNumber'));
-            target?.focus();
-        }, 0);
-    });
 
     window.addEventListener('check-status-focus-case-number', function () {
         setTimeout(() => {

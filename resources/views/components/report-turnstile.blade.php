@@ -1,5 +1,5 @@
 @props(['action' => 'report_submit', 'autoSubmit' => false, 'verifyMethod' => '', 'challengeId' => ''])
-<div class="mt-7 text-center" wire:key="report-turnstile-{{ $challengeId ?: 'default' }}" x-data="reportTurnstile($wire, $el)"
+<div class="mt-7 text-center" wire:key="report-turnstile{{ $challengeId === '' ? '' : '-'.$challengeId }}" x-data="reportTurnstile($wire, $el)"
      data-sitekey="{{ config('turnstile.site_key') }}" data-action="{{ $action }}" data-auto-submit="{{ $autoSubmit ? 'true' : 'false' }}" data-verify-method="{{ $verifyMethod }}" data-challenge-id="{{ $challengeId }}"
      @report-verification-reset.window="reset()" @report-turnstile-cancel.window="cancel()" @resize.window.debounce.200ms="resize()">
     <p class="text-sm mb-2">Human verification</p>

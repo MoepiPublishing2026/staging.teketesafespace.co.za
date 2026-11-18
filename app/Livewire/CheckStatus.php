@@ -75,12 +75,24 @@ class CheckStatus extends Component
         return 'check-status:challenge-cancelled:'.$id;
     }
 
+    private function verifiedCacheKey(string $id): string
+    {
+        return 'check-status:challenge-verified:'.$id;
+    }
+
+    private function refreshExpiredChallenge(): void
+    {
+        $this->addError('turnstileToken', 'The security check expired. Please complete the new challenge.');
+        $this->openCaptchaChallenge();
+    }
+
     public function cancelCaptcha(): void
     {
         if ($this->captchaChallengeId !== '') {
             // Keep a cancellation marker long enough to stop an in-flight Siteverify response.
             Cache::put($this->cancelledCacheKey($this->captchaChallengeId), true, now()->addMinutes(10));
             Cache::forget($this->challengeCacheKey($this->captchaChallengeId));
+            Cache::forget($this->verifiedCacheKey($this->captchaChallengeId));
         }
         $this->showCaptcha = false;
         $this->captchaPassed = false;
@@ -105,9 +117,22 @@ class CheckStatus extends Component
         }
 
         $caseNumber = $this->captchaCaseNumber;
+        $consumedKey = 'check-status:challenge-consumed:'.$challengeId;
         if ($caseNumber === '' || strtoupper(trim($this->caseNumber, " ")) !== $caseNumber
-            || Cache::get($this->challengeCacheKey($challengeId)) !== $caseNumber
-            || ! Cache::add('check-status:challenge-consumed:'.$challengeId, true, now()->addMinutes(10))) {
+            || Cache::has($consumedKey) || Cache::has($this->cancelledCacheKey($challengeId))) {
+            return;
+        }
+
+        if (Cache::get($this->challengeCacheKey($challengeId)) !== $caseNumber) {
+            // The active challenge may have been consumed or cancelled by another request.
+            if (! Cache::has($consumedKey) && ! Cache::has($this->cancelledCacheKey($challengeId))) {
+                $this->refreshExpiredChallenge();
+            }
+
+            return;
+        }
+
+        if (! Cache::add($consumedKey, true, now()->addMinutes(10))) {
             return;
         }
         Cache::forget($this->challengeCacheKey($challengeId));
@@ -151,6 +176,7 @@ class CheckStatus extends Component
             return;
         }
 
+        Cache::put($this->verifiedCacheKey($challengeId), $caseNumber, now()->addMinute());
         $this->captchaPassed = true;
         $this->showCaptcha = true;
         // Show the success state first; the user can still cancel before any report lookup runs.
@@ -165,12 +191,31 @@ class CheckStatus extends Component
 
         $challengeId = $this->captchaChallengeId;
         $caseNumber = $this->captchaCaseNumber;
-        if ($challengeId === '' || $caseNumber === '' || Cache::get($this->cancelledCacheKey($challengeId))) {
+        if ($challengeId === '' || $caseNumber === '' || strtoupper(trim($this->caseNumber, " ")) !== $caseNumber
+            || Cache::has($this->cancelledCacheKey($challengeId))) {
             $this->cancelCaptcha();
             return;
         }
 
-        // The poll runs only after verification succeeds; recheck cancellation around the lookup.
+        // A verified browser state can only claim the short-lived server proof once.
+        $completedKey = 'check-status:challenge-completed:'.$challengeId;
+        if (! Cache::add($completedKey, true, now()->addMinutes(10))) {
+            return;
+        }
+
+        if (Cache::pull($this->verifiedCacheKey($challengeId)) !== $caseNumber) {
+            $this->refreshExpiredChallenge();
+
+            return;
+        }
+
+        if (Cache::has($this->cancelledCacheKey($challengeId))) {
+            $this->cancelCaptcha();
+
+            return;
+        }
+
+        // Recheck cancellation before returning the lookup result.
         $report = Report::with(['abuseType', 'subtype'])->where('case_number', $caseNumber)->first();
         if (Cache::get($this->cancelledCacheKey($challengeId))) {
             $this->reportData = [];
