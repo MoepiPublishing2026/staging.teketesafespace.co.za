@@ -107,7 +107,7 @@
                 $currentUser = auth()->user()->fresh();
             @endphp
             @if($currentUser && $currentUser->profile_picture)
-                <img src="{{ asset('storage/' . $currentUser->profile_picture) }}" alt="Profile Picture" class="w-10 h-10 rounded-full object-cover border-2 border-gray-300 shadow">
+                <img src="{{ $currentUser->profile_picture_url }}" alt="Profile Picture" class="w-10 h-10 rounded-full object-cover border-2 border-gray-300 shadow">
             @else
                 <div class="w-10 h-10 bg-gradient-to-r from-gray-400 to-gray-600 rounded-full flex items-center justify-center border-2 border-gray-300 shadow" >
                     <i class="fas fa-user-circle text-white text-5xl"></i>

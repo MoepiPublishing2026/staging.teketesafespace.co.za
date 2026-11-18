@@ -6,9 +6,9 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use App\Models\User;
+use App\Support\AvatarStore;
 
 class ProvincialSettings extends Component
 {
@@ -48,11 +48,11 @@ class ProvincialSettings extends Component
         }
 
         if ($this->profile_picture) {
-            if ($user->profile_picture) {
-                Storage::disk('public')->delete($user->profile_picture);
-            }
-            $path = $this->profile_picture->store('profile_pictures', 'public');
+            $avatars = app(AvatarStore::class);
+            $path = $avatars->store($this->profile_picture);
+            $avatars->delete($user->profile_picture);
             $user->profile_picture = $path;
+            $this->profile_picture = null;
             $updated = true;
         }
 
