@@ -12,6 +12,7 @@ use App\Livewire\AdminHome;
 use App\Livewire\CheckStatus;
 use App\Livewire\EditReport;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\AdminDashboardController;
@@ -166,8 +167,11 @@ Route::middleware(['auth', 'otp.verified'])
 // ==========================================
 // UTILITIES & LOGOUT
 // ==========================================
-Route::post('/logout', function () {
-    Auth::logout();
+Route::post('/logout', function (Request $request) {
+    Auth::guard('web')->logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
     return redirect('/');
 })->name('logout');
 
