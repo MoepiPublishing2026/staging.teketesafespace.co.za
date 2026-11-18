@@ -85,10 +85,10 @@
 </header>
 
     <div id="mobile-menu" class="fixed inset-0 z-[200] hidden">
-    <div class="fixed inset-0 bg-black bg-opacity-50" onclick="toggleMobileMenu()"></div>
+    <div class="fixed inset-0" onclick="toggleMobileMenu()"></div>
     
   <div id="mobile-menu-slide"
-    class="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-in-out">    
+    class="fixed top-0 right-0 z-10 h-full w-64 bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-in-out">    
         <div class="flex items-center justify-start px-4 pt-16 pb-4">
             <button type="button" onclick="toggleMobileMenu()" class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none">
                 <svg class="h-8 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
