@@ -220,9 +220,6 @@
                                         Cancel
                                     </button>
                                 @else
-                                    <div wire:loading.flex wire:target="verifyTurnstile" class="mt-5 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 p-5 text-center text-sm font-semibold text-gray-700" role="status" aria-live="polite">
-                                        Verifying security check…
-                                    </div>
                                     <div class="mt-5">
                                         <x-report-turnstile action="check_status" auto-submit verify-method="verifyTurnstile" :challenge-id="$captchaChallengeId" />
                                     </div>
