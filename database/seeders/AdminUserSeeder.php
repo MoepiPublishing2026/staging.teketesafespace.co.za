@@ -38,7 +38,7 @@ class AdminUserSeeder extends Seeder
         }
 
         foreach ($provision as [$account, $scope]) {
-            User::firstOrCreate(
+            User::unguarded(fn () => User::firstOrCreate(
                 ['username' => $account['username']],
                 [
                     'name' => $account['name'],
@@ -46,7 +46,7 @@ class AdminUserSeeder extends Seeder
                     'password' => Hash::make($account['password']),
                     ...$scope,
                 ]
-            );
+            ));
         }
     }
 
@@ -81,7 +81,7 @@ class AdminUserSeeder extends Seeder
             return null;
         }
 
-        return ['role' => 'school', 'school_name' => $schools->first()->school_name, 'district_id' => null, 'province_id' => null];
+        return ['role' => 'school', 'school_id' => $schools->first()->school_id, 'school_name' => $schools->first()->school_name, 'district_id' => null, 'province_id' => null];
     }
 
     private function districtScope(array $account): ?array

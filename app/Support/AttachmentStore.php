@@ -141,9 +141,21 @@ class AttachmentStore
      * @param bool        $lenient    legacy migration: keep files that fail the allow-list
      *                                (stored under a safe name, never served inline)
      * @param string|null $legacyName original file name, used only in lenient mode
+     * @param string      $directory  private subdirectory to store the generated file in
      */
-    public function storeFromPath(string $source, bool $lenient = false, ?string $legacyName = null): string
+    public function storeFromPath(
+        string $source,
+        bool $lenient = false,
+        ?string $legacyName = null,
+        string $directory = self::DIR
+    ): string
     {
+        $directory = trim(str_replace('\\', '/', $directory), '/');
+
+        if ($directory === '' || ! preg_match('#^[a-z0-9_-]+(?:/[a-z0-9_-]+)*$#i', $directory)) {
+            throw new \InvalidArgumentException('The storage directory is invalid.');
+        }
+
         $meta = $this->describe($source);
 
         if (is_string($meta)) {
@@ -155,7 +167,7 @@ class AttachmentStore
 
         $this->scan($source);
 
-        $path = self::DIR . '/' . strtolower((string) Str::ulid()) . '.' . $meta['ext'];
+        $path = $directory . '/' . strtolower((string) Str::ulid()) . '.' . $meta['ext'];
         $disk = Storage::disk(config('attachments.disk'));
 
         $data = $this->reencode($source, $meta['mime'], $lenient);

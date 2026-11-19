@@ -20,8 +20,8 @@ class SchoolAdminDashboardController extends AdminController
             abort(403, 'Unauthorized');
         }
 
-        $schoolName = $user->school_name;
-        $school = School::where('school_name', $schoolName)->first();
+        // The school is looked up by id: names are not unique, and a name match could return another school.
+        $school = School::find($user->school_id);
 
         if (!$school) {
             abort(404, 'School not found');
@@ -43,8 +43,8 @@ class SchoolAdminDashboardController extends AdminController
         $ageOptions = GradeAge::applicableAges($schoolPhase);
 
         // Base reports query with eager loading (filtered by school)
-        $reportsQuery = Report::with(['school', 'abuseType'])
-            ->where('school_name', $schoolName)
+         $reportsQuery = Report::with(['school', 'abuseType'])
+            ->forSchoolAdmin($user)
             ->orderBy('created_at', 'desc');
 
         // Apply filters
@@ -269,15 +269,15 @@ class SchoolAdminDashboardController extends AdminController
             abort(403, 'Unauthorized');
         }
 
-        $schoolName = $user->school_name;
-        $school = School::where('school_name', $schoolName)->first();
+        // The school is looked up by id: names are not unique, and a name match could return another school.
+        $school = School::find($user->school_id);
 
         if (!$school) {
             abort(404, 'School not found');
         }
 
         $falseReports = Report::with(['abuseType', 'subtype'])
-            ->where('school_name', $schoolName)
+            ->forSchoolAdmin($user)
             ->whereCanonicalDashboardStatus('false-report')
             ->orderBy('created_at', 'desc')
             ->get();

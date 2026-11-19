@@ -30,6 +30,7 @@ use App\Http\Controllers\SchoolAdminReportsController;
 use App\Livewire\ContactUs;
 use App\Livewire\ClarificationModal;
 use App\Http\Controllers\NationalHeatmapController;
+use App\Http\Controllers\AvatarController;
 
 /*
 |--------------------------------------------------------------------------
@@ -180,6 +181,11 @@ Route::get('/attachments/{report}/{file}', [\App\Http\Controllers\AttachmentCont
     ->whereNumber('report')
     ->where('file', '[^/]+')
     ->name('attachments.show');
+
+Route::get('/avatars/{user}', [AvatarController::class, 'show'])
+    ->middleware(['auth', 'otp.verified'])
+    ->whereNumber('user')
+    ->name('avatars.show');
 
 Route::get('/report-attachments/{caseNumber}/{file}', [\App\Http\Controllers\AttachmentController::class, 'showForReporter'])
     ->middleware(['signed', 'throttle:60,1'])

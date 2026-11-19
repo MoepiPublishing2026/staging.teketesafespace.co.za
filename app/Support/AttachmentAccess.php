@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Report;
+use App\Models\School;
 use App\Models\User;
 use Illuminate\Support\Facades\URL;
 
@@ -24,7 +25,9 @@ class AttachmentAccess
             'national'    => true,
             'provincial'  => filled($user->province_id) && (int) $user->province_id === (int) $report->province_id,
             'district'    => filled($user->district_id) && (int) $user->district_id === (int) $report->district_id,
-            'school'      => filled($user->school_name) && $user->school_name === $report->school_name,
+            'school'      => (int) $user->school_id > 0
+                && (int) $user->school_id === (int) $report->school_id
+                && School::whereKey($user->school_id)->exists(),
             default       => false,
         };
     }
