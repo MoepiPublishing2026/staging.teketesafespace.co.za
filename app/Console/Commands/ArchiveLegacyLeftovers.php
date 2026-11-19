@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Support\AttachmentAccess;
 use App\Support\AvatarStore;
 use App\Support\LegacyUploadFolders;
+use App\Support\LegacyUploadBackup;
 use Illuminate\Console\Command;
 
 /**
@@ -27,7 +28,7 @@ class ArchiveLegacyLeftovers extends Command
 
     protected $description = 'Move unreferenced files out of the legacy public upload folders (copy, verify, then remove)';
 
-    public function handle(AvatarStore $avatars): int
+    public function handle(AvatarStore $avatars, LegacyUploadBackup $backups): int
     {
         $to  = (string) $this->option('to');
         $dry = (bool) $this->option('dry-run');
@@ -38,11 +39,10 @@ class ArchiveLegacyLeftovers extends Command
             return self::FAILURE;
         }
 
-        $publicRoot = strtolower(str_replace('\\', '/', (string) realpath(public_path())));
-        $target     = strtolower(str_replace('\\', '/', $to));
-
-        if ($publicRoot !== '' && str_starts_with($target . '/', $publicRoot . '/')) {
-            $this->error('The destination must be OUTSIDE the web root (public/).');
+        try {
+            $to = $backups->directory($to);
+        } catch (\RuntimeException $e) {
+            $this->error($e->getMessage());
 
             return self::FAILURE;
         }
@@ -68,9 +68,13 @@ class ArchiveLegacyLeftovers extends Command
         $files = [];
 
         foreach (array_merge($avatars->legacyDirectories(), LegacyUploadFolders::evidence()) as $dir) {
-            foreach (glob($dir . '/*') ?: [] as $file) {
-                if (is_file($file)) {
-                    $files[(string) realpath($file)] = true;
+            $root = ! is_link($dir) ? realpath($dir) : false;
+            if ($root === false) {
+                continue;
+            }
+            foreach (glob($root . '/*') ?: [] as $file) {
+                if (! is_link($file) && is_file($file)) {
+                    $files[$file] = true;
                 }
             }
         }
@@ -89,7 +93,6 @@ class ArchiveLegacyLeftovers extends Command
             }
 
             $relative = ltrim(str_replace('\\', '/', substr($file, strlen($base))), '/');
-            $dest     = rtrim($to, '/\\') . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
 
             if ($dry) {
                 $this->line("  would archive {$relative}");
@@ -97,14 +100,8 @@ class ArchiveLegacyLeftovers extends Command
                 continue;
             }
 
-            if (! is_dir(dirname($dest)) && ! @mkdir(dirname($dest), 0700, true) && ! is_dir(dirname($dest))) {
-                $this->error("  cannot create the folder for {$relative} - original kept");
-                $tally['failed']++;
-                continue;
-            }
-
-            if (@copy($file, $dest) && hash_file('sha256', $dest) === hash_file('sha256', $file)) {
-                @unlink($file);
+            $copy = $backups->copy($to, $file);
+            if ($copy !== null && $backups->removeOriginal($file, $copy)) {
                 $tally['archived']++;
             } else {
                 $this->error("  FAILED to copy {$relative} - original kept");

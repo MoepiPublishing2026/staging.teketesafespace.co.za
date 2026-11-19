@@ -84,14 +84,12 @@ class BackfillSchoolIds extends Command
         $matches = School::whereRaw('LOWER(TRIM(school_name)) = ?', [mb_strtolower($name)])
             ->get(['school_id', 'district_id', 'province_id']);
 
-        if ($matches->count() > 1 && filled($districtId)) {
-            $narrowed = $matches->where('district_id', $districtId);
-            $matches  = $narrowed->isNotEmpty() ? $narrowed : $matches;
+        if (filled($districtId)) {
+            $matches = $matches->where('district_id', $districtId);
         }
 
-        if ($matches->count() > 1 && filled($provinceId)) {
-            $narrowed = $matches->where('province_id', $provinceId);
-            $matches  = $narrowed->isNotEmpty() ? $narrowed : $matches;
+        if (filled($provinceId)) {
+            $matches = $matches->where('province_id', $provinceId);
         }
 
         if ($matches->count() === 1) {

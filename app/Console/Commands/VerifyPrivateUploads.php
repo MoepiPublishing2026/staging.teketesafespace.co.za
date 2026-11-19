@@ -6,6 +6,7 @@ use App\Models\Report;
 use App\Models\User;
 use App\Support\AttachmentAccess;
 use App\Support\AvatarStore;
+use App\Support\LegacyUploadFolders;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 
@@ -68,12 +69,7 @@ class VerifyPrivateUploads extends Command
             });
 
         $leftovers = [];
-        $folders   = array_merge($avatars->legacyDirectories(), [
-            storage_path('app/public/reports'),
-            public_path('storage/reports'),
-            public_path('public_old/storage/reports'),
-            storage_path('reports'),
-        ]);
+        $folders = array_merge($avatars->legacyDirectories(), LegacyUploadFolders::evidence());
 
         foreach ($folders as $folder) {
             foreach (glob($folder . '/*') ?: [] as $file) {

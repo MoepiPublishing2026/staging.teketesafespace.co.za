@@ -31,6 +31,7 @@ error_log
 
 #Uploaded content (report evidence): never commit
 /storage/app/private/attachments/
+/storage/app/private/legacy-upload-backups/
 /storage/app/private/livewire-tmp/
 /storage/app/public/*
 !/storage/app/public/.gitignore
@@ -38,6 +39,8 @@ error_log
 /storage/profile_pictures/
 /storage/images/
 /public/storage/reports/
+/public/storage/uploads/
+/public/profile_pictures/
 /public/storage/profile_pictures/
 /public/pictures/profile_pictures/
 /public/public_old/

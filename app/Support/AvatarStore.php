@@ -59,10 +59,16 @@ class AvatarStore
         }
 
         $disk = Storage::disk(config('attachments.disk'));
-        $root = realpath($disk->path(''));
-        $real = realpath($disk->path($path));
+        $diskRoot = realpath($disk->path(''));
+        $root = realpath($disk->path(self::DIR));
+        $stored = $disk->path($path);
+        $real = ! is_link($stored) ? realpath($stored) : false;
 
-        return ($root !== false && $real !== false && is_file($real) && str_starts_with($real, $root.DIRECTORY_SEPARATOR))
+        if ($diskRoot === false || $root === false || ! str_starts_with($root, $diskRoot.DIRECTORY_SEPARATOR)) {
+            return null;
+        }
+
+        return ($real !== false && is_file($real) && str_starts_with($real, $root.DIRECTORY_SEPARATOR))
             ? $real
             : null;
     }
@@ -105,7 +111,8 @@ class AvatarStore
             }
 
             $relative = $layout === 'flat' ? basename($path) : $path;
-            $real = realpath($rootReal.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $relative));
+            $source = $rootReal.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $relative);
+            $real = ! is_link($source) ? realpath($source) : false;
 
             if ($real !== false && is_file($real) && str_starts_with($real, $rootReal.DIRECTORY_SEPARATOR)) {
                 $found[$real] = $real;
