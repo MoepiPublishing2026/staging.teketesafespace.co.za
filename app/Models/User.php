@@ -24,6 +24,8 @@ class User extends Authenticatable
         'password',
         'role',
         'school_name',
+        'district_id',
+        'province_id',
         'phone',
         // 'is_subscribed',
         'profile_picture',

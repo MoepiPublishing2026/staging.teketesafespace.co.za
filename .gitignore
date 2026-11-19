@@ -13,7 +13,7 @@
 storage/framework/views/*
 storage/framework/cache/*
 storage/logs/*
-vendor/*
+/vendor/
 .history/*
 scripts/data/education_districts/*.shp
 scripts/data/education_districts/*.shx
