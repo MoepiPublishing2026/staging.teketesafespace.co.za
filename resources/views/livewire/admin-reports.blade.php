@@ -142,10 +142,12 @@
 .school-reports-shell .filter-panel {
     margin: 0 0 13px;
     padding: 20px 24px 20px;
-    border: 2px solid var(--reports-lime) !important;
+    
     border-radius: 10px !important;
-    background: #f5f5f5 !important;
+    
     box-shadow: none !important;
+    border-left: 3px solid #c7da30;
+border-radius: 16px 0 0 16px;
 }
 
 .school-reports-shell .search-wrap {
