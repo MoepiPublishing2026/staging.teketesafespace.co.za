@@ -73,8 +73,17 @@ body.sa-app aside#sa-sidebar nav a.sidebar-link {
 }
 
 body.sa-app aside#sa-sidebar nav a.sidebar-link .side-logo{
-    height: 14px;
+    height: 16px;
     margin-bottom: -2px;
+}
+
+.side-logo{
+    transition: filter .2s;
+}
+
+.sidebar-link:hover .side-logo,
+.sidebar-link.active .side-logo {
+    filter: invert(62%) sepia(87%) saturate(1900%) hue-rotate(176deg) brightness(101%);
 }
 
 body.sa-app aside#sa-sidebar nav a.sidebar-link:visited {

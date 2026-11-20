@@ -226,12 +226,6 @@ h1 {
     text-align: left;
 }
 
-h2 {
-  color: #080808 !important;
-  font-family: 'Montserrat';
-  font-weight: bold;
-}
-
 .school-name{
     color: #c9db41ff;
 }
@@ -562,6 +556,15 @@ form.filters select option:hover {
     font-weight: 700;
 }
 
+form.filters .filter-actions {
+    flex-basis: 100%; /* Forces a new row in a flex container */
+    display: flex;
+    justify-content: flex-start;
+    margin-left: 0;
+    padding-left: 0;
+    margin-top: 0.25rem;
+}
+
 form.filters label {
     display: flex;
     flex-direction: column;
@@ -672,15 +675,10 @@ canvas {
 .extras-modal-btn:hover {
     background: #0c8cb3;
 }
-.filter-separator {
-    border: none;
-    border-bottom: 2px solid silver;
-    margin: 0 0 1rem 0;
-}
 
 .filters button#refreshBtn {
     cursor: pointer;
-    margin-left: 0.5rem;
+    margin-left: 0 !important;
     transition: background-color 0.2s;
     font-family: 'Montserrat' !important;
     font-weight: 100 !important;
@@ -857,7 +855,6 @@ canvas {
            <!-- Filters panel with 'Refresh Table' button and silver line -->
 <section class="panel" aria-label="Filters">
     <h2><img src="{{ asset('images/2.png') }}" alt="reports" class="filter-logo">Filters</h2>
-    <hr class="filter-separator"/>
     <form method="GET" action="{{ url()->current() }}" class="filters" id="filtersForm">
        <select name="abuse_type" onchange="this.form.submit()">
             <option class="styled-dropdown" value="">Reports Type</option>
@@ -891,7 +888,9 @@ canvas {
             To
             <input type="date" name="date_to" value="{{ $toDate }}" class="styled-input" onchange="this.form.submit()">
         </label>
-        </br><button id="refreshBtn"><img src="{{ asset('images/14.png') }}" alt="reports" class="btn-logo">Refresh Table</button>
+        <div class="filter-actions">
+            <button id="refreshBtn"><img src="{{ asset('images/14.png') }}" alt="reports" class="btn-logo">Refresh Table</button>
+        </div>
     </form>
 
     <script>
@@ -1067,7 +1066,7 @@ canvas {
         </div>
 
         <div class="chart-card chart-anonymous">
-            <h2><img src="{{ asset('images/43.png') }}" alt="reports" class="AI-logo">Anonymous vs Identified</h2>
+            <h2><img src="{{ asset('images/45.png') }}" alt="reports" class="AI-logo">Anonymous vs Identified</h2>
             <div class="chart-canvas-host" style="height: {{ $anonymousHostH }}px;">
                 <canvas id="anonymousChart"></canvas>
             </div>
