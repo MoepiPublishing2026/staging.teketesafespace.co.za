@@ -130,22 +130,32 @@
 }
 
 .school-reports-shell .reports-heading {
+     position: relative;
+    left: 0; /* Changed from -20px to 0 */
     margin: 0 0 14px;
+    padding: 0;
     color: #3f3f3f;
-    font-size: 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px; /* You can increase this to 24px or 26px to match your other screenshot */
+    width: auto; /* Changed from 221.6px to auto */
+    height: auto; /* Changed from 17.9px to auto */
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.02em;
     text-transform: uppercase;
+    text-align: left;
+    white-space: nowrap;
 }
 
 .school-reports-shell .filter-panel {
     margin: 0 0 13px;
     padding: 20px 24px 20px;
-    border: 2px solid var(--reports-lime) !important;
+    
     border-radius: 10px !important;
-    background: #f5f5f5 !important;
+    
     box-shadow: none !important;
+    border-left: 3px solid #c7da30;
+border-radius: 16px 0 0 16px;
 }
 
 .school-reports-shell .search-wrap {
@@ -158,7 +168,7 @@
     width: 100%;
     height: 23px;
     padding: 0 14px;
-    border: 2px solid var(--reports-lime);
+    border: 3px solid #4b5563;   /* ← change var(--reports-lime) to #9ca3af */
     border-radius: 999px;
     outline: none;
     background: #ffffff;
@@ -173,8 +183,8 @@
 
 .school-reports-shell .search-wrap input:focus,
 .school-reports-shell .filter-input:focus {
-    border-color: #9eb718;
-    box-shadow: 0 0 0 3px rgba(199, 218, 48, 0.18);
+    border-color: #6b7280;                            /* ← was #9eb718 */
+    box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.18);  /* ← was lime rgba */
 }
 
 .school-reports-shell .filter-grid {
@@ -199,7 +209,7 @@
     overflow: hidden;
     color: #6b7280;
     font-size: 7px;
-    font-weight: 700;
+    font-weight: 400 ! important;
     letter-spacing: 0;
     line-height: 11px;
     text-transform: uppercase;
@@ -211,7 +221,7 @@
     width: 100%;
     height: 23px;
     padding: 0 5px;
-    border: 2px solid var(--reports-lime);
+    border: 3px solid #4b5563;   /* ← change var(--reports-lime) to #9ca3af */
     border-radius: 6px;
     outline: none;
     background: #ffffff;
@@ -241,55 +251,73 @@
 }
 
 .school-reports-shell #refreshBtn {
+    display: inline-flex;          /* Aligns image and text horizontally */
+    align-items: center;           /* Centers them vertically */
+    justify-content: center;
+    gap: 8px;                      /* Space between the image and the text */
+    
     width: 160px;
-    height: 50px;
-    border: 0 !important;
-    border-radius: 8px;
-    background: var(--reports-blue) !important;
+    height: 28px;                  /* Slightly taller to fit the icon comfortably */
+    padding: 0 10px;
+    
+    border: 0;
+    border-radius: 6px;
+    
     color: #ffffff !important;
+    background: #38b6ff !important;
     cursor: pointer;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 400 !important;
+    line-height: 1;
     transition: background-color 0.2s ease;
 }
 
 .school-reports-shell #refreshBtn:hover {
     background: #1aa0e8 !important;
-    color: #ffffff !important;
 }
 
 .school-reports-shell .reports-table-wrap {
     width: 100%;
     overflow-x: auto;
-    border-radius: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb; /* Light gray outer border */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); /* Soft shadow */
     -webkit-overflow-scrolling: touch;
 }
-
+.school-reports-shell #refreshBtn .btn-icon {
+    width: 20px;                   /* Adjust this to make the icon bigger/smaller */
+    height: 20px;
+    object-fit: contain;           /* Prevents the image from stretching weirdly */
+    flex-shrink: 0;                /* Prevents the text from squishing the image */
+}
 .school-reports-shell .reports-table {
     display: table;
     width: 100%;
     min-width: 780px;
     border-collapse: collapse;
     table-layout: fixed;
-    background: #e5e5e5;
-    color: #303030;
-    font-size: 8px;
+    background: #ffffff;
+    color: #374151; /* Dark gray text */
+    font-size: 13px; /* Slightly larger, readable text */
 }
 
 .school-reports-shell .reports-table thead tr {
-    background: #c4df20;
-    color: #ffffff;
+    background: #f0f8ff !important; /* Light blue background */
+    border-bottom: 3px solid #c7da30; /* Lime green bottom border */
 }
 
 .school-reports-shell .reports-table th {
-    height: 36px;
-    padding: 0 6px;
-    border-right: 1px solid rgba(255, 255, 255, 0.9);
-    font-size: 8px;
-    font-weight: 400;
-    text-align: center;
-    white-space: nowrap;
+    height: 48px;
+    padding: 0 16px;
+    color: #38b6ff !important; /* Blue text */
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left; /* Left-aligned as seen in image */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: none; /* Removes old borders */
 }
 
 .school-reports-shell .reports-table th:last-child,
@@ -298,67 +326,66 @@
 }
 
 .school-reports-shell .reports-table td {
-    height: 32px;
-    box-sizing: border-box;
-    padding: 0 8px;
-    overflow: hidden;
-    border-right: 1px solid rgba(255, 255, 255, 0.9);
-    border-bottom: 1px solid #ffffff;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    height: 56px;
+    padding: 0 16px;
+    text-align: left; /* Left-aligned as seen in image */
     vertical-align: middle;
+    border-bottom: 1px solid #f3f4f6; /* Very faint line between rows */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
 }
 
 .school-reports-shell .reports-table tbody tr {
+    transition: background-color 0.2s ease;
     cursor: pointer;
-    transition: background-color 0.15s ease;
 }
 
 .school-reports-shell .reports-table tbody tr:nth-child(odd) {
-    background: #e5e5e5;
+    background: #ffffff;
 }
 
 .school-reports-shell .reports-table tbody tr:nth-child(even) {
-    background: #e5e5e5;
+    background: #ffffff;
 }
 
 .school-reports-shell .reports-table tbody tr:hover {
-    background: #f4f8d4;
+    background-color: #f9fafb; /* Light gray hover */
 }
 
 .school-reports-shell .case-number {
-    color: #2f2f2f;
     font-weight: 700;
+    color: #111827;
 }
 
 .school-reports-shell .status-pill {
     display: inline-block;
-    max-width: 100%;
-    padding: 5px 10px;
-    overflow: visible;
-    border-radius: 999px;
-    background: #fff3a6;
-    color: #333333 !important;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.3;
-    text-overflow: clip;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: #fef9c3; /* Light yellow */
+    color: #854d0e; /* Darker yellow/brown text */
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
     white-space: nowrap;
 }
 
+
 .school-reports-shell .action-select {
-    width: calc(100% - 10px);
-    max-width: none;
-    height: 22px;
-    padding: 0 5px;
-    border: 0;
-    border-radius: 2px;
-    background: #f5f5f5;
-    color: #555555;
+    width: 110px;
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #f9fafb;
+    color: #4b5563;
     font-family: inherit;
-    font-size: 8px;
+    font-size: 12px;
+    font-weight: 500;
     cursor: pointer;
+    outline: none;
+    appearance: auto; /* Keeps native dropdown arrow */
 }
 
 .school-reports-shell .reports-pagination {
@@ -469,10 +496,12 @@
     }
 
     .school-reports-shell .reports-heading {
-        margin: 3px 0 4px;
-        font-size: 17px;
-        line-height: 1.25;
-    }
+position: relative;
+left: -20px;
+margin: 3px 0 4px;
+font-size: 17px;
+line-height: 1.25;
+}
 
     .school-reports-shell .filter-panel {
         margin-bottom: 13px;
@@ -624,9 +653,30 @@
         transition: none !important;
     }
 }
+
+.school-reports-shell .reports-table thead tr {
+    background: #f0f8ff; /* Light blue background */
+    color: #38b6ff;      /* Blue text */
+    border-bottom: 3px solid #c7da30; /* Lime green bottom border */
+}
+
+.school-reports-shell .reports-table th {
+    /* ... keep existing padding ... */
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.school-reports-shell.modal-open > #sa-sidebar .sidebar-logo {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+
+
+
 </style>
 
-<div class="school-reports-shell">
+<div class="school-reports-shell {{ $selectedReport ? 'modal-open' : '' }}">
     @include('components.school-admin-sidebar')
 
     <div class="main-panel">
@@ -751,6 +801,8 @@
 
                 <div class="refresh-row">
     <button type="button" id="refreshBtn" wire:click="clearFilters">
+        <img src="{{ asset('images/14.png') }}" alt="Refresh" class="btn-icon">
+        
         Refresh Table
     </button>
 </div>
@@ -831,8 +883,41 @@
     </div>
 @endif
             </section>
+            <div class="pagination-toolbar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 15px; color: #4b5563;">
+    
+    {{-- Left side: Show [X] entries --}}
+    <div class="show-entries" style="display: flex; align-items: center; gap: 8px;">
+        <span>Show</span>
+        <select wire:model.live="perPage" class="per-page-select" style="
+            height: 28px; 
+            padding: 0 8px; 
+            border: 3px solid #38b6ff; 
+            border-radius: 4px; 
+            outline: none; 
+            color: #333; 
+            font-family: inherit;
+            font-size: 14px !important;
+            font-weight: 550 !important;
+            cursor: pointer;
+        ">
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+        </select>
+        <span>entries</span>
+    </div>
+
+    {{-- Right side: Showing X - Y of Z Reports --}}
+    <div class="showing-entries">
+        Showing {{ $reports->firstItem() ?? 0 }} - {{ $reports->lastItem() ?? 0 }} of 
+        <strong>{{ $reports->total() }}</strong> Reports
+    </div>
+
+</div>
 
             <div class="reports-table-wrap">
+
                 <table class="reports-table">
                     <thead>
                         <tr>
@@ -892,35 +977,83 @@
                 </table>
             </div>
 
-            @if ($reports->hasPages())
-                <nav class="reports-pagination" aria-label="Reports pagination">
-                    @if ($reports->onFirstPage())
-                        <span class="pagination-btn is-disabled" aria-disabled="true">←</span>
-                    @else
-                        <button type="button" wire:click="previousPage" class="pagination-btn" aria-label="Previous page">←</button>
-                    @endif
+    <table class="reports-table">
+        <thead>
+            <tr>
+                <th style="width: 15%;">Case Number</th>
+                <th style="width: 20%;">Email</th>
+                <th style="width: 15%;">Report Type</th>
+                <th style="width: 12%;">Subtype</th>
+                <th style="width: 10%;">Grade</th>
+                <th style="width: 12%;">Date</th>
+                <th style="width: 18%;">Status</th>
+                <th style="width: 13%;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($reports as $report)
+                @php
+                    // Use email if it exists, otherwise show Anonymous
+                    $displayEmail = $report->is_anonymous ? 'Anonymous' : ($report->reporter_email ?? $report->email ?? 'N/A');
+                @endphp
+                <tr wire:click="showReport({{ $report->id }})">
+                    <td class="case-number">{{ $report->case_number }}</td>
+                    <td title="{{ $displayEmail }}">{{ $displayEmail }}</td>
+                    <td>{{ $report->abuseType->type_name ?? 'N/A' }}</td>
+                    <td>{{ $report->subtype->sub_type_name ?? 'N/A' }}</td>
+                    <td>{{ $report->grade ?? 'N/A' }}</td>
+                    <td>{{ $report->created_at?->format('Y-m-d') ?? 'N/A' }}</td>
+                    <td>
+                        <span class="status-pill">{{ $formatStatusLabel($report->status) }}</span>
+                    </td>
+                    <td>
+                        <select
+                            id="status-{{ $report->id }}"
+                            wire:change.stop="promptForStatusUpdate({{ $report->id }}, $event.target.value)"
+                            onclick="event.stopPropagation()"
+                            class="action-select"
+                        >
+                            <option value="">--Update--</option>
+                            <option value="awaiting-resolution">Awaiting Resolution</option>
+                            <option value="under-review">Under Review</option>
+                            <option value="forwarded">Forwarded</option>
+                            <option value="closed">Closed</option>
+                            <option value="unresolved">Unresolved</option>
+                            <option value="false-report">False Report</option>
+                        </select>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="8" style="height: 96px; color: #9ca3af; text-align: center;">
+                        No reports match your current filters.
+                    </td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>
 
-                    @foreach ($reports->getUrlRange(1, $reports->lastPage()) as $page => $url)
-                        @if ($page == $reports->currentPage())
-                            <span class="pagination-btn active" aria-current="page">{{ $page }}</span>
-                        @else
-                            <button type="button" wire:click="gotoPage({{ $page }})" class="pagination-btn" aria-label="Go to page {{ $page }}">{{ $page }}</button>
-                        @endif
-                    @endforeach
 
-                    @if ($reports->hasMorePages())
-                        <button type="button" wire:click="nextPage" class="pagination-btn" aria-label="Next page">→</button>
-                    @else
-                        <span class="pagination-btn is-disabled" aria-disabled="true">→</span>
-                    @endif
-                </nav>
-            @endif
+            
 
-            @if($selectedReport)
-                <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 p-4">
-                    <div class="bg-white p-6 rounded-lg border-[3px] border-[#c7da30] w-full max-w-4xl max-h-[90vh] overflow-auto shadow-2xl font-montserrat-regular">
-                        <h2 class="text-2xl font-montserrat-bold text-black mb-6">Case Details: {{ $selectedReport->case_number }}</h2>
+                        @if($selectedReport)
+                <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-[9999] p-4">
+                    <!-- Modal Container -->
+                    <div style="background-color: #ffffff; border-radius: 12px; padding: 32px; width: 100%; max-width: 950px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); font-family: 'Montserrat', sans-serif;">
+                        
+                        <!-- Header -->
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px;">
+                            <div style="width: 56px; height: 56px; background-color: #c7da30; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <img src="{{ asset('images/21.png') }}" alt="Report Icon" style="width: 32px; height: 32px; object-fit: contain;">
+                            </div>
+                            <div>
+                                <h2 style="margin: 0; font-size: 26px; font-weight: 700; color: #000000; line-height: 1.2;">Report Details</h2>
+                                <p style="margin: 0; font-size: 18px; font-weight: 400; color: #4b5563;">{{ $selectedReport->case_number }}</p>
+                            </div>
+                        </div>
 
+                        <!-- Alerts -->
                         @if($selectedReport->blocked_at)
                             <div class="mb-6 bg-black border-l-4 border-red-600 p-4 rounded shadow-md">
                                 <div class="flex items-center">
@@ -949,60 +1082,132 @@
                             </div>
                         @endif
 
-                        @if($selectedReport->reporter_clarification)
-                            <div class="mb-6 bg-purple-50 border-l-4 border-purple-600 p-4 rounded shadow-sm">
-                                <h3 class="text-purple-800 font-bold text-sm mb-2">Reporter's Clarification Statement:</h3>
-                                <div class="text-gray-800 text-sm italic leading-relaxed bg-white p-3 rounded border border-purple-200">
-                                    "{{ $selectedReport->reporter_clarification }}"
+                        <!-- 9-Grid Data Section -->
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 16px; margin-bottom: 32px;">
+
+                            <!-- 1. Email -->
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 42px; height: 42px; background-color: #38b6ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/22.png') }}" alt="Email" style="width: 24px; height: 24px; object-fit: contain;">
+                                </div>
+                                <div style="display: flex; flex-direction: column; line-height: 1.3;">
+                                    <span style="font-weight: 700; font-size: 16px; color: #000;">Email:</span>
+                                    <span style="font-weight: 400; font-size: 16px; color: #000;">{{ $selectedReport->is_anonymous ? 'Anonymous' : ($selectedReport->reporter_email ?? 'N/A') }}</span>
                                 </div>
                             </div>
-                        @endif
 
-                        <div class="grid grid-cols-2 gap-4 text-sm text-black">
-                            <p><strong>Email:</strong> {{ $selectedReport->reporter_email ?? 'Anonymous' }}</p>
-                            <p><strong>Phone:</strong> {{ $selectedReport->phone_number ?? 'N/A' }}</p>
-                            <p><strong>Type:</strong> {{ $selectedReport->abuseType->type_name ?? 'N/A' }}</p>
-                            <p><strong>Subtype:</strong> {{ $selectedReport->subtype->sub_type_name ?? 'N/A' }}</p>
-                            <p><strong>School:</strong> {{ $selectedReport->schoolName ?? $selectedReport->school_name ?? 'N/A' }}</p>
-                            <p><strong>Grade:</strong> {{ $selectedReport->grade ?? 'N/A' }}</p>
-                            <p class="col-span-2"><strong>Current Status:</strong> <span class="font-semibold">{{ $formatStatusLabel($selectedReport->status) }}</span></p>
-
-                            @if($selectedReport->status === 'false-report' || $selectedReport->reporter_clarification)
-                                <div class="col-span-2 mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 border-t pt-4">
-                                    <div class="bg-gray-50 p-3 rounded-lg border-l-4 border-gray-400">
-                                        <h4 class="text-xs font-bold text-gray-600 uppercase mb-1">Reason for Flagging:</h4>
-                                        <p class="text-sm leading-relaxed text-gray-800">{{ $selectedReport->latest_status_reason ?? 'No reason provided.' }}</p>
-                                    </div>
-                                    <div class="bg-purple-50 p-3 rounded-lg border-l-4 border-purple-600">
-                                        <h4 class="text-xs font-bold text-purple-800 uppercase mb-1">Reporter's Clarification:</h4>
-                                        @if($selectedReport->reporter_clarification)
-                                            <p class="text-sm italic leading-relaxed text-gray-800">"{{ $selectedReport->reporter_clarification }}"</p>
-                                        @else
-                                            <p class="text-sm text-purple-400 italic">The reporter has not responded yet.</p>
-                                        @endif
-                                    </div>
+                            <!-- 2. Type -->
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 42px; height: 42px; background-color: #38b6ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/23.png') }}" alt="Type" style="width: 24px; height: 24px; object-fit: contain;">
                                 </div>
-                            @else
-                                <p class="col-span-2 border-t pt-2">
-                                    <strong>Latest Reason:</strong> {{ $selectedReport->latest_status_reason ?? 'No notes recorded.' }}
-                                </p>
-                            @endif
+                                <div style="display: flex; flex-direction: column; line-height: 1.3;">
+                                    <span style="font-weight: 700; font-size: 16px; color: #000;">Type:</span>
+                                    <span style="font-weight: 400; font-size: 16px; color: #000;">{{ $selectedReport->abuseType->type_name ?? 'N/A' }}</span>
+                                </div>
+                            </div>
+
+                            <!-- 3. Latest Reason -->
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 42px; height: 42px; background-color: #38b6ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/24.png') }}" alt="Reason" style="width: 24px; height: 24px; object-fit: contain;">
+                                </div>
+                                <div style="display: flex; flex-direction: column; line-height: 1.3;">
+                                    <span style="font-weight: 700; font-size: 16px; color: #000;">Latest Reason:</span>
+                                    <span style="font-weight: 400; font-size: 16px; color: #d97706; font-style: italic; white-space: nowrap;">{{ $selectedReport->latest_status_reason ?? 'No Status history recorded' }}</span>
+                                </div>
+                            </div>
+
+                            <!-- 4. Phone -->
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 42px; height: 42px; background-color: #38b6ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/25.png') }}" alt="Phone" style="width: 24px; height: 24px; object-fit: contain;">
+                                </div>
+                                <div style="display: flex; flex-direction: column; line-height: 1.3;">
+                                    <span style="font-weight: 700; font-size: 16px; color: #000;">Phone:</span>
+                                    <span style="font-weight: 400; font-size: 16px; color: #000;">{{ $selectedReport->phone_number ?? 'N/A' }}</span>
+                                </div>
+                            </div>
+
+                            <!-- 5. Subtype -->
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 42px; height: 42px; background-color: #38b6ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/26.png') }}" alt="Subtype" style="width: 24px; height: 24px; object-fit: contain;">
+                                </div>
+                                <div style="display: flex; flex-direction: column; line-height: 1.3;">
+                                    <span style="font-weight: 700; font-size: 16px; color: #000;">Subtype:</span>
+                                    <span style="font-weight: 400; font-size: 16px; color: #000;">{{ $selectedReport->subtype->sub_type_name ?? 'N/A' }}</span>
+                                </div>
+                            </div>
+
+                            <!-- 6. Grade -->
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 42px; height: 42px; background-color: #38b6ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/27.png') }}" alt="Grade" style="width: 24px; height: 24px; object-fit: contain;">
+                                </div>
+                                <div style="display: flex; flex-direction: column; line-height: 1.3;">
+                                    <span style="font-weight: 700; font-size: 16px; color: #000;">Grade:</span>
+                                    <span style="font-weight: 400; font-size: 16px; color: #000;">{{ $selectedReport->grade ?? 'N/A' }}</span>
+                                </div>
+                            </div>
+
+                            <!-- 7. School -->
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 42px; height: 42px; background-color: #38b6ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/28.png') }}" alt="School" style="width: 24px; height: 24px; object-fit: contain;">
+                                </div>
+                                <div style="display: flex; flex-direction: column; line-height: 1.3;">
+                                    <span style="font-weight: 700; font-size: 16px; color: #000;">School:</span>
+                                    <span style="font-weight: 400; font-size: 16px; color: #000;">{{ $selectedReport->schoolName ?? $selectedReport->school_name ?? 'N/A' }}</span>
+                                </div>
+                            </div>
+
+                            <!-- 8. Report ID -->
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 42px; height: 42px; background-color: #38b6ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/16.png') }}" alt="ID" style="width: 24px; height: 24px; object-fit: contain;">
+                                </div>
+                                <div style="display: flex; flex-direction: column; line-height: 1.3;">
+                                    <span style="font-weight: 700; font-size: 16px; color: #000;">Report ID:</span>
+                                    <span style="font-weight: 400; font-size: 16px; color: #000;">{{ $selectedReport->case_number }}</span>
+                                </div>
+                            </div>
+
+                            <!-- 9. Current Status -->
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div style="width: 42px; height: 42px; background-color: #38b6ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/30.png') }}" alt="Status" style="width: 24px; height: 24px; object-fit: contain;">
+                                </div>
+                                <div style="display: flex; flex-direction: column; line-height: 1.3;">
+                                    <span style="font-weight: 700; font-size: 16px; color: #000;">Current Status:</span>
+                                    <span style="font-weight: 400; font-size: 16px; color: #000;">{{ $formatStatusLabel($selectedReport->status) }}</span>
+                                </div>
+                            </div>
+
                         </div>
 
-                        <div class="mt-6">
-                            <p class="font-semibold mb-2">Description:</p>
-                            <div class="p-4 rounded border-[3px] border-[#c7da30] text-sm text-black leading-relaxed">
+                        <!-- Description -->
+                        <div style="margin-bottom: 24px; width: 100%;">
+                            <p style="font-size: 16px; font-weight: 500; color: #111827; margin-bottom: 8px;">Description</p>
+                            <div style="border: 3px solid #c7da30; border-radius: 8px; padding: 16px; min-height: 120px; width: 100%; box-sizing: border-box; font-size: 15px; color: #374151; line-height: 1.6; white-space: pre-wrap;">
                                 {{ $selectedReport->description }}
                             </div>
                         </div>
 
+                        <!-- Attachments -->
                         @php
                             $attachments = $selectedReport->image_path ? json_decode($selectedReport->image_path, true) : [];
                         @endphp
 
-                        @if (!empty($attachments))
-                            <div class="mt-6">
-                                <p class="font-semibold">Attachments:</p>
+                        <div style="margin-bottom: 24px;">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                <div style="width: 36px; height: 36px; background-color: #38b6ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/31.png') }}" alt="Attachments" style="width: 20px; height: 20px; object-fit: contain;">
+                                </div>
+                                <p style="margin: 0; font-size: 18px; font-weight: 400; color: #111827;">Attachments</p>
+                            </div>
+                            
+                            @if (!empty($attachments))
                                 <div class="flex flex-wrap gap-4">
                                     @foreach ($attachments as $filePath)
                                         @php
@@ -1012,9 +1217,12 @@
                                             $isVideo   = in_array($ext, ['mp4','mov','avi','wmv']);
                                         @endphp
                                         @if ($isImage)
+
                                             <img src="{{ $publicUrl }}" alt="Attachment"
                                                  class="w-32 h-auto mt-2 border rounded shadow cursor-pointer"
                                                  wire:click="showImage({{ $loop->index }})">
+
+
                                         @elseif ($isVideo)
                                             <video controls class="w-48 h-auto mt-2 border rounded shadow">
                                                 <source src="{{ $publicUrl }}" type="video/{{ $ext }}">
@@ -1026,15 +1234,21 @@
                                         @endif
                                     @endforeach
                                 </div>
-                            </div>
-                        @else
-                            <p class="mt-6"><strong>Attachment:</strong> N/A</p>
-                        @endif
+                            @else
+                                <p style="color: #9ca3af; font-style: italic; font-size: 15px; margin-top: 8px;">No attachments uploaded</p>
+                            @endif
+                        </div>
 
-                        <div class="mt-6">
-                            <label class="block text-sm font-medium mb-1">Update Status:</label>
-                            <select wire:change.stop="promptForStatusUpdate({{ $selectedReport->id }}, $event.target.value)"
-                                    class="w-full sm:w-1/2 border-[3px] border-[#c7da30] p-2 rounded-md shadow-sm text-sm">
+                                                                    <!-- Update Status -->
+                        <div style="margin-bottom: 24px;">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                <div style="width: 36px; height: 36px; background-color: #38b6ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/14.png') }}" alt="Update Status" style="width: 20px; height: 20px; object-fit: contain;">
+                                </div>
+                                <p style="margin: 0; font-size: 18px; font-weight: 400; color: #111827;">Update Status</p>
+                            </div>
+                            
+                            <select wire:change.stop="promptForStatusUpdate({{ $selectedReport->id }}, $event.target.value)" style="width: 100%; border: 3px solid #c7da30; border-radius: 8px; padding: 10px 14px; font-size: 15px; color: #374151; outline: none; font-family: inherit; background-color: #ffffff; cursor: pointer; appearance: auto; margin-bottom: 6px;">
                                 <option value="awaiting-resolution" {{ $selectedReport->status == 'awaiting-resolution' ? 'selected' : '' }}>Awaiting Resolution</option>
                                 <option value="under-review"        {{ $selectedReport->status == 'under-review'        ? 'selected' : '' }}>Under Review</option>
                                 <option value="forwarded"           {{ $selectedReport->status == 'forwarded'           ? 'selected' : '' }}>Forwarded</option>
@@ -1042,31 +1256,38 @@
                                 <option value="unresolved"          {{ $selectedReport->status == 'unresolved'          ? 'selected' : '' }}>Unresolved</option>
                                 <option value="false-report"        {{ $selectedReport->status == 'false-report'        ? 'selected' : '' }}>False Report</option>
                             </select>
+
+                            <!-- Red Text Right Below the Dropdown -->
+                            @if($selectedReport->reporter_email)
+                                <p style="margin: 0; font-size: 11px; font-weight: 400 !important; color: #dc2626; text-transform: uppercase; font-family: 'Montserrat', sans-serif; text-align: left;">
+                                    {{ $falseReportsCount }} TOTAL FALSE REPORTS
+                                </p>
+                            @endif
                         </div>
 
-                        <div class="mt-6 flex justify-end items-end space-x-3">
+                        <!-- Footer Actions (Buttons only) -->
+                        <div style="display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-top: 24px;">
+                            
                             @if($selectedReport->reporter_email)
-                                <div class="flex flex-col items-center">
-                                    <span class="text-[11px] font-bold text-red-600 mb-1 uppercase tracking-tighter">
-                                        {{ $falseReportsCount }} Total False Reports
-                                    </span>
-                                    <button wire:click="permanentBlock(@js($selectedReport->reporter_email))"
-                                            wire:confirm="Are you sure? This will permanently prevent this email ({{ $selectedReport->reporter_email }}) from making future reports."
-                                            class="bg-gradient-to-r from-[#c7da30] to-[#d7e47a] px-5 py-2 rounded-full font-montserrat text-black shadow-md">
-                                        <i class="fas fa-user-slash mr-2"></i> Block Reporter
-                                    </button>
-                                </div>
+
+                                
+
+                                <button wire:click="permanentBlock(@js($selectedReport->reporter_email))"
+                                        wire:confirm="Are you sure? This will permanently prevent this email ({{ $selectedReport->reporter_email }}) from making future reports."
+                                        style="background-color: #38b6ff; color: #ffffff; padding: 12px 28px; border-radius: 8px; font-weight: 400 !important; font-size: 15px; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif;">
+                                    Block Reporter
+                                </button>
+
                             @endif
 
                             <button wire:click="closeReport"
-                                    class="bg-gradient-to-r from-[#c7da30] to-[#d7e47a] px-5 py-2 rounded-full font-montserrat text-black shadow-md">
+                                    style="background-color: #38b6ff; color: #ffffff; padding: 12px 32px; border-radius: 8px; font-weight: 400 !important; font-size: 15px; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif;">
                                 Close
                             </button>
-                        </div>
+                            
                     </div>
                 </div>
             @endif
-
             @if($modalImage)
                 <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50">
                     <img src="{{ $modalImage }}" class="max-h-[90vh] max-w-[90vw] rounded-lg shadow-lg">
@@ -1077,53 +1298,121 @@
                 </div>
             @endif
 
-            @if($showReasonModal)
-                <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50 p-4">
-                    <div class="bg-white p-6 rounded-lg border-[4px] border-[#c7da30] w-full max-w-lg shadow-2xl font-montserrat-regular">
+                        @if($showReasonModal)
+                <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-[9999] p-4">
+                    <div style="background-color: #ffffff; border-radius: 12px; padding: 32px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); font-family: 'Montserrat', sans-serif;">
+                        
+                        <!-- Header -->
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+                            <div style="width: 56px; height: 56px; background-color: #c7da30; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <!-- Replace '41.png' with your actual flag icon file -->
+                                <img src="{{ asset('images/41.png') }}" alt="Flag Icon" style="width: 900px ! important; height: 900px ! important; object-fit: contain;">
+                            </div>
+                            <div>
+                                @if($newStatus === 'false-report')
+                                    <h2 style="margin: 0; font-size: 24px; font-weight: 700; color: #000000 ! important; line-height: 1.2;">FLAGGING REPORT</h2>
+                                @else
+                                    <h2 style="margin: 0; font-size: 24px; font-weight: 700; color: #000000 ! important; line-height: 1.2;">UPDATE STATUS</h2>
+                                @endif
+                            </div>
+                        </div>
+
                         @if($newStatus === 'false-report')
-                            <h2 class="text-2xl font-montserrat-bold text-black mb-1">FLAGGING REPORT</h2>
-                            <p class="mb-4 text-sm text-black">
+                            <!-- Status Change Text -->
+                            <p style="margin: 0 0 16px 0; font-size: 15px; color: #374151; text-align: center;">
                                 You are changing <strong>{{ $reportToUpdate->case_number }}</strong> status from
-                                <span class="font-semibold">{{ $formatStatusLabel($reportToUpdate->status) }}</span>
-                                to <span class="font-semibold text-[#c7da30]">{{ $formatStatusLabel($newStatus) }}</span>.
                             </p>
-                            <p class="text-xs text-gray-500 mb-4 font-bold uppercase tracking-wider">Note: This action marks the report as fraudulent.</p>
-                            <div class="bg-lime-50 p-3 rounded border border-[#c7da30] mb-4 text-sm text-black">
-                                <p><strong>Flagged By:</strong> {{ $adminName }}</p>
-                                <p><strong>Date/Time:</strong> {{ $timestamp }}</p>
+
+                                                        <!-- Status Pills -->
+                            <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 24px;">
+                                
+                                <!-- Old Status (Yellow Pill) -->
+                                <span style="background-color: #fef9c3; color: #854d0e; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 700;">
+                                    {{ $formatStatusLabel($reportToUpdate->status) }}
+                                </span>
+
+                                <!-- The Arrow (Thick and Black) -->
+                                <img src="{{ asset('images/43.png') }}" alt="Flag Icon" style="width: 32px; height: 32px; object-fit: contain;">
+
+                                <!-- New Status (Red Text) -->
+                                <span style="color: #dc2626; font-size: 15px; font-weight: 500 ! important;">
+                                    {{ $formatStatusLabel($newStatus) }}
+                                </span>
+                                
+                            </div>
+
+                            <!-- Warning Banner -->
+                            <div style="background-color: #000000; border-left: 6px solid #dc2626; padding: 16px; border-radius: 8px; display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+                                <div style="width: 32px; height: 32px; background-color: #dc2626; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <img src="{{ asset('images/33.png') }}" alt="Flag Icon" style="width: 32px; height: 32px; object-fit: contain;">
+                                </div>
+                                <p style="margin: 0; font-size: 13px; color: #ffffff; font-weight: 350 ! important; line-height: 1.4;">
+                                    <strong>NOTE:</strong> This action will mark the report as fraudulent.
+                                </p>
+                            </div>
+
+                            <!-- Admin & Date Info -->
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+                                <!-- Flagged By -->
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 42px; height: 42px; background-color: #c7da30; border: 1px solid #c7da30; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                        <img src="{{ asset('images/34.png') }}" alt="Flag Icon" style="width: 32px; height: 32px; object-fit: contain;">
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                                        <span style="font-size: 13px; color: #6b7280;">Flagged by</span>
+                                        <span style="font-size: 14px; font-weight: 700; color: #000000;">{{ $adminName }}</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Date/Time -->
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div style="width: 42px; height: 42px; background-color: #c7da30; border: 1px solid #c7da30; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                        <img src="{{ asset('images/24.png') }}" alt="Flag Icon" style="width: 32px; height: 32px; object-fit: contain;">
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                                        <span style="font-size: 13px; color: #6b7280;">Date / Time</span>
+                                        <span style="font-size: 13px; font-weight: 700; color: #000000; text-transform: uppercase;">{{ $timestamp }}</span>
+                                    </div>
+                                </div>
                             </div>
                         @else
-                            <p class="mb-4 text-sm text-black">
+                            <p class="mb-6 text-sm text-black text-center">
                                 You are changing <strong>{{ $reportToUpdate->case_number }}</strong> status from
                                 <span class="font-semibold">{{ $formatStatusLabel($reportToUpdate->status) }}</span>
                                 to <span class="font-semibold text-blue-700">{{ $formatStatusLabel($newStatus) }}</span>.
                             </p>
                         @endif
 
+                        <!-- Reason Form -->
                         <form wire:submit.prevent="finalizeStatusUpdate">
-                            <div class="mb-5">
-                                <label class="block text-sm font-semibold text-black mb-1">
-                                    {{ $newStatus === 'false-report' ? 'Reason for Flagging:' : 'Reason for Update:' }}
+                            <div style="margin-bottom: 24px;">
+                                <label style="display: block; font-size: 15px; font-weight: 700; color: #000000; margin-bottom: 8px;">
+                                    {{ $newStatus === 'false-report' ? 'Reason for flagging' : 'Reason for update' }}
                                 </label>
                                 <textarea wire:model.defer="statusChangeReason"
-                                          rows="5"
-                                          placeholder="{{ $newStatus === 'false-report' ? 'Provide evidence or reason why this report is false...' : 'Enter reason...' }}"
-                                          class="w-full border-[2px] border-[#c7da30] rounded-md p-3 text-sm text-black focus:outline-none focus:ring-2 focus:ring-lime-400 resize-none"></textarea>
+                                          rows="4"
+                                          placeholder="{{ $newStatus === 'false-report' ? 'Provide evidence or reason why this report is false' : 'Enter reason...' }}"
+                                          style="width: 100%; border: 3px solid #c7da30; border-radius: 8px; padding: 16px; font-size: 14px; color: #000000; outline: none; font-family: inherit; resize: none; box-sizing: border-box;"></textarea>
                                 @error('statusChangeReason')
-                                    <p class="mt-1 text-sm text-red-600 font-bold">{{ $message }}</p>
+                                    <p style="margin: 8px 0 0 0; font-size: 13px; color: #dc2626; font-weight: bold;">{{ $message }}</p>
                                 @enderror
                             </div>
-                            <div class="flex justify-end space-x-3">
-                                <button type="button" wire:click="cancelUpdate"
-                                        class="bg-gradient-to-r from-[#c7da30] to-[#d7e47a] px-6 py-2 rounded-full font-bold text-black shadow-md">
-                                    Cancel
-                                </button>
+
+                                                        
+                                                        <!-- Actions -->
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px;">
                                 <button type="submit"
-                                        class="bg-gradient-to-r from-[#c7da30] to-[#d7e47a] text-black px-6 py-2 rounded-full font-bold shadow-md">
-                                    {{ $newStatus === 'false-report' ? 'Confirm Flagging' : 'Confirm & Update' }}
+                                        style="background-color: #38b6ff; color: #ffffff; padding: 14px 40px; border-radius: 8px; font-weight: 400 ! important; font-size: 16px; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif; transition: background-color 0.2s;">
+                                    {{ $newStatus === 'false-report' ? 'Confirm Flag' : 'Confirm & Update' }}
+                                </button>
+                                
+                                <button type="button" wire:click="cancelUpdate"
+                                        style="background-color: #38b6ff; color: #ffffff; padding: 14px 40px; border-radius: 8px; font-weight: 400 ! important; font-size: 16px; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif; transition: background-color 0.2s;">
+                                    Cancel
                                 </button>
                             </div>
                         </form>
+                        
                     </div>
                 </div>
             @endif

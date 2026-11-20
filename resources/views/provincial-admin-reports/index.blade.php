@@ -155,62 +155,120 @@ tbody tr:last-child td { border-bottom: none; }
 }
 .page-link:hover { background: #cddc39; color: white; }
 
+/* ── Modal Styling ── */
 .modal-backdrop {
     position: fixed; inset: 0;
-    background: rgba(0,12,12,0.42);
+    background: rgba(0, 12, 12, 0.4);
     display: none; align-items: center; justify-content: center;
-    z-index: 1100; border: 3px solid #38b6ff !important;
+    z-index: 1100; backdrop-filter: blur(2px);
 }
+
 .modal-card {
-    background: #fff; border: 2.5px solid #d7e47a; border-radius: 16px;
-    width: 900px; max-width: 95vw;
-    box-shadow: 0 6px 40px rgba(46,56,64,0.18), 0 1.5px 3px rgba(140,160,145,0.05);
-    padding: 0; position: relative;
+    background: #fff; border: 3px solid #d7e47a; border-radius: 16px;
+    width: 950px; max-width: 95vw; max-height: 90vh;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    display: flex; flex-direction: column;
     font-family: 'Montserrat', sans-serif; color: #333;
+    position: relative; overflow: visible;
 }
-.modal-close {
-     display: flex !important;
-     justify-content: center !important;
-     align-items: center !important;
-     position: absolute !important;
-     right: 28px !important;
-     bottom: 24px !important;
-     width: 80px !important;
-     height: 38px !important;
-     background: white !important;
-     border: 3px solid #cddc39 !important;
-     color: #38b6ff !important;
-     font-size: 14px !important;
-     font-weight: 400 !important;
-     border-radius: 16px !important;
-     transition: background 0.2s, color 0.2s, border 0.2s !important;
-     cursor: pointer !important;
-     outline: none !important;
-     z-index: 2 !important;
+
+/* Top Right Close X */
+.modal-close-x {
+    position: absolute; top: 20px; right: 25px;
+    background: transparent !important; border: none !important;
+    font-size: 28px !important; font-weight: 400 !important; color: #333 !important;
+    cursor: pointer; padding: 0 !important; transition: color 0.2s !important;
+    line-height: 1; z-index: 10;
 }
-.modal-close:hover, .modal-close:focus {
-    background: linear-gradient(to right, #74b9ff, #74b9ff) !important;
-    color: white !important; border-color: #74b9ff !important;
+.modal-close-x:hover { color: #38b6ff !important; }
+
+.modal-content { 
+    padding: 2rem; 
+    overflow-y: auto; flex: 1;
 }
-.modal-content { padding: 2.2rem 2.2rem 1.7rem 2.2rem; border-radius: 12px; border: none; }
-.modal-content h3, #modalTitle {
-    font-size: 1.4rem; font-weight: 700; margin-top: 0.4rem; margin-bottom: 2rem;
-    color: #232b0b; text-align: left; letter-spacing: 0.018em;
-    border-bottom: 2px solid #e6eea1; padding-bottom: 0.8rem;
+
+/* Header Section */
+.modal-header-custom {
+    display: flex; align-items: center; gap: 15px; margin-bottom: 2rem;
 }
-.modal-content p { margin-bottom: 0.55rem; font-size: 1.01rem; display: flex; align-items: baseline; }
-.modal-content strong { width: 138px; display: inline-block; color: #222 !important; font-weight: 600; }
-#modalReason { color: #865c0b; font-size: 0.98rem; font-style: italic; }
-#modalDescription {
-    background: #fff; min-height: 1.85em; border-radius: 6px;
-    padding: 0.55rem 0.75rem; color: #636c0b; font-size: 1.06rem;
-    margin-bottom: 1rem; border: 3px solid #cddc39;
+.modal-header-icon {
+    width: 50px; height: 50px; background: #c7da30; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 24px;
 }
-#modalAttachments img, #modalAttachments video {
-    border: 2px solid #c7da30; border-radius: 7px;
-    width: 80px !important; height: 80px !important;
-    object-fit: cover; margin-right: 8px;
+.modal-header-text h3 {
+    margin: 0; font-size: 24px; font-weight: 800; color: #000;
+    text-transform: none; border: none; padding: 0; letter-spacing: 0;
 }
+.modal-header-text p {
+    margin: 0; font-size: 16px; color: #666; display: block;
+}
+
+/* 3-Column Grid */
+.modal-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-bottom: 2rem;
+}
+
+.grid-item {
+    display: flex; align-items: flex-start; gap: 12px;
+}
+.grid-icon {
+    width: 36px; height: 36px; background: #38b6ff; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 16px; flex-shrink: 0;
+}
+.grid-text { display: flex; flex-direction: column; }
+.grid-label {
+    font-weight: 700; color: #000; font-size: 15px; margin-bottom: 2px;
+}
+.grid-value {
+    color: #333; font-size: 15px; word-break: break-word;
+}
+.text-italic { font-style: italic; }
+.text-brown { color: #a37b4e; }
+
+/* Description Box */
+.modal-desc-section { margin-bottom: 2rem; }
+.modal-desc-title {
+    font-size: 16px; font-weight: 400; color: #000; margin-bottom: 8px; display: block;
+}
+.modal-desc-box {
+    border: 4px solid #c7da30; border-radius: 8px;
+    min-height: 120px; padding: 15px;
+    font-size: 15px; color: #333;
+    white-space: pre-wrap; line-height: 1.5;
+    background: #fff;
+}
+
+/* Attachments */
+.modal-attach-section { margin-bottom: 1rem; }
+.modal-attach-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 16px; font-weight: 400; color: #000; margin-bottom: 15px;
+}
+.modal-attach-title i {
+    width: 32px; height: 32px; background: #38b6ff; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 14px;
+}
+.attachments-container {
+    display: flex; flex-wrap: wrap; gap: 12px; padding-left: 2px;
+}
+.attachments-container img, 
+.attachments-container video {
+    border: 2px solid #c7da30; border-radius: 8px;
+    width: 90px !important; height: 90px !important;
+    object-fit: cover; cursor: pointer; transition: opacity 0.2s;
+}
+.attachments-container img:hover { opacity: 0.8; }
+.attachments-container a {
+    display: inline-block; padding: 8px 12px; background: #f0f9d4;
+    border: 1px solid #c7da30; border-radius: 6px; color: #4a5e00;
+    text-decoration: none; font-weight: 600; font-size: 13px;
+}
+.attachments-container a:hover { background: #c7da30; color: #fff; }
+.text-empty { color: #9ca3af; font-style: italic; font-size: 15px; }
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-thumb { background: var(--lime); border-radius: 10px; }
 ::-webkit-scrollbar-track { background: #f2f2f2; }
@@ -777,27 +835,153 @@ body.pa-app .page-link[aria-current="page"] {
 <body class="pa-app">
 
 {{-- Report Details Modal --}}
-<div class="modal-backdrop" id="reportModal" aria-hidden="true" style="display:none;">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
-        <button type="button" class="modal-close" aria-label="Close" onclick="closeReportModal()">&times;</button>
-        <div class="modal-content">
-            <h3 id="modalTitle" style="margin-bottom:1rem;">Report Details: <span id="modalCaseNumber"></span></h3>
-            <p><strong>Full Name:</strong> <span id="modalFullName"></span></p>
-            <p><strong>Email:</strong>     <span id="modalEmail"></span></p>
-            <p><strong>Phone:</strong>     <span id="modalPhone"></span></p>
-            <p><strong>Type:</strong>      <span id="modalType"></span></p>
-            <p><strong>Subtype:</strong>   <span id="modalSubtype"></span></p>
-            <p><strong>School:</strong>    <span id="modalSchool"></span></p>
-            <p><strong>Grade:</strong>     <span id="modalGrade"></span></p>
-            <p><strong>Status:</strong>    <span id="modalStatus"></span></p>
-            <p><strong>Latest Reason:</strong> <span id="modalReason"></span></p>
-            <p><strong>Description:</strong></p>
-            <div id="modalDescription" style="margin-bottom:1rem;"></div>
-            <p><strong>Attachments:</strong> <span id="modalAttachments"></span></p>
-            <button type="button" class="modal-close" aria-label="Close" onclick="closeReportModal()">Close</button>
+{{-- Report Details Modal --}}
+<div class="modal-backdrop" id="reportModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" style="background: #fff; border: 3px solid #d7e47a; border-radius: 16px; width: 950px; max-width: 95vw; max-height: 95vh; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+        
+        <!-- Close X Button -->
+        <button type="button" onclick="closeReportModal()" style="position: absolute; top: 20px; right: 25px; background: transparent; border: none; font-size: 28px; font-weight: 400; color: #000; cursor: pointer; padding: 0; line-height: 1; z-index: 10;">&times;</button>
+
+        <div style="padding: 2.5rem 3rem; overflow-y: auto; flex: 1;">
+            
+            <!-- Header -->
+            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px;">
+                <div style="width: 56px; height: 56px; background-color: #c7da30; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <!-- YOUR CUSTOM IMAGE HERE -->
+                    <img src="{{ asset('images/21.png') }}" alt="Report Icon" style="width: 32px; height: 32px; object-fit: contain;">
+                </div>
+                <div>
+                    <h2 style="margin: 0; font-size: 26px; font-weight: 700; color: #000000; line-height: 1.2;">Report Details</h2>
+                    <p id="modalCaseNumber" style="margin: 0; font-size: 18px; font-weight: 400; color: #4b5563;"></p>
+                </div>
+            </div>
+
+            <!-- 3-Column Grid -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 30px; margin-bottom: 2.5rem;">
+                
+                <!-- Row 1 -->
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img src="{{ asset('images/34.png') }}" alt="User" style="width: 20px; height: 20px; object-fit: contain;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; padding-top: 2px;">
+                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Full Name</span>
+                        <span id="modalFullName" style="color: #333; font-size: 15px; word-break: break-word;"></span>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img src="{{ asset('images/23.png') }}" alt="Type" style="width: 20px; height: 20px; object-fit: contain;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; padding-top: 2px;">
+                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Type:</span>
+                        <span id="modalType" style="color: #333; font-size: 15px; word-break: break-word;"></span>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img src="{{ asset('images/26.png') }}" alt="Subtype" style="width: 20px; height: 20px; object-fit: contain;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; padding-top: 2px;">
+                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Subtype:</span>
+                        <span id="modalSubtype" style="color: #333; font-size: 15px; word-break: break-word;"></span>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img src="{{ asset('images/22.png') }}" alt="Email" style="width: 20px; height: 20px; object-fit: contain;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; padding-top: 2px;">
+                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Email:</span>
+                        <span id="modalEmail" style="color: #333; font-size: 15px; word-break: break-word;"></span>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img src="{{ asset('images/16.png') }}" alt="ID" style="width: 20px; height: 20px; object-fit: contain;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; padding-top: 2px;">
+                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Report ID:</span>
+                        <span id="modalReportId" style="color: #333; font-size: 15px; word-break: break-word;"></span>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img src="{{ asset('images/calendar.png') }}" alt="Calendar" style="width: 20px; height: 20px; object-fit: contain;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; padding-top: 2px;">
+                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Latest Reason:</span>
+                        <span id="modalReason" style="color: #a37b4e; font-style: italic; font-size: 15px; word-break: break-word;"></span>
+                    </div>
+                </div>
+
+                <!-- Row 3 -->
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img src="{{ asset('images/phone.png') }}" alt="Phone" style="width: 20px; height: 20px; object-fit: contain;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; padding-top: 2px;">
+                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Phone:</span>
+                        <span id="modalPhone" style="color: #333; font-size: 15px; word-break: break-word;"></span>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img src="{{ asset('images/status.png') }}" alt="Status" style="width: 20px; height: 20px; object-fit: contain;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; padding-top: 2px;">
+                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Current Status:</span>
+                        <span id="modalStatus" style="color: #333; font-size: 15px; word-break: break-word;"></span>
+                    </div>
+                </div>
+                <div></div> <!-- Empty slot for layout -->
+
+                <!-- Row 4 -->
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img src="{{ asset('images/school.png') }}" alt="School" style="width: 20px; height: 20px; object-fit: contain;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; padding-top: 2px;">
+                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">School:</span>
+                        <span id="modalSchool" style="color: #333; font-size: 15px; word-break: break-word;"></span>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: flex-start; gap: 12px;">
+                    <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <img src="{{ asset('images/grade.png') }}" alt="Grade" style="width: 20px; height: 20px; object-fit: contain;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; padding-top: 2px;">
+                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Grade:</span>
+                        <span id="modalGrade" style="color: #333; font-size: 15px; word-break: break-word;"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div style="margin-bottom: 2.5rem;">
+                <span style="font-size: 18px; font-weight: 400; color: #000; margin-bottom: 12px; display: block;">Description</span>
+                <div id="modalDescription" style="border: 4px solid #c7da30; border-radius: 8px; min-height: 140px; padding: 18px; font-size: 16px; color: #333; white-space: pre-wrap; line-height: 1.6; background: #fff;"></div>
+            </div>
+
+            <!-- Attachments -->
+            <div>
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 400; color: #000; margin-bottom: 12px;">
+                    <div style="width: 36px; height: 36px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        <img src="{{ asset('images/attachment.png') }}" alt="Attachment" style="width: 18px; height: 18px; object-fit: contain;">
+                    </div>
+                    Attachments
+                </div>
+                <div id="modalAttachments" style="display: flex; flex-wrap: wrap; gap: 12px; padding-left: 2px;"></div>
+            </div>
+
         </div>
     </div>
 </div>
+
+
+
 
 <x-provincial-admin-sidebar />
 
@@ -1088,20 +1272,38 @@ function openReportModal(reportId) {
     })
     .then(r => { if (!r.ok) throw new Error('Network error'); return r.json(); })
     .then(report => {
-        document.getElementById('modalCaseNumber').textContent  = report.case_number || 'N/A';
-        document.getElementById('modalFullName').textContent    = report.full_name || 'Anonymous';
-        document.getElementById('modalEmail').textContent       = report.reporter_email || 'Anonymous';
-        document.getElementById('modalPhone').textContent       = report.phone_number || 'N/A';
-        document.getElementById('modalType').textContent        = report.abuseType || 'N/A';
-        document.getElementById('modalSubtype').textContent     = report.subtype || 'N/A';
-        document.getElementById('modalSchool').textContent      = report.school || 'N/A';
-        document.getElementById('modalGrade').textContent       = report.grade || 'N/A';
-        document.getElementById('modalStatus').textContent      = report.status ? report.status.replace(/-/g, ' ') : 'N/A';
-        document.getElementById('modalReason').textContent      = report.latest_status_reason || 'No status history recorded.';
+        // Privacy check
+        const isAnon = report.is_anonymous || report.full_name === 'Anonymous';
+        
+        // Header
+        document.getElementById('modalCaseNumber').textContent = 'Case-' + (report.case_number || 'N/A');
+        
+        // Grid Data
+        document.getElementById('modalFullName').textContent = isAnon ? 'Anonymous' : (report.full_name || 'N/A');
+        document.getElementById('modalEmail').textContent    = isAnon ? 'Hidden (Anonymous)' : (report.reporter_email || 'N/A');
+        document.getElementById('modalPhone').textContent    = isAnon ? 'Hidden (Anonymous)' : (report.phone_number || 'N/A');
+        
+        document.getElementById('modalType').textContent     = report.abuseType || 'N/A';
+        document.getElementById('modalSubtype').textContent  = report.subtype || 'N/A';
+        document.getElementById('modalReportId').textContent = 'Case-' + (report.case_number || 'N/A');
+        document.getElementById('modalSchool').textContent   = report.school || 'N/A';
+        document.getElementById('modalGrade').textContent    = report.grade || 'N/A';
+        
+        // Format status to Title Case (e.g., "Awaiting Resolution")
+        const statusText = report.status ? report.status.replace(/-/g, ' ') : 'N/A';
+        document.getElementById('modalStatus').textContent = statusText.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
+        
+        // Latest Reason
+        document.getElementById('modalReason').textContent = report.latest_status_reason 
+            ? report.latest_status_reason 
+            : 'No Status history recorded';
+
+        // Description
         document.getElementById('modalDescription').textContent = report.description || '';
 
+        // Attachments
         const attachmentSpan = document.getElementById('modalAttachments');
-        attachmentSpan.innerHTML = '';
+        attachmentSpan.replaceChildren();
 
         if (report.attachments && report.attachments.length > 0) {
             report.attachments.forEach((filePath, i) => {
@@ -1111,48 +1313,33 @@ function openReportModal(reportId) {
                 let elem;
 
                 if (['jpg','jpeg','png','gif','bmp','webp','svg'].includes(ext)) {
-                    // Lightbox overlay on click
                     elem = document.createElement('img');
                     elem.src = publicUrl;
                     elem.alt = 'Attachment';
-                    Object.assign(elem.style, {
-                        width: '80px', height: '80px', marginRight: '10px',
-                        border: '2px solid #c7da30', borderRadius: '8px',
-                        objectFit: 'cover', cursor: 'zoom-in', transition: 'opacity .15s'
-                    });
-                    elem.onmouseover = () => elem.style.opacity = '.75';
-                    elem.onmouseout  = () => elem.style.opacity = '1';
-                    elem.onclick     = () => openLightbox(publicUrl);
-
+                    elem.onclick = () => openLightbox(publicUrl);
                 } else if (['mp4','mov','avi','wmv'].includes(ext)) {
                     elem = document.createElement('video');
                     elem.controls = true;
-                    Object.assign(elem.style, {
-                        width: '200px', height: '130px', marginRight: '10px',
-                        border: '2px solid #c7da30', borderRadius: '8px', display: 'block'
-                    });
                     const src = document.createElement('source');
                     src.src  = publicUrl;
                     src.type = 'video/' + (ext === 'mov' ? 'mp4' : ext);
                     elem.appendChild(src);
-
                 } else {
                     const icon = ext === 'pdf' ? '📄' : '📎';
                     elem = document.createElement('a');
-                    elem.href        = publicUrl;
-                    elem.target      = '_blank';
-                    elem.rel         = 'noopener noreferrer';
-                    elem.download    = filePath.split('/').pop();
-                    elem.textContent = icon + ' ' + filePath.split('/').pop();
-                    Object.assign(elem.style, {
-                        color: '#4c8eda', textDecoration: 'underline',
-                        marginRight: '10px', display: 'inline-block', fontSize: '13px'
-                    });
+                    elem.href = publicUrl;
+                    elem.target = '_blank';
+                    elem.rel = 'noopener noreferrer';
+                    elem.download = filePath.split('/').pop();
+                    elem.textContent = icon + ' ' + elem.download;
                 }
                 attachmentSpan.appendChild(elem);
             });
         } else {
-            attachmentSpan.textContent = 'N/A';
+            const empty = document.createElement('span');
+            empty.className = 'text-empty';
+            empty.textContent = 'No attachments uploaded';
+            attachmentSpan.appendChild(empty);
         }
 
         const modal = document.getElementById('reportModal');
@@ -1161,7 +1348,6 @@ function openReportModal(reportId) {
     })
     .catch(() => alert('Failed to load report details.'));
 }
-
 function openLightbox(src) {
     const overlay = document.createElement('div');
     Object.assign(overlay.style, {

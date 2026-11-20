@@ -65,13 +65,18 @@ body.sa-app .dashboard-scroll {
 
 body.sa-app h1 {
     margin: 0 0 1.5rem !important;
-    font-size: var(--sa-size-xl) !important;
-    font-weight: var(--sa-weight-black) !important;
+    font-size: 22px; !important;
+    font-family: Montserrat;
+    font-weight: bold !important;
     letter-spacing: 0.03em !important;
     text-transform: uppercase !important;
     color: var(--sa-text) !important;
-    text-align: center !important;
+    text-align: left !important;
     line-height: 1.25 !important;
+    Width: 688.1px;
+    Height: 76.1px;
+    X: 276.9px;
+    Y: 52.1px;
 }
 
 body.sa-app h2 {
@@ -88,11 +93,16 @@ body.sa-app h3 {
 }
 
 body.sa-app .subtitle {
-    font-size: var(--sa-size-sm) !important;
+    Font family: Montserrat;
+    font-size: 14px !important;
     font-weight: var(--sa-weight-regular) !important;
     color: var(--sa-text-muted) !important;
     margin-bottom: 2rem !important;
-    text-align: center;
+    text-align: left;
+    Width: 484px;
+    Height: 22.3px;
+    X: 281.5px;
+    Y: 159.7px;
 }
 
 body.sa-app .profile .meta > span:first-child {
