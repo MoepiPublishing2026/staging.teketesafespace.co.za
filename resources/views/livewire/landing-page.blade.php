@@ -259,7 +259,7 @@
                     line-height: 1.15 !important;
                     text-align: left !important;
                     margin: 0 !important;
-                    transform: translate(1vw, 3vw) !important;
+                    transform: translate(0.5vw, 3vw) !important;
                 }
 
                 /* IMAGE + BUTTONS */
@@ -269,7 +269,7 @@
 
                 #main-landing-container .landing-hero-img {
                     position: static !important;
-                     transform: translate(1vw, 2vw) !important;
+                     transform: translate(0.6vw, 2vw) !important;
                     width: 37vw !important;
                     max-width: none !important;
                     max-height: none !important;
@@ -289,7 +289,7 @@
                     flex-direction: row !important;
                     flex-wrap: nowrap !important;
                     justify-content: flex-end !important;
-                    gap: 1.75vw !important;
+                    gap: 1.65vw !important;
                     max-width: none !important;
                     margin: 0 !important;
                 }
@@ -302,9 +302,9 @@
                 }
 
                 #main-landing-container .landing-btn {
-                    width: 14.1vw !important;
+                    width: 13.8vw !important;
                     height: 4.9vw !important;
-                    border-width: 0.4vw !important;
+                    border-width: 0.3.9vw !important;
                     font-size: 1.45vw !important;
                     white-space: nowrap;
                 }
@@ -355,6 +355,7 @@
                     border-width: 4px !important;
                 }
             }
+            
         </style>
 
         <header class="relative w-full bg-white shadow-sm md:bg-transparent md:shadow-none z-50">
