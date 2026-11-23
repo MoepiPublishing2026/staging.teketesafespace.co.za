@@ -97,7 +97,7 @@
         <div class="fixed inset-0" onclick="toggleMobileMenu()"></div>
         <div
             class="fixed top-0 right-0 z-10 h-full w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out">
-            <div class="flex items-center justify-between p-4 border-b">
+            <div class="flex items-center justify-between p-4">
                 
                 <button onclick="toggleMobileMenu()" class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100">
                     <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">

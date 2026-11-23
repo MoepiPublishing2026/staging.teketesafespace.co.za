@@ -409,7 +409,7 @@
                     </div>
 
                     <nav class="mt-8 px-6 space-y-2 pb-8 text-[17px]">
-                        <a href="{{ route('landing-page') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Home</a>
+                        <a class="block py-3 text-[#38b6ff] {{ request()->routeIs('landing-page') ? 'font-bold' : '' }}" href="{{ route('landing-page') }}" onclick="toggleMobileMenu()">Home</a>
                         <a href="{{ route('about-us') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">About Us</a>
                         <a href="{{ $workshopBookingUrl }}/workshops" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Workshops</a>
                         <a href="{{ route('contact-us') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Contact Us</a>
