@@ -84,7 +84,7 @@
             .phone-link { top: 330.6px; }
             .email-link { top: 379.3px; }
             .phone-link:hover, .email-link:hover { color: #C5D931; }
-            .download-box { position: absolute; left: 153px; top: 462.6px; width: 532px; height: 129.4px; border: 4px solid #C5D931; box-sizing: border-box; }
+            .download-box { position: absolute; left: 153px; top: 462.6px; width: 532px; height: 129.4px; border: 3px solid #C5D931; box-sizing: border-box; }
             .download-title { position: absolute; left: 155px; top: 476px; width: 528px; margin: 0; text-align: center; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 24px; line-height: 28.6px; color: #000; }
             .badge { position: absolute; display: block; text-decoration: none; z-index: 30; cursor: pointer; }
             .badge-apple { left: 201px; top: 523.7px; width: 129.6px; height: 43.5px; }
@@ -117,10 +117,10 @@
             <div id="mobile-menu-slide" class="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl translate-x-full transition-transform duration-300">
                 <div class="px-4 pt-16"><button type="button" onclick="toggleMobileMenu()" class="p-2 text-[#c7da30]" aria-label="Close menu"><svg class="h-8 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/></svg></button></div>
                 <nav class="px-6 text-[17px]">
-                    <a class="block py-3 text-[#38b6ff]" href="{{ route('landing-page') }}" onclick="toggleMobileMenu()">Home</a>
-                    <a class="block py-3 text-[#38b6ff]" href="{{ route('about-us') }}" onclick="toggleMobileMenu()">About Us</a>
+                   <a class="block py-3 text-[#38b6ff] {{ request()->routeIs('landing-page') ? 'font-bold' : '' }}" href="{{ route('landing-page') }}" onclick="toggleMobileMenu()">Home</a>
+                    <a class="block py-3 text-[#38b6ff] {{ request()->routeIs('about-us') ? 'font-bold' : '' }}" href="{{ route('about-us') }}" onclick="toggleMobileMenu()">About Us</a>
                     <a class="block py-3 text-[#38b6ff]" href="{{ $workshopBookingUrl }}/workshops" onclick="toggleMobileMenu()">Workshops</a>
-                    <a class="block py-3 text-[#38b6ff]" href="{{ route('contact-us') }}" onclick="toggleMobileMenu()">Contact Us</a>
+                    <a class="block py-3 text-[#38b6ff] {{ request()->routeIs('contact-us') ? 'font-bold' : '' }}" href="{{ route('contact-us') }}" onclick="toggleMobileMenu()">Contact Us</a>
                 </nav>
             </div>
         </div>

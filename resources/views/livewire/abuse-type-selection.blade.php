@@ -95,10 +95,10 @@
     <!-- Mobile Menu Overlay -->
     <!-- Mobile Menu Overlay -->
 <div id="mobile-menu" class="fixed inset-0 z-[200] hidden">
-    <div class="fixed inset-0 bg-black bg-opacity-50" onclick="toggleMobileMenu()"></div>
+    <div class="fixed inset-0" onclick="toggleMobileMenu()"></div>
 
     <div id="mobile-menu-slide"
-        class="fixed top-0 right-0 h-full w-64 max-w-[80vw] bg-white shadow-lg">
+        class="fixed top-0 right-0 z-10 h-full w-64 max-w-[80vw] bg-white shadow-lg">
 
         <div class="flex items-center justify-start px-4 pt-16 pb-4">
             <button type="button" onclick="toggleMobileMenu()"
@@ -119,13 +119,13 @@
 
             <a href="{{ route('landing-page') }}"
                onclick="toggleMobileMenu()"
-               class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">
+               class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('landing-page') ? 'font-bold' : '' }}">
                 Home
             </a>
 
             <a href="{{ route('about-us') }}"
                onclick="toggleMobileMenu()"
-               class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">
+               class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('about-us') ? 'font-bold' : '' }}">
                 About Us
             </a>
 
@@ -137,7 +137,7 @@
 
             <a href="{{ route('contact-us') }}"
                onclick="toggleMobileMenu()"
-               class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">
+               class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('contact-us') ? 'font-bold' : '' }}">
                 Contact Us
             </a>
         </nav>

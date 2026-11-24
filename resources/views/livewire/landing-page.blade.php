@@ -50,7 +50,7 @@
                 width: min(100%, 210px);
                 height: 3.5rem;
                 flex-shrink: 0;
-                border: 3px solid #c7da30;
+                border: 4px solid #c7da30;
                 color: #00b0dc;
                 font-family: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
                 font-size: 18px;
@@ -158,64 +158,87 @@
                     overflow-y: visible !important;
                 }
 
-                /* HEADER — identical to the About page.
-                   About uses a 1366px board scaled by width/1366, so its px
-                   values translate to vw: px / 13.66 = vw.
-                   logo: left 88px -> 6.44vw, top 16px -> 1.17vw, w 300px -> 21.96vw
-                   nav:  top 67px -> 4.9vw, font 19.97px -> 1.46vw
-                   nav links: 851.4 -> 62.33vw, 936 -> 68.52vw,
-                              1049.8 -> 76.85vw, 1182.6 -> 86.54vw */
+                /* HEADER — match Contact Us page exactly on desktop.
+                   Contact uses fixed logo (88/16/300px) and nav in a 1366px board
+                   scaled by width/1366, so logo stays fixed while nav scales. */
+                #main-landing-container > header {
+                    position: relative;
+                    z-index: 50;
+                }
+
                 #main-landing-container > header > div {
                     display: block !important;
                     position: relative;
                     padding: 0 !important;
-                    height: 6.8vw;
+                    height: 100px;
+                    min-height: 100px;
                 }
 
                 #main-landing-container .landing-logo-wrap {
                     position: absolute !important;
-                    left: 6.44vw !important;
-                    top: 1.17vw !important;
+                    left: 88px !important;
+                    top: 16px !important;
                     margin: 0 !important;
+                    z-index: 40;
+                    display: block !important;
                 }
 
-                #main-landing-container > header img {
-                    width: 21.96vw !important;
+                #main-landing-container .landing-logo-wrap a,
+                #main-landing-container .landing-logo-wrap img {
+                    display: block !important;
+                }
+
+                #main-landing-container .landing-logo-wrap img {
+                    width: 300px !important;
+                    height: auto !important;
+                    object-fit: contain !important;
+                    object-position: left center !important;
                     margin-left: 0 !important;
                 }
 
-                #main-landing-container .landing-nav {
-                    position: absolute !important;
-                    display: block !important;
-                    top: 4.9vw !important;
-                    left: 0 !important;
-                    width: 100% !important;
-                    gap: 0 !important;
-                    font-size: 1.46vw !important;
-                    line-height: 1.22 !important;
+                #main-landing-container .landing-nav-wrap {
+                    position: absolute;
+                    left: 0;
+                    top: 67px;
+                    width: 100%;
+                    height: 24.4px;
+                    z-index: 30;
                 }
 
-                #main-landing-container .landing-nav a {
-                    position: absolute !important;
-                    top: 0 !important;
-                    font-size: 1.46vw !important;
+                #main-landing-container .landing-nav-scaled {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 1366px;
+                    height: 24.4px;
+                    font-family: Montserrat, sans-serif;
+                    font-size: 19.97px;
+                    line-height: 24.4px;
+                    font-weight: 400;
+                    transform-origin: top left;
+                }
+
+                #main-landing-container .landing-nav-scaled a {
+                    position: absolute;
+                    top: 0;
+                    color: #000;
+                    text-decoration: none;
                     white-space: nowrap;
+                    cursor: pointer;
                 }
 
-                #main-landing-container .landing-nav a:nth-child(1) { left: 62.33vw !important; }
-                #main-landing-container .landing-nav a:nth-child(2) { left: 68.52vw !important; }
-                #main-landing-container .landing-nav a:nth-child(3) { left: 76.85vw !important; }
-                /* Right edges of Contact Us, Administrators button and the
-                   TikTok icon all align at 96vw (1311.4px at 1366w).
-                   Contact Us is nudged +1.46vw so its right edge matches. */
-                #main-landing-container .landing-nav a:nth-child(4) { left: 88vw !important; }
+                #main-landing-container .landing-nav-scaled a:hover { color: #c7da30; }
+                #main-landing-container .landing-nav-scaled .home { left: 851.4px; }
+                #main-landing-container .landing-nav-scaled .about { left: 936px; }
+                #main-landing-container .landing-nav-scaled .workshops { left: 1049.8px; }
+                #main-landing-container .landing-nav-scaled .contact { left: 1182.6px; }
 
                 /* HERO SECTION */
                 #main-landing-container > section {
                     margin-top: 0 !important;
                     min-height: 0 !important;
-                    height: 52vw !important;
-                    padding: 0 6vw 8.5vw 6.5vw !important;
+                    height: 49vw !important;
+                    padding: 0 7vw 7vw 7vw !important;
                     display: flex;
                     flex-direction: column;
                     justify-content: center;
@@ -236,7 +259,7 @@
                     line-height: 1.15 !important;
                     text-align: left !important;
                     margin: 0 !important;
-                    transform: translate(1vw, 3vw) !important;
+                    transform: translate(0.5vw, 3vw) !important;
                 }
 
                 /* IMAGE + BUTTONS */
@@ -246,7 +269,7 @@
 
                 #main-landing-container .landing-hero-img {
                     position: static !important;
-                    transform: translateY(2vw) !important;
+                     transform: translate(0.6vw, 2vw) !important;
                     width: 37vw !important;
                     max-width: none !important;
                     max-height: none !important;
@@ -266,7 +289,7 @@
                     flex-direction: row !important;
                     flex-wrap: nowrap !important;
                     justify-content: flex-end !important;
-                    gap: 1.75vw !important;
+                    gap: 1.65vw !important;
                     max-width: none !important;
                     margin: 0 !important;
                 }
@@ -279,9 +302,9 @@
                 }
 
                 #main-landing-container .landing-btn {
-                    width: 14.3vw !important;
-                    height: 4.7vw !important;
-                    border-width: 0.28vw !important;
+                    width: 13.8vw !important;
+                    height: 4.9vw !important;
+                    border-width: 0.3.9vw !important;
                     font-size: 1.45vw !important;
                     white-space: nowrap;
                 }
@@ -332,44 +355,38 @@
                     border-width: 4px !important;
                 }
             }
+            
         </style>
 
         <header class="relative w-full bg-white shadow-sm md:bg-transparent md:shadow-none z-50">
             <div class="flex justify-between items-center w-full px-6 lg:px-12 py-4">
 
                 <!-- Logo -->
-                <div class="flex items-center ml-4 lg:ml-10 landing-logo-wrap">
-                    <img src="{{ asset('images/logo.png') }}"
-                        alt="Safe Space Logo"
-                        class="w-[120px] sm:w-[140px] md:w-[200px] lg:w-[300px] xl:w-[300px] h-auto object-contain flex-shrink-0">
+                <div class="flex items-center ml-4 lg:ml-0 landing-logo-wrap">
+                    <a href="{{ route('landing-page') }}" class="block">
+                        <img src="{{ asset('images/logo.png') }}"
+                            alt="Safe Space Logo"
+                            class="w-[120px] sm:w-[140px] md:w-[200px] h-auto object-contain flex-shrink-0">
+                    </a>
                 </div>
 
-                <!-- Top Right Links -->
-                <div class="flex items-center gap-4">
+                <!-- Desktop Navigation (contact-exact, scaled) -->
+                <div class="hidden lg:block landing-nav-wrap" id="landing-nav-wrap">
+                    <nav class="landing-nav-scaled" id="landing-nav-scaled" aria-label="Primary">
+                        <a class="home" href="{{ route('landing-page') }}">Home</a>
+                        <a class="about" href="{{ route('about-us') }}">About Us</a>
+                        <a class="workshops" href="{{ $workshopBookingUrl }}/workshops">Workshops</a>
+                        <a class="contact" href="{{ route('contact-us') }}">Contact Us</a>
+                    </nav>
+                </div>
 
-                    <!-- Desktop Navigation -->
-                    <div class="hidden lg:flex landing-nav items-center gap-7 font-[Montserrat] text-[18px] lg:text-[20px] xl:text-[22px]" style="position: relative; top: -10px; left: -20px;">
-                        <a href="{{ route('landing-page') }}" class="text-black transition-colors hover:!text-[#c7da30]">
-                            Home
-                        </a>
-                        <a href="{{ route('about-us') }}" class="text-black transition-colors hover:!text-[#c7da30]">
-                            About Us
-                        </a>
-                        <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops" class="text-black transition-colors hover:!text-[#c7da30]">
-                            Workshops
-                        </a>
-                        <a href="{{ route('contact-us') }}" class="text-black transition-colors hover:!text-[#c7da30]">
-                            Contact Us
-                        </a>
-                    </div>
-
-                    <div class="lg:hidden ml-auto">
-                        <button @click="menuOpen = !menuOpen" class="focus:outline-none relative z-50">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-[#c7da30]">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.75h16.5m-16.5 6.5h16.5m-16.5 6.5h16.5" />
-                            </svg>
-                        </button>
-                    </div>
+                <!-- Mobile menu button -->
+                <div class="lg:hidden ml-auto">
+                    <button @click="menuOpen = !menuOpen" class="focus:outline-none relative z-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-[#c7da30]">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.75h16.5m-16.5 6.5h16.5m-16.5 6.5h16.5" />
+                        </svg>
+                    </button>
                 </div>
 
                 <!-- Mobile Drawer -->
@@ -392,7 +409,7 @@
                     </div>
 
                     <nav class="mt-8 px-6 space-y-2 pb-8 text-[17px]">
-                        <a href="{{ route('landing-page') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Home</a>
+                        <a class="block py-3 text-[#38b6ff] {{ request()->routeIs('landing-page') ? 'font-bold' : '' }}" href="{{ route('landing-page') }}" onclick="toggleMobileMenu()">Home</a>
                         <a href="{{ route('about-us') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">About Us</a>
                         <a href="{{ $workshopBookingUrl }}/workshops" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Workshops</a>
                         <a href="{{ route('contact-us') }}" @click="menuOpen = false" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Contact Us</a>
@@ -411,7 +428,7 @@
         </div>
 
         <!-- STATIC HERO SECTION -->
-        <section class="relative z-20 flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-2 pb-24 lg:pb-20 -mt-20">
+        <section class="relative z-20 flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-2 pb-16 lg:pb-12 -mt-20">
             <div class="w-full max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
 
                 <!-- Left Side: Heading -->
@@ -448,7 +465,7 @@
             </div>
         </section>
 
-        <x-site-footer />
+        <x-site-footer class="page-footer" style="background:#C5D931" />
 
         <style>
             .zoom-stabilize {
@@ -459,28 +476,12 @@
                 will-change: transform, width, height;
             }
 
-            /* Footer: phones and tablets (fixed size) */
-            @media (max-width: 1023px) {
-                #main-landing-container footer {
-                    padding-top: 25px !important;
-                    padding-bottom: 22px !important;
-                }
-            }
-
-            /* Footer: desktop (scales with screen width, same as the rest) */
+            .page-footer { padding-top: 25px !important; padding-bottom: 22px !important; }
             @media (min-width: 1024px) {
-                #main-landing-container footer {
-                    padding-top: 1.7vw !important;
-                    padding-bottom: 1.7vw !important;
-                }
-
-                /* Footer text left edge aligns with the header logo (88px at
-                   1366w = 6.44vw). Footer px padding (16px) + p margin (24px)
-                   already give 40px, so add the remaining 3.52vw. */
-                #main-landing-container footer p {
-                    font-size: 1.4vw !important;
-                    margin-left: 5vw !important;
-                }
+                .page-footer p { position: relative !important; left: 50px !important; }
+            }
+            @media (min-width: 1440px) {
+                .page-footer img { position: relative !important; left: -15px !important; }
             }
 
             /* Cookie notice */
@@ -503,10 +504,23 @@
                     document.documentElement.style.setProperty('--landing-viewport-height', `${window.innerHeight}px`);
                 };
 
+                const fitLandingNav = () => {
+                    const wrap = document.getElementById('landing-nav-wrap');
+                    const nav = document.getElementById('landing-nav-scaled');
+                    if (!wrap || !nav) return;
+                    if (window.innerWidth < 1024) {
+                        nav.style.transform = '';
+                        return;
+                    }
+                    const scale = wrap.clientWidth / 1366;
+                    nav.style.transform = 'scale(' + scale + ')';
+                };
+
                 refreshLandingViewport();
-                window.addEventListener('resize', refreshLandingViewport, { passive: true });
-                window.addEventListener('orientationchange', refreshLandingViewport, { passive: true });
-                window.addEventListener('pageshow', refreshLandingViewport);
+                fitLandingNav();
+                window.addEventListener('resize', () => { refreshLandingViewport(); fitLandingNav(); }, { passive: true });
+                window.addEventListener('orientationchange', () => { refreshLandingViewport(); fitLandingNav(); }, { passive: true });
+                window.addEventListener('pageshow', () => { refreshLandingViewport(); fitLandingNav(); });
             })();
         </script>
     </div>

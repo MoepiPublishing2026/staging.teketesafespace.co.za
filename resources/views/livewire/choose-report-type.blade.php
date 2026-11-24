@@ -94,10 +94,10 @@
 
     <!-- Mobile Menu Overlay -->
     <div id="mobile-menu" class="fixed inset-0 z-50 hidden md:hidden">
-        <div class="fixed inset-0 bg-black bg-opacity-50" onclick="toggleMobileMenu()"></div>
+        <div class="fixed inset-0" onclick="toggleMobileMenu()"></div>
         <div
-            class="fixed top-0 right-0 h-full w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out">
-            <div class="flex items-center justify-between p-4 border-b">
+            class="fixed top-0 right-0 z-10 h-full w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out">
+            <div class="flex items-center justify-between p-4">
                 
                 <button onclick="toggleMobileMenu()" class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100">
                     <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -113,12 +113,12 @@
                     Back
                 </a>
                 <a href="{{ route('landing-page') }}" onclick="toggleMobileMenu()"
-                    class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors"
+                    class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('landing-page') ? 'font-bold' : '' }}"
                     style="font-family: 'Montserrat', sans-serif; font-size: 17px;">
                     Home
                 </a>
                 <a href="{{ route('about-us') }}" onclick="toggleMobileMenu()"
-                    class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors"
+                    class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('about-us') ? 'font-bold' : '' }}"
                     style="font-family: 'Montserrat', sans-serif; font-size: 17px;">
                     About Us
                 </a>
@@ -128,7 +128,7 @@
                     Workshops
                 </a>
                 <a href="{{ route('contact-us') }}" onclick="toggleMobileMenu()"
-                    class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors"
+                    class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('contact-us') ? 'font-bold' : '' }}"
                     style="font-family: 'Montserrat', sans-serif; font-size: 17px;">
                     Contact Us
                 </a>
