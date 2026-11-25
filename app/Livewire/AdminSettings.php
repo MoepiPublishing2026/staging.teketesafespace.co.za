@@ -5,9 +5,9 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use App\Models\User;
+use App\Support\AvatarStore;
 
 class AdminSettings extends Component
 {
@@ -105,24 +105,9 @@ public function updateSettings()
     // Profile picture upload
           if ($this->profile_picture) {
             try {
-
-                if ($user->profile_picture) {
-                    $oldPath = str_replace('public/', '', $user->profile_picture);
-
-                    if (Storage::disk('public')->exists($oldPath)) {
-                        Storage::disk('public')->delete($oldPath);
-                    }
-                }
-
-                $filename = 'profile_' . $user->id . '_' . time() . '.' .
-                    $this->profile_picture->getClientOriginalExtension();
-
-                $path = $this->profile_picture->storeAs(
-                    'profile_pictures',
-                    $filename,
-                    'public'
-                );
-
+                $avatars = app(AvatarStore::class);
+                $path = $avatars->store($this->profile_picture);
+                $avatars->delete($user->profile_picture);
                 $user->profile_picture = $path;
 
                 $this->profile_picture = null;
@@ -182,9 +167,7 @@ public function deleteProfilePicture()
     try {
 
         // Delete image from storage
-        if ($user->profile_picture && Storage::disk('public')->exists($user->profile_picture)) {
-            Storage::disk('public')->delete($user->profile_picture);
-        }
+        app(AvatarStore::class)->delete($user->profile_picture);
 
         // Remove image path from database
         $user->profile_picture = null;

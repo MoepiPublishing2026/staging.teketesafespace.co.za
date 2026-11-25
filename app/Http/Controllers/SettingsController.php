@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
+use App\Support\AvatarStore;
+use Illuminate\Validation\ValidationException;
 
 class SettingsController extends AdminController
 {
@@ -90,34 +92,21 @@ class SettingsController extends AdminController
                     throw new \Exception('Invalid file upload');
                 }
                 
-                // Delete old profile picture if exists
-                if ($user->profile_picture) {
-                    $oldPath = str_replace('public/', '', $user->profile_picture);
-                    if (Storage::disk('public')->exists($oldPath)) {
-                        Storage::disk('public')->delete($oldPath);
-                        Log::info('Old profile picture deleted', [
-                            'user_id' => $user->id,
-                            'old_path' => $oldPath
-                        ]);
-                    }
-                }
-                
-                // Generate unique filename
-                $filename = 'profile_' . $user->id . '_' . time() . '.' . $file->getClientOriginalExtension();
-                
-                // Store file in public/storage/profile_pictures
-                $path = $file->storeAs('profile_pictures', $filename, 'public');
-                
+                // Store the new picture first, then drop the old one (a failed upload keeps the old one).
+                $avatars = app(AvatarStore::class);
+                $path    = $avatars->store($file);
+                $avatars->delete($user->profile_picture);
+
                 // Save path to database
                 $user->profile_picture = $path;
                 
                 Log::info('Profile picture uploaded successfully', [
-                    'user_id' => $user->id,
-                    'path' => $path,
-                    'full_url' => Storage::url($path)
+                    'user_id' => $user->id
                 ]);
                 
                 $updated = true;
+            } catch (ValidationException $e) {
+                return back()->withErrors(['profile_picture' => $e->errors()['profile_picture'][0] ?? 'Failed to upload profile picture.'])->withInput();
             } catch (\Exception $e) {
                 Log::error('Profile picture upload failed', [
                     'error' => $e->getMessage(),
@@ -172,10 +161,7 @@ class SettingsController extends AdminController
         
         if ($user->profile_picture) {
             try {
-                $path = str_replace('public/', '', $user->profile_picture);
-                if (Storage::disk('public')->exists($path)) {
-                    Storage::disk('public')->delete($path);
-                }
+                app(AvatarStore::class)->delete($user->profile_picture);
                 
                 $user->profile_picture = null;
                 $user->save();

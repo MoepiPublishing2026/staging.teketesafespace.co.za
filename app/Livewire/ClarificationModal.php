@@ -37,10 +37,14 @@ public function submitClarification()
 
     // 3. Identify all relevant Admins
     // Get School-level admins
-    $schoolAdmins = User::where('role', 'school')
-        ->where('school_name', $this->report->school_name)
-        ->pluck('email')
-        ->toArray();
+    // By school id (names are not unique). No id on the report = notify no school admin rather than
+    // the wrong one (where('school_id', null) would match every unlinked school admin).
+    $schoolAdmins = filled($this->report->school_id)
+        ? User::where('role', 'school')
+            ->where('school_id', $this->report->school_id)
+            ->pluck('email')
+            ->toArray()
+        : [];
 
     // Get Super Admins (The main system users)
     $superAdmins = User::where('role', 'admin')->pluck('email')->toArray();

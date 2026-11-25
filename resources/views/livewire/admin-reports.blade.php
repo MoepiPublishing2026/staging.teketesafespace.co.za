@@ -1222,7 +1222,6 @@ line-height: 1.25;
                                                  class="w-32 h-auto mt-2 border rounded shadow cursor-pointer"
                                                  wire:click="showImage({{ $loop->index }})">
 
-                                            <img src="{{ $publicUrl }}" alt="Attachment" class="w-32 h-auto mt-2 border rounded shadow cursor-pointer" wire:click="showImage('{{ $filePath }}')">
 
                                         @elseif ($isVideo)
                                             <video controls class="w-48 h-auto mt-2 border rounded shadow">
@@ -1273,7 +1272,7 @@ line-height: 1.25;
 
                                 
 
-                                <button wire:click="permanentBlock('{{ $selectedReport->reporter_email }}')"
+                                <button wire:click="permanentBlock(@js($selectedReport->reporter_email))"
                                         wire:confirm="Are you sure? This will permanently prevent this email ({{ $selectedReport->reporter_email }}) from making future reports."
                                         style="background-color: #38b6ff; color: #ffffff; padding: 12px 28px; border-radius: 8px; font-weight: 400 !important; font-size: 15px; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif;">
                                     Block Reporter

@@ -535,12 +535,7 @@
             }, 300); // Matches the 300ms duration-300 transition time
         }
     }
-    document.addEventListener('DOMContentLoaded', () => {
-    const menuBtn = document.getElementById('mobile-menu-button');
-    if (menuBtn) {
-        menuBtn.addEventListener('click', toggleMobileMenu);
-    }
-});
+        document.getElementById('mobile-menu-button')?.addEventListener('click', toggleMobileMenu);
        
 
         (function() {
@@ -775,72 +770,83 @@ clearTimeout(timer);
                 }
             }
 
-            document.addEventListener('click', function(e) {
-                if (!input.contains(e.target) && !dropdown.contains(e.target)) clearSuggestions();
-            });
+            function dismissSuggestions(event) {
+                if (!input.contains(event.target) && !dropdown.contains(event.target)) clearSuggestions();
+            }
+
+            document.addEventListener('click', dismissSuggestions);
+            document.addEventListener('livewire:navigating', () => {
+                document.removeEventListener('click', dismissSuggestions);
+                clearTimeout(timer);
+                clearTimeout(existsTimer);
+            }, { once: true });
         })();
+    </script>
 
-        function runSuspensionTimer() {
-            const display = document.getElementById('timer-display');
-            if (!display || !display.dataset.expiry) return;
-            const expiryDate = new Date(display.dataset.expiry).getTime();
-            if (window.suspensionInterval) clearInterval(window.suspensionInterval);
-            window.suspensionInterval = setInterval(function() {
-                const now = new Date().getTime();
-                const distance = expiryDate - now;
-                if (distance < 0) {
-                    clearInterval(window.suspensionInterval);
-                    display.innerHTML = "EXPIRED";
-                    setTimeout(() => { window.location.reload(); }, 1000);
-                    return;
-                }
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                let timerParts = [];
-                if (days > 0) timerParts.push(days + "d");
-                timerParts.push(hours + "h");
-                display.innerHTML = timerParts.join(" ");
-            }, 1000);
-        }
-
-        document.addEventListener('livewire:init', () => {
-            runSuspensionTimer();
-            Livewire.on('start-suspension-countdown', (event) => {
-                const data = Array.isArray(event) ? event[0] : event;
+    <script data-navigate-once>
+        (() => {
+            function runSuspensionTimer() {
                 const display = document.getElementById('timer-display');
-                if (display) {
+                if (!display || !display.dataset.expiry) return;
+                const expiryDate = new Date(display.dataset.expiry).getTime();
+                if (window.suspensionInterval) clearInterval(window.suspensionInterval);
+                window.suspensionInterval = setInterval(function() {
+                    const now = new Date().getTime();
+                    const distance = expiryDate - now;
+                    if (distance < 0) {
+                        clearInterval(window.suspensionInterval);
+                        display.innerHTML = "EXPIRED";
+                        setTimeout(() => { window.location.reload(); }, 1000);
+                        return;
+                    }
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    let timerParts = [];
+                    if (days > 0) timerParts.push(days + "d");
+                    timerParts.push(hours + "h");
+                    display.innerHTML = timerParts.join(" ");
+                }, 1000);
+            }
+
+            document.addEventListener('livewire:init', runSuspensionTimer, { once: true });
+            window.addEventListener('start-suspension-countdown', (event) => {
+                const data = Array.isArray(event.detail) ? event.detail[0] : event.detail;
+                const display = document.getElementById('timer-display');
+                if (display && data?.expiresAt) {
                     display.dataset.expiry = data.expiresAt;
                     runSuspensionTimer();
                 }
             });
-        });
 
-        let countdownInterval;
+            function startCountdown() {
+                const display = document.getElementById('timer-display');
+                if (!display) return;
+                const expiryDate = new Date(display.getAttribute('data-expiry')).getTime();
+                if (window.activeTimer) clearInterval(window.activeTimer);
+                window.activeTimer = setInterval(function() {
+                    const now = new Date().getTime();
+                    const distance = expiryDate - now;
+                    if (distance < 0) {
+                        clearInterval(window.activeTimer);
+                        display.innerHTML = "Suspension Expired. Please refresh.";
+                        return;
+                    }
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                    display.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`; // security-lint:ignore numeric countdown only
+                }, 1000);
+            }
 
-        function startCountdown() {
-            const display = document.getElementById('timer-display');
-            if (!display) return;
-            const expiryDate = new Date(display.getAttribute('data-expiry')).getTime();
-            if (window.activeTimer) clearInterval(window.activeTimer);
-            window.activeTimer = setInterval(function() {
-                const now = new Date().getTime();
-                const distance = expiryDate - now;
-                if (distance < 0) {
-                    clearInterval(window.activeTimer);
-                    display.innerHTML = "Suspension Expired. Please refresh.";
-                    return;
-                }
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-                display.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`; // security-lint:ignore numeric countdown only
-            }, 1000);
-        }
-
-        document.addEventListener('livewire:initialized', startCountdown);
-        document.addEventListener('livewire:navigated', startCountdown);
-        window.addEventListener('restart-timer', () => { setTimeout(startCountdown, 100); });
+            document.addEventListener('livewire:initialized', startCountdown);
+            document.addEventListener('livewire:navigated', startCountdown);
+            window.addEventListener('restart-timer', () => { setTimeout(startCountdown, 100); });
+            document.addEventListener('livewire:navigating', () => {
+                clearInterval(window.suspensionInterval);
+                clearInterval(window.activeTimer);
+            });
+        })();
     </script>
 
 

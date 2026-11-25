@@ -24,6 +24,8 @@ class User extends Authenticatable
         'password',
         'role',
         'school_name',
+        'district_id',
+        'province_id',
         'phone',
         // 'is_subscribed',
         'profile_picture',
@@ -52,28 +54,17 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * Get the URL for the user's profile picture.
-     * Tries storage (Laravel symlink) first, then public/profile_pictures/ for compatibility.
-     */
+    /** Get the authenticated URL for the user's private profile picture. */
     public function getProfilePictureUrlAttribute(): ?string
     {
         if (empty($this->profile_picture)) {
             return null;
         }
 
-        $path = $this->profile_picture;
-        $storagePath = public_path('storage/' . $path);
-        $publicPath = public_path('profile_pictures/' . basename($path));
-
-        if (file_exists($storagePath)) {
-            return asset('storage/' . $path);
-        }
-        if (file_exists($publicPath)) {
-            return asset('profile_pictures/' . basename($path));
-        }
-        // Default to storage URL (e.g. when symlink exists but file_exists fails)
-        return asset('storage/' . $path);
+        return route('avatars.show', [
+            'user' => $this->id,
+            'v' => substr(sha1((string) $this->profile_picture), 0, 10),
+        ], false);
     }
     
     
@@ -119,9 +110,8 @@ class User extends Authenticatable
             return true;
         }
 
-        return strcasecmp(
-            trim((string) $report->school_name),
-            trim((string) $this->school_name)
-        ) === 0;
+        return filled($this->school_id)
+            && filled($report->school_id)
+            && (int) $this->school_id === (int) $report->school_id;
     }
 }

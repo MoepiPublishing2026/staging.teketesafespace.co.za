@@ -26,13 +26,12 @@ class SchoolAdminReportsController extends AdminController
             abort(403, 'Unauthorized');
         }
 
-        $schoolName = $user->school_name;
-
-        if (!$schoolName) {
+        if (blank($user->school_id)) {
             abort(404, 'User does not have a school assigned. Please contact administrator.');
         }
 
-        $school = School::where('school_name', $schoolName)->first();
+         // By id: school names are not unique.
+        $school = School::find($user->school_id);
 
         if (!$school) {
             abort(404, 'School not found in database. Please contact administrator.');
@@ -40,7 +39,7 @@ class SchoolAdminReportsController extends AdminController
 
         // Start query filtered by this admin's school
         $query = Report::with(['province', 'district', 'school', 'abuseType', 'subtype'])
-            ->where('school_name', $schoolName);
+            ->forSchoolAdmin($user);
 
         // 1. Global / Case Number Search
         if ($request->filled('case_number')) {
@@ -144,7 +143,7 @@ class SchoolAdminReportsController extends AdminController
             )
             ->get();
 
-        $gradeOptions = Report::where('school_name', $schoolName)
+        $gradeOptions = Report::forSchoolAdmin($user)
             ->whereNotNull('grade')
             ->where('grade', '!=', '')
             ->distinct()

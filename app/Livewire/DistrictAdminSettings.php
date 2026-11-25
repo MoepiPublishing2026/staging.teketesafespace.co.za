@@ -6,10 +6,10 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use App\Models\User;
 use App\Models\District;
+use App\Support\AvatarStore;
 
 class DistrictAdminSettings extends Component
 {
@@ -81,17 +81,10 @@ class DistrictAdminSettings extends Component
         // Handle profile picture upload (same logic you had)
         if ($this->profile_picture) {
             try {
-                if ($user->profile_picture) {
-                    Storage::disk('public')->delete($user->profile_picture);
-                }
-                $path = $this->profile_picture->store('profile_pictures', 'public');
+                $avatars = app(AvatarStore::class);
+                $path = $avatars->store($this->profile_picture);
+                $avatars->delete($user->profile_picture);
                 $user->profile_picture = $path;
-                // copy to public/storage for direct access (if you rely on that)
-                $source = storage_path('app/public/' . $path);
-                $destination = public_path('storage/' . $path);
-                $destinationDir = dirname($destination);
-                if (!file_exists($destinationDir)) mkdir($destinationDir, 0777, true);
-                @copy($source, $destination);
                 $this->profile_picture = null;
                 $updated = true;
             } catch (\Exception $e) {

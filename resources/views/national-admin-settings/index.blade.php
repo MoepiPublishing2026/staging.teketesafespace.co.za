@@ -414,7 +414,7 @@ button.submit-btn {
                                     <!-- Image preview (shown after upload or if picture exists) -->
                                     <img id="profile-picture-preview" 
                                          @if($user->profile_picture)
-                                            src="{{ Storage::url($user->profile_picture) }}"
+                                            src="{{ $user->profile_picture_url }}"
                                          @else
                                              src=""
                                              style="display:none;"

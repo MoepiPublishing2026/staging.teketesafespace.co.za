@@ -80,7 +80,7 @@
                             @if($profile_picture)
                                 <img src="{{ $profile_picture->temporaryUrl() }}" class="w-32 h-32 rounded-full object-cover border-4 border-[#c7da30]">
                             @elseif(auth()->user()->profile_picture)
-                                <img src="{{ asset('storage/' . auth()->user()->profile_picture) }}" class="w-32 h-32 rounded-full object-cover border-4 border-[#c7da30]">
+                                <img src="{{ auth()->user()->profile_picture_url }}" class="w-32 h-32 rounded-full object-cover border-4 border-[#c7da30]">
                             @else
                                 <div class="w-32 h-32 rounded-full bg-gray-300 flex items-center justify-center border-4 border-[#c7da30]">
                                     <svg class="w-16 h-16 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
