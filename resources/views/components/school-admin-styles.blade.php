@@ -98,7 +98,7 @@ body.sa-app .subtitle {
     font-size: 14px !important;
     font-weight: var(--sa-weight-regular) !important;
     color: var(--sa-text-muted) !important;
-    margin-bottom: 2rem !important;
+    margin-bottom: 0,5rem !important;
     text-align: left;
     Width: 484px;
     Height: 22.3px;
