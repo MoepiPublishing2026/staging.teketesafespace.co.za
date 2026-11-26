@@ -918,63 +918,7 @@ line-height: 1.25;
 
             <div class="reports-table-wrap">
 
-                <table class="reports-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 12.18%;">Case Number</th>
-                            <th style="width: 17.44%;">Full Name</th>
-                            <th style="width: 12.56%;">Report Type</th>
-                            <th style="width: 13.46%;">Grade</th>
-                            <th style="width: 14.87%;">Status</th>
-                            <th style="width: 9.36%;">Anonymous</th>
-                            <th style="width: 8.72%;">Created At</th>
-                            <th style="width: 11.41%;">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($reports as $report)
-                          @php
-                                $displayName = $report->is_anonymous 
-                                    ? 'Anonymous' 
-                                    :  $report->full_name;
-                            @endphp
-                            <tr wire:click="showReport({{ (int) $report->id }})">
-                                <td class="case-number">{{ $report->case_number }}</td>
-                                <td title="{{ $displayName }}">{{ $displayName }}</td>
-                                <td>{{ $report->abuseType->type_name ?? 'N/A' }}</td>
-                                <td>{{ $report->grade ?? 'N/A' }}</td>
-                                <td>
-                                    <span class="status-pill">{{ $formatStatusLabel($report->status) }}</span>
-                                </td>
-                                <td>{{ $report->is_anonymous ? 'YES' : 'NO' }}</td>
-                                <td>{{ $report->created_at?->format('Y-m-d') ?? 'N/A' }}</td>
-                                <td>
-                                    <label class="sr-only" for="status-{{ $report->id }}">Update status for {{ $report->case_number }}</label>
-                                    <select
-                                        id="status-{{ $report->id }}"
-                                        wire:change.stop="promptForStatusUpdate({{ $report->id }}, $event.target.value)"
-                                        onclick="event.stopPropagation()"
-                                        class="action-select"
-                                    >
-                                        <option value="">--Update--</option>
-                                        <option value="awaiting-resolution">Awaiting Resolution</option>
-                                        <option value="under-review">Under Review</option>
-                                        <option value="forwarded">Forwarded</option>
-                                        <option value="closed">Closed</option>
-                                        <option value="unresolved">Unresolved</option>
-                                        <option value="false-report">False Report</option>
-                                    </select>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="8" style="height: 96px; color: #9ca3af;">
-                                    No reports match your current filters.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                
             </div>
 
     <table class="reports-table">
@@ -1282,7 +1226,7 @@ line-height: 1.25;
 
                             <button wire:click="closeReport"
                                     style="background-color: #38b6ff; color: #ffffff; padding: 12px 32px; border-radius: 8px; font-weight: 400 !important; font-size: 15px; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif;">
-                                Close
+                                Cancel
                             </button>
                             
                     </div>
@@ -1310,7 +1254,7 @@ line-height: 1.25;
                             </div>
                             <div>
                                 @if($newStatus === 'false-report')
-                                    <h2 style="margin: 0; font-size: 24px; font-weight: 700; color: #000000 ! important; line-height: 1.2;">FLAGGING REPORT</h2>
+                                    <h2 style="margin: 0; font-size: 26px !important; font-weight: 500 !important; color: #000000 ! important; line-height: 1.2;">FLAGGING REPORT</h2>
                                 @else
                                     <h2 style="margin: 0; font-size: 24px; font-weight: 700; color: #000000 ! important; line-height: 1.2;">UPDATE STATUS</h2>
                                 @endif

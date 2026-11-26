@@ -835,12 +835,12 @@ body.pa-app .page-link[aria-current="page"] {
 <body class="pa-app">
 
 {{-- Report Details Modal --}}
-{{-- Report Details Modal --}}
+
 <div class="modal-backdrop" id="reportModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" style="background: #fff; border: 3px solid #d7e47a; border-radius: 16px; width: 950px; max-width: 95vw; max-height: 95vh; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+    <div class="modal-card" role="dialog" aria-modal="true" style="background: #fff; border: 3px solid #d7e47a; border: none; width: 950px; max-width: 95vw; max-height: 95vh; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
         
         <!-- Close X Button -->
-        <button type="button" onclick="closeReportModal()" style="position: absolute; top: 20px; right: 25px; background: transparent; border: none; font-size: 28px; font-weight: 400; color: #000; cursor: pointer; padding: 0; line-height: 1; z-index: 10;">&times;</button>
+        <button type="button" onclick="closeReportModal()" style="position: absolute; top: 20px; right: 25px; background: transparent !important; border: none !important; box-shadow: none !important; font-size: 45px !important; font-weight: 300 !important; color: #000; cursor: pointer; padding: 0; line-height: 1; z-index: 10;">&times;</button>
 
         <div style="padding: 2.5rem 3rem; overflow-y: auto; flex: 1;">
             
@@ -848,10 +848,10 @@ body.pa-app .page-link[aria-current="page"] {
             <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px;">
                 <div style="width: 56px; height: 56px; background-color: #c7da30; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <!-- YOUR CUSTOM IMAGE HERE -->
-                    <img src="{{ asset('images/21.png') }}" alt="Report Icon" style="width: 32px; height: 32px; object-fit: contain;">
+                    <img src="{{ asset('images/21.png') }}" alt="Report Icon" style="width: 45px; height: 45px; object-fit: contain;">
                 </div>
                 <div>
-                    <h2 style="margin: 0; font-size: 26px; font-weight: 700; color: #000000; line-height: 1.2;">Report Details</h2>
+                    <h2 style="margin: 0; font-size: 26px !important; font-weight: 500 !important; color: #000000 !important; line-height: 1.2;">Report Details</h2>
                     <p id="modalCaseNumber" style="margin: 0; font-size: 18px; font-weight: 400; color: #4b5563;"></p>
                 </div>
             </div>
@@ -862,7 +862,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 1 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/34.png') }}" alt="User" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/34.png') }}" alt="User" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Full Name</span>
@@ -871,7 +871,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/23.png') }}" alt="Type" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/23.png') }}" alt="Type" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Type:</span>
@@ -880,7 +880,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/26.png') }}" alt="Subtype" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/26.png') }}" alt="Subtype" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Subtype:</span>
@@ -891,7 +891,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 2 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/22.png') }}" alt="Email" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/22.png') }}" alt="Email" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Email:</span>
@@ -900,7 +900,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/16.png') }}" alt="ID" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/16.png') }}" alt="ID" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Report ID:</span>
@@ -909,7 +909,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/calendar.png') }}" alt="Calendar" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/24.png') }}" alt="Calendar" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Latest Reason:</span>
@@ -920,7 +920,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 3 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/phone.png') }}" alt="Phone" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/25.png') }}" alt="Phone" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Phone:</span>
@@ -929,7 +929,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/status.png') }}" alt="Status" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/30.png') }}" alt="Status" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Current Status:</span>
@@ -941,7 +941,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 4 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/school.png') }}" alt="School" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/28.png') }}" alt="School" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">School:</span>
@@ -950,7 +950,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/grade.png') }}" alt="Grade" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/27.png') }}" alt="Grade" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Grade:</span>
@@ -969,7 +969,7 @@ body.pa-app .page-link[aria-current="page"] {
             <div>
                 <div style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 400; color: #000; margin-bottom: 12px;">
                     <div style="width: 36px; height: 36px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
-                        <img src="{{ asset('images/attachment.png') }}" alt="Attachment" style="width: 18px; height: 18px; object-fit: contain;">
+                        <img src="{{ asset('images/31.png') }}" alt="Attachment" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     Attachments
                 </div>
@@ -1306,10 +1306,23 @@ function openReportModal(reportId) {
         attachmentSpan.replaceChildren();
 
         if (report.attachments && report.attachments.length > 0) {
+
+
+
+
             report.attachments.forEach((filePath, i) => {
                 const ext       = filePath.split('.').pop().toLowerCase();
                 const publicUrl = (report.attachment_urls || [])[i];   // authenticated handler URL
                 if (!publicUrl) return;
+
+
+            });
+
+            report.attachments.forEach(filePath => {
+                const ext = filePath.split('.').pop().toLowerCase();
+                const publicUrl = `/storage/${filePath.replace(/^\/+/, '')}`;
+
+
                 let elem;
 
                 if (['jpg','jpeg','png','gif','bmp','webp','svg'].includes(ext)) {

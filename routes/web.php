@@ -201,3 +201,6 @@ Route::view('/about-us', 'about.index')->name('about-us');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/admin/fetch-dashboard-data', [AdminDashboardController::class, 'fetchData'])->name('admin.fetchData');
+
+
+
