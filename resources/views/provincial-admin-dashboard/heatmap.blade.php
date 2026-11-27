@@ -144,18 +144,7 @@
             gap: 0.75rem;
             align-items: flex-end;
         }
-        .filters select,
-        .filters input[type="date"] {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 15px;
-            font-weight: 400;
-            padding: 0.5rem 0.65rem;
-            border: 1px solid #111827;
-            border-radius: 6px;
-            background: #fff;
-            color: #545454;
-            min-width: 140px;
-        }
+       
         .filters label {
             display: flex;
             flex-direction: column;
@@ -385,6 +374,905 @@
         }
     </style>
     <x-provincial-admin-styles />
+
+    <style>
+        /* ===== Provincial heatmap: prototype alignment overrides ===== */
+        :root {
+            --heat-blue: #38b6ff;
+            --heat-lime: #c7da30;
+            --heat-border: #e5e7eb;
+            --heat-text: #34495e;
+        }
+
+        html, body, body.pa-app {
+            background: #fff !important;
+            color: var(--heat-text) !important;
+            font-family: 'Montserrat', sans-serif !important;
+        }
+
+        .main-panel {
+            min-width: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .topbar {
+            flex: 0 0 112px;
+            height: 112px;
+            min-height: 112px;
+            width: 100%;
+            padding: 24px 2.5rem 12px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+            background: #fff;
+            border: 0;
+            box-shadow: none;
+        }
+
+        .page-heading {
+            min-width: 0;
+            padding-top: 3px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 7px !important;
+            padding: 0 !important;
+            color: #34495e !important;
+            font-size: 18px !important;
+            line-height: 1.25;
+            font-weight: 800 !important;
+            letter-spacing: 0;
+            text-align: left !important;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 span {
+            display: block;
+            color: #b4cf20;
+        }
+
+        .page-heading .subtitle {
+            margin: 0;
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .profile {
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-avatar {
+            width: 42px;
+            height: 42px;
+            flex-basis: 42px;
+        }
+
+        .profile .meta {
+            padding-top: 0;
+        }
+
+        .profile .meta > span:first-child {
+            color: var(--heat-blue);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .profile .meta .role {
+            margin-top: 1px;
+            font-size: 11px;
+        }
+
+        .dashboard-scroll {
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 8px 2.5rem 28px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        .filter-panel {
+            position: relative;
+            margin: 0 0 22px;
+            padding: 12px 14px 12px 16px;
+            border: 0;
+            border-left: 3px solid var(--heat-lime);
+            border-radius: 8px;
+            box-shadow: none;
+            background: #fff;
+        }
+
+        .filter-panel h2 {
+            position: relative;
+            margin: 0 0 9px !important;
+            color: #64748b !important;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .filter-panel h2::before {
+            content: "▽";
+            display: inline-block;
+            margin-right: 7px;
+            color: var(--heat-blue);
+            font-size: 15px;
+        }
+
+        .filter-panel hr {
+            display: none;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: minmax(105px, .8fr) minmax(180px, 1.8fr)
+                minmax(125px, 1fr) minmax(105px, .8fr)
+                minmax(135px, 1.2fr) minmax(135px, 1.2fr) minmax(120px, 1fr);
+            gap: 8px 10px;
+            align-items: end;
+        }
+
+        .filters select,
+        .filters input[type="date"] {
+            width: 100%;
+            min-width: 0;
+            height: 60px;
+            padding: 5px 9px;
+            border: 10px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fff;
+            color: #64748b;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            outline: none;
+        }
+
+        .filters select:focus,
+        .filters input[type="date"]:focus {
+            border-color: var(--heat-blue);
+            box-shadow: 0 0 0 px rgba(25, 162, 242, 0.12);
+        }
+
+        .filters select:disabled {
+            background: #f8fafc;
+            opacity: .65;
+        }
+
+        .filters label {
+            min-width: 0;
+            gap: 3px;
+            color: #0c6aee;
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .filter-refresh {
+            height: 3px;
+            padding: 0 12px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--heat-blue);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .filter-refresh:hover {
+            background: #159eea;
+        }
+
+        .filter-chips {
+            margin-top: 9px;
+        }
+
+        .heatmap-summary {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .heatmap-summary-card {
+            min-width: 0;
+            min-height: 80px;
+            display: grid;
+            grid-template-columns: 38px minmax(0, 1fr);
+            grid-template-rows: auto auto;
+            align-items: center;
+            column-gap: 10px;
+            padding: 12px 16px;
+            border: 0;
+            border-bottom: 1px solid var(--heat-blue);
+            border-left: 1px solid var(--heat-blue);
+            border-radius: 10px;
+            background: #fff;
+        }
+
+
+        .heatmap-summary-card .label {
+            grid-column: 2;
+            grid-row: 1;
+            align-self: end;
+            margin: 0;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.4;
+            font-weight: 600;
+            letter-spacing: 0;
+        }
+
+        .heatmap-summary-card .value {
+            grid-column: 2;
+            grid-row: 2;
+            align-self: start;
+            color: var(--heat-blue);
+            font-size: 44px;
+            line-height: 1.1;
+            font-weight: 500;
+        }
+
+        .heatmap-summary-card .value span {
+            color: var(--heat-blue) !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+        }
+
+        .heatmap-panel,
+        .map-panel {
+            width: 100%;
+            margin: 0 0 22px;
+            padding: 0;
+            overflow: visible;
+            border: 0;
+            border-radius: 0;
+            background: #fff;
+            box-shadow: none;
+        }
+
+        .heatmap-panel h2,
+        .map-panel h2 {
+            margin: 0 0 8px;
+            color: #111827 !important;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .heatmap-toolbar {
+            margin: 0 0 9px;
+        }
+
+        .heatmap-view-toggle {
+            gap: 7px;
+        }
+
+        .heatmap-view-toggle button {
+            padding: 5px 9px;
+            border: 1px solid var(--heat-blue);
+            border-radius: 8px;
+            background: var(--heat-blue);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .heatmap-view-toggle button:hover,
+        .heatmap-view-toggle button.active {
+            border-color: #159eea;
+            background: #159eea;
+            color: #fff;
+        }
+
+        .heatmap-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e5e7eb;
+        }
+
+        .heatmap-table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            table-layout: auto;
+            font-size: 9px;
+        }
+
+        .heatmap-table th,
+        .heatmap-table td {
+            height: 38px;
+            padding: 5px 7px;
+            border: 1px solid #e5e7eb;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .heatmap-corner,
+        .heatmap-col {
+            min-width: 0;
+            background: #e8e8e8;
+            color: #334155;
+            font-size: 8px;
+            font-weight: 700;
+            white-space: normal;
+        }
+
+        .heatmap-corner,
+        .heatmap-row {
+            min-width: 100px;
+        }
+
+        .heatmap-row {
+            padding-left: 7px;
+            background: #fff;
+            color: #111827;
+            font-size: 8px;
+            font-weight: 700;
+            text-align: center !important;
+            text-transform: uppercase;
+        }
+
+        .heatmap-cell {
+            min-width: 48px;
+            color: #fff !important;
+            font-size: 9px;
+            font-weight: 700;
+            text-shadow: none;
+        }
+
+        .heatmap-cell.heat-band-0,
+        .heatmap-total-cell.heat-band-0 {
+            background-color: #b1c658;
+        }
+
+        .heatmap-cell.heat-band-1,
+        .heatmap-total-cell.heat-band-1 {
+            background-color: #ffb323;
+            color: #fff;
+        }
+
+        .heatmap-cell.heat-band-2,
+        .heatmap-total-cell.heat-band-2 {
+            background-color: #ed1c24;
+            color: #fff;
+        }
+
+        .heatmap-total-cell {
+            font-size: 8px;
+        }
+
+        .heatmap-total-row th,
+        .heatmap-total-row td {
+            height: 27px;
+            background: #fff;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .heatmap-table tr.heatmap-row-active th.heatmap-row {
+            background: var(--heat-blue);
+            color: #fff;
+        }
+
+        .heatmap-scale-wrap {
+            margin-top: 16px;
+        }
+
+        .heatmap-scale {
+            gap: 5px;
+            font-size: 8px;
+        }
+
+        .heatmap-scale-bar {
+            width: 175px;
+            height: 12px;
+            border: 0;
+            background: linear-gradient(to right, #b1c658 0%, #fdd103 50%, #ed1c24 100%);
+        }
+
+        .map-panel {
+            padding-top: 2px;
+        }
+
+        .map-panel h2 {
+            margin-bottom: 10px;
+        }
+
+        .map-source-note {
+            margin: 0 0 8px;
+            color: #94a3b8;
+            font-size: 9px;
+        }
+
+        .district-map-container {
+            width: 100%;
+            height: 420px;
+            min-height: 320px;
+            max-height: 460px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .district-map-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-legend {
+            top: 16px;
+            left: 16px;
+            right: auto;
+            bottom: auto;
+            padding: 9px 11px;
+            border: 1px solid #e5e7eb;
+            border-radius: 7px;
+            box-shadow: none;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .map-legend-row {
+            gap: 9px;
+            margin-top: 7px;
+            color: #334155;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .map-legend-swatch {
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+        }
+
+        .map-legend-swatch.high { background: #ed1c24; }
+        .map-legend-swatch.medium { background: #ffb323; }
+        .map-legend-swatch.low { background: #b1c658; }
+
+        @media (max-width: 1100px) {
+            .filters {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 900px) {
+            .topbar {
+                flex-basis: auto;
+                height: auto;
+                min-height: 92px;
+                padding: 16px 18px 8px 60px;
+                align-items: flex-start;
+            }
+
+            .page-heading h1 {
+                font-size: 15px !important;
+            }
+
+            .profile .meta > span:first-child {
+                font-size: 10px;
+            }
+
+            .dashboard-scroll {
+                padding: 8px 16px 24px;
+            }
+
+            .filters {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .heatmap-summary {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .district-map-container {
+                height: min(420px, 65vh);
+                min-height: 300px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .topbar {
+                gap: 10px;
+                padding-right: 12px;
+            }
+
+            .profile {
+                gap: 6px;
+            }
+
+            .profile-avatar {
+                width: 34px;
+                height: 34px;
+                flex-basis: 34px;
+            }
+
+            .page-heading .subtitle {
+                max-width: 210px;
+                font-size: 9px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .filter-refresh {
+                grid-column: 1 / -1;
+            }
+        }
+    </style>
+
+    <style>
+        /* Final layout correction: override shared admin component defaults. */
+        body.pa-app {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: stretch !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            overflow: hidden !important;
+        }
+
+        /* Keep the complete navigation visible; the previous layout squeezed it. */
+        body.pa-app #pa-sidebar {
+            position: relative !important;
+            inset: auto !important;
+            left: auto !important;
+            transform: none !important;
+            width: 155px !important;
+            min-width: 155px !important;
+            max-width: 155px !important;
+            flex: 0 0 155px !important;
+            height: 100vh !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            z-index: 30 !important;
+        }
+
+        body.pa-app .main-panel {
+            position: relative !important;
+            display: flex !important;
+            flex: 1 1 calc(100% - 155px) !important;
+            width: calc(100% - 155px) !important;
+            max-width: calc(100% - 155px) !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            height: 100vh !important;
+            overflow: hidden !important;
+        }
+
+        /* Header: force a genuine left/right two-column layout. */
+        body.pa-app .main-panel > .topbar {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto !important;
+            align-items: start !important;
+            justify-content: initial !important;
+            column-gap: 20px !important;
+            flex: 0 0 112px !important;
+            width: 100% !important;
+            height: 112px !important;
+            min-height: 112px !important;
+            padding: 24px 40px 10px !important;
+            margin: 0 !important;
+            text-align: left !important;
+        }
+
+        body.pa-app .main-panel > .topbar > .page-heading {
+            display: block !important;
+            width: 100% !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 3px 0 0 !important;
+            text-align: left !important;
+            justify-self: start !important;
+        }
+
+        body.pa-app .main-panel > .topbar > .page-heading h1 {
+            display: block !important;
+            width: 100% !important;
+            margin: 0 0 7px !important;
+            padding: 0 !important;
+            color: #34495e !important;
+            font-family: 'Montserrat', sans-serif !important;
+            font-size: 36px !important;
+            font-weight: 800 !important;
+            line-height: 1.25 !important;
+            letter-spacing: 0 !important;
+            text-align: left !important;
+            text-transform: uppercase !important;
+        }
+
+        body.pa-app .main-panel > .topbar > .page-heading h1 span {
+            display: block !important;
+            color: #b4cf20 !important;
+        }
+
+        body.pa-app .main-panel > .topbar > .page-heading .subtitle {
+            display: block !important;
+            margin: 0 !important;
+            color: #64748b !important;
+            font-size: 18px !important;
+            line-height: 1.4 !important;
+            text-align: left !important;
+        }
+
+        body.pa-app .main-panel > .topbar > .profile {
+            display: flex !important;
+            align-items: center !important;
+            justify-self: end !important;
+            align-self: start !important;
+            flex: 0 0 auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            gap: 10px !important;
+            white-space: nowrap !important;
+        }
+
+        body.pa-app .main-panel > .topbar > .profile .meta {
+            padding: 0 !important;
+            text-align: right !important;
+        }
+
+        body.pa-app .main-panel > .topbar > .profile .meta > span:first-child {
+            color: #38b6ff !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+        }
+
+        body.pa-app .main-panel > .topbar > .profile .meta .role {
+            color: #64748b !important;
+            font-size: 11px !important;
+            font-weight: 400 !important;
+        }
+
+        body.pa-app .main-panel > .topbar > .profile .profile-avatar {
+            width: 42px !important;
+            height: 42px !important;
+            flex: 0 0 42px !important;
+        }
+
+        body.pa-app .dashboard-scroll {
+            flex: 1 1 auto !important;
+            width: 100% !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 8px 40px 28px !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+
+        /* Match the prototype's two-row filter arrangement. */
+       body.pa-app .filter-panel {
+           margin: 40px 0 22px !important;
+           padding: 10px 12px 10px 14px !important;
+        }
+
+        body.pa-app .filter-panel > div:first-child {
+            margin-bottom: 7px !important;
+        }
+
+        body.pa-app .filter-panel h2 {
+            margin: 0 !important;
+            color: #64748b !important;
+            font-size: 23px !important;
+            font-weight: 500 !important;
+            text-align: left !important;
+        }
+
+        body.pa-app form.filters {
+            display: grid !important;
+            grid-template-columns: minmax(100px, .8fr) minmax(170px, 2fr)
+                minmax(120px, 1fr) minmax(120px, 1fr) minmax(120px, 1fr) !important;
+            grid-template-rows: 48px 48px !important;
+            gap: 8px 10px !important;
+            align-items: end !important;
+            width: 100% !important;
+        }
+
+        body.pa-app form.filters > select,
+        body.pa-app form.filters > label,
+        body.pa-app form.filters > button {
+            min-width: 0 !important;
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+        }
+
+        body.pa-app form.filters > select {
+            height: 40px !important;
+            padding: 4px 8px !important;
+            border: 5px solid #cbd5e1 !important;
+            border-radius: 7px !important;
+            background-color: #fff !important;
+            color: #262626 !important;
+            font-family: 'Montserrat', sans-serif !important;
+            font-size: 12px !important;
+            line-height: 1.2 !important;
+        }
+
+        body.pa-app form.filters > select:nth-of-type(1) {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        body.pa-app form.filters > select:nth-of-type(2) {
+            grid-column: 2 / 4;
+            grid-row: 1;
+        }
+
+        body.pa-app form.filters > select:nth-of-type(3) {
+            grid-column: 4 / 6;
+            grid-row: 1;
+        }
+
+        body.pa-app form.filters > select:nth-of-type(4) {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        body.pa-app form.filters > label:nth-of-type(1) {
+            grid-column: 2;
+            grid-row: 2;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: flex-end !important;
+            gap: 2px !important;
+            color: #64748b !important;
+            font-size: 9px !important;
+            line-height: 1 !important;
+        }
+
+        body.pa-app form.filters > label:nth-of-type(2) {
+            grid-column: 3;
+            grid-row: 2;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: flex-end !important;
+            gap: 2px !important;
+            color: #2b3138 !important;
+            font-size: 9px !important;
+            line-height: 1 !important;
+        }
+
+        body.pa-app form.filters > label input[type="date"] {
+            display: block !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            height: 40px !important;
+            padding: 3px 7px !important;
+            border: 4px solid #cbd5e1 !important;
+            border-radius: 6px !important;
+            color: #64748b !important;
+            font-family: 'Montserrat', sans-serif !important;
+            font-size: 13px !important;
+        }
+
+        body.pa-app form.filters > .filter-refresh {
+            grid-column: 4 / 6;
+            grid-row: 2;
+            width: 400px !important;
+            height: 40px !important;
+            justify-self: start !important;
+            padding: 0 10px !important;
+            border: 0 !important;
+            border-radius: 6px !important;
+            background: #38b6ff !important;
+            color: #fff !important;
+            font-size: 16px !important;
+            white-space: nowrap !important;
+        }
+
+        /* Restore the prototype's restrained section headings. */
+        body.pa-app .heatmap-panel > h2,
+        body.pa-app .map-panel > h2 {
+            color: #111827 !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            text-align: left !important;
+        }
+
+        body.pa-app .heatmap-summary-card {
+            min-height: 54px !important;
+        }
+
+        body.pa-app .heatmap-summary-card.total-reports-card::before {
+            content: none !important;
+            display: none !important;
+        }
+
+        body.pa-app .heatmap-summary-card .summary-card-image {
+            grid-column: 1 !important;
+            grid-row: 1 / 3 !important;
+            display: block !important;
+            width: 60px !important;
+            height: 60px !important;
+            object-fit: contain !important;
+            align-self: center !important;
+            justify-self: center !important;
+        }
+
+        @media (max-width: 900px) {
+            body.pa-app #pa-sidebar {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 155px !important;
+                min-width: 155px !important;
+                transform: translateX(-100%) !important;
+            }
+
+            body.pa-app #pa-sidebar.is-open {
+                transform: translateX(0) !important;
+            }
+
+            body.pa-app .main-panel {
+                width: 100% !important;
+                max-width: 100% !important;
+                flex-basis: 100% !important;
+                margin-left: 0 !important;
+            }
+
+            body.pa-app .main-panel > .topbar {
+                grid-template-columns: minmax(0, 1fr) auto !important;
+                padding: 16px 16px 8px 58px !important;
+            }
+
+            body.pa-app .main-panel > .topbar > .page-heading h1 {
+                font-size: 15px !important;
+            }
+
+            body.pa-app .dashboard-scroll {
+                padding: 8px 16px 24px !important;
+            }
+
+            body.pa-app form.filters {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                grid-template-rows: auto !important;
+            }
+
+            body.pa-app form.filters > select,
+            body.pa-app form.filters > label,
+            body.pa-app form.filters > .filter-refresh {
+                grid-column: auto !important;
+                grid-row: auto !important;
+            }
+
+            body.pa-app form.filters > .filter-refresh {
+                width: 100% !important;
+            }
+        }
+
+        @media (max-width: 520px) {
+            body.pa-app .main-panel > .topbar {
+                grid-template-columns: minmax(0, 1fr) auto !important;
+                column-gap: 8px !important;
+            }
+
+            body.pa-app .main-panel > .topbar > .profile .meta {
+                display: none !important;
+            }
+
+            body.pa-app form.filters {
+                grid-template-columns: 1fr 1fr !important;
+            }
+        }
+    </style>
+
 </head>
 <body class="pa-app">
 
@@ -394,6 +1282,10 @@
     <button class="menu-icon" id="sidebarToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="pa-sidebar" type="button">&#9776;</button>
 
     <div class="topbar">
+        <div class="page-heading">
+            <h1>TEKETE SAFESPACE PROVINCIAL <span>HEATMAP</span></h1>
+            <p class="subtitle">District-level intensity by report type — {{ $province->province_name }}.</p>
+        </div>
         <div class="profile">
             <div class="meta">
                 @php
@@ -422,9 +1314,6 @@
     </div>
 
     <div class="dashboard-scroll" id="main-content">
-        <h1>Tekete SafeSpace Provincial Heatmap</h1>
-        <p class="subtitle">District-level intensity by report type — {{ $province->province_name }}.</p>
-
         <section class="filter-panel" aria-label="Filters">
             <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.75rem;">
                 <h2 style="margin:0;">Filters</h2>
@@ -465,13 +1354,16 @@
                     @endforeach
                 </select>
                 <label>
-                    From
+                    Date From
                     <input type="date" name="from_date" value="{{ $fromDate }}" onchange="this.form.submit()">
                 </label>
                 <label>
-                    To
+                    Date To
                     <input type="date" name="to_date" value="{{ $toDate }}" onchange="this.form.submit()">
                 </label>
+                <button type="submit" class="filter-refresh">
+                    <span aria-hidden="true">⟳</span> Refresh Table
+                </button>
             </form>
             @if(!empty($activeFilters))
                 <div class="filter-chips" aria-label="Active filters">
@@ -484,14 +1376,17 @@
 
         <div class="heatmap-summary" aria-label="Summary">
             <div class="heatmap-summary-card">
+                <img src="{{ asset('images/46.png') }}" alt="Total reports icon" class="summary-card-image">
                 <div class="label">Total reports</div>
                 <div class="value">{{ number_format($filteredReportsTotal ?? $heatmapGrandTotal) }}</div>
             </div>
             <div class="heatmap-summary-card">
                 <div class="label">Districts with data</div>
+                <img src="{{ asset('images/47.png') }}" alt="Report types icon" class="summary-card-image">
                 <div class="value">{{ $districtsWithReports }} <span style="font-size:14px;font-weight:700;color:#6b7280;">/ {{ count($districts) }}</span></div>
             </div>
             <div class="heatmap-summary-card">
+                <img src="{{ asset('images/46.png') }}" alt="Report types icon" class="summary-card-image">
                 <div class="label">Report types</div>
                 <div class="value">{{ count($heatmapAbuseTypes) }}</div>
             </div>
