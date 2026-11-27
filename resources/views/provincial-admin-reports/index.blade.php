@@ -197,8 +197,9 @@ tbody tr:last-child td { border-bottom: none; }
     color: white; font-size: 24px;
 }
 .modal-header-text h3 {
-    margin: 0; font-size: 24px; font-weight: 800; color: #000;
-    text-transform: none; border: none; padding: 0; letter-spacing: 0;
+    font-size: 19.8px;
+    font-weight: 600; /* SemiBold */
+    font-family: 'Montserrat', sans-serif;
 }
 .modal-header-text p {
     margin: 0; font-size: 16px; color: #666; display: block;
@@ -220,13 +221,20 @@ tbody tr:last-child td { border-bottom: none; }
 }
 .grid-text { display: flex; flex-direction: column; }
 .grid-label {
-    font-weight: 700; color: #000; font-size: 15px; margin-bottom: 2px;
+    font-size: 15px;
+    font-weight: 700; /* Bold - keep */
 }
 .grid-value {
-    color: #333; font-size: 15px; word-break: break-word;
+    font-size: 14px; /* prototype says 14 */
+    font-weight: 400;
 }
-.text-italic { font-style: italic; }
+#modalReason {
+    font-style: italic;
+    color: #a37b4e;
+}
+/*.text-italic { font-style: italic; }
 .text-brown { color: #a37b4e; }
+*/
 
 /* Description Box */
 .modal-desc-section { margin-bottom: 2rem; }
@@ -448,15 +456,11 @@ tbody tr:last-child td { border-bottom: none; }
 
 /* Provincial Reports — match the School/National Admin reports visual system */
 body.pa-app {
-    --reports-lime: #c7da30;
-    --reports-blue: #38b6ff;
-    background: #fff !important;
+    background: #FFFFFF !important;
 }
 
 body.pa-app .main-panel {
-    height: 100vh;
-    overflow: hidden;
-    background: #fff;
+    background: #FFFFFF !important;
 }
 
 body.pa-app .topbar {
@@ -508,29 +512,26 @@ body.pa-app .profile-avatar svg {
 }
 
 body.pa-app main#main-content {
-    min-width: 0;
-    padding: 3px 39px 18px 24px;
-    background: #fff;
+    background: #FFFFFF !important;
+    padding: 3px 39px 18px 24px !important;
+    text-align: left !important;
 }
 
 body.pa-app main#main-content > h1 {
-    margin: 0 0 1.5rem !important;
-    color: #545454 !important;
-    font-size: 32px !important;
-    font-weight: 900 !important;
-    letter-spacing: 0.03em !important;
-    text-transform: uppercase !important;
-    line-height: 1.25 !important;
-    text-align: center !important;
+    font-size: 22px !important;
+    font-weight: 700 !important; /* Bold */
+    font-family: 'Montserrat', sans-serif;
+    text-align: left !important;
+    align-items: flex-start !important;
 }
 
 body.pa-app .filter-panel {
-    margin: 0 0 1.25rem;
-    padding: 1rem 1.15rem;
-    border: 2px solid var(--reports-lime) !important;
-    border-radius: 10px;
-    background: #f5f5f5;
-    box-shadow: none;
+    background: #FFFFFF !important;
+    border: 1px solid #D9D9D9 !important;
+    border-left: 4px solid #A6CE3A !important;
+    border-radius: 10px !important;
+    padding: 1rem 1.15rem !important;
+    box-shadow: none !important;
 }
 
 body.pa-app .search-wrap {
@@ -542,21 +543,15 @@ body.pa-app .search-icon {
 }
 
 body.pa-app .search-wrap input {
-    width: 100%;
-    height: 40px;
-    margin: 0 !important;
-    padding: 0 16px !important;
-    border: 2px solid var(--reports-lime) !important;
-    border-radius: 999px;
-    background: #fff !important;
-    color: #545454 !important;
-    font-size: 15px !important;
-    font-weight: 400 !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #C9C9C9 !important;
+    border-radius: 999px !important;
+    height: 40px !important;
 }
 
 body.pa-app .filter-grid {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.75rem;
     align-items: end;
 }
@@ -566,19 +561,15 @@ body.pa-app .filter-grid > div {
 }
 
 body.pa-app .filter-label {
-    display: block;
-    height: auto;
-    margin: 0 0 0.35rem;
-    overflow: hidden;
-    color: #545454 !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0;
-    line-height: 1.3;
-    white-space: nowrap;
+    font-size: 11px !important;
+    font-weight: 400 !important; /* Regular */
 }
 
 body.pa-app .filter-input,
+body.pa-app .choices__inner {
+    font-size: 11px !important;
+    height: 36px !important;
+}
 body.pa-app #refreshBtn {
     box-sizing: border-box;
     width: 100%;
@@ -591,10 +582,10 @@ body.pa-app #refreshBtn {
 }
 
 body.pa-app .filter-input {
-    border: 2px solid var(--reports-lime) !important;
-    background: #fff !important;
-    color: #545454 !important;
-    font-weight: 400 !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #C9C9C9 !important;
+    border-radius: 6px !important;
+    height: 40px !important;
 }
 
 body.pa-app #refreshBtn {
@@ -628,67 +619,35 @@ body.pa-app .choices__list--dropdown .choices__item {
 }
 
 body.pa-app .table-wrap {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    border: 0;
-    border-radius: 0;
-    background: #e5e5e5;
-    -webkit-overflow-scrolling: touch;
+    background: #FFFFFF !important;
+    border: 1px solid #D9D9D9 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
 }
 
 body.pa-app .table-wrap table {
-    display: table;
-    width: max-content !important;
-    min-width: 100%;
-    border-collapse: collapse;
-    table-layout: auto !important;
-    background: #e5e5e5;
-    color: #545454;
-    font-size: 13px !important;
+    background: #FFFFFF !important;
 }
 
 /* Table Header */
 body.pa-app .table-wrap thead {
-    background: #c4df20;
-    color: #fff;
-    font-size: 11px !important;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+    background: #EAF7FF !important;
+    border-bottom: 3px solid #A6CE3A !important;
 }
 
 body.pa-app .table-wrap th {
-    height: 40px;
-    padding: 0 12px;
-    border-right: 1px solid rgba(255,255,255,.9);
-    border-bottom: 0;
-    color: #fff;
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    text-align: center;
-
-    /* Do not cut header text */
-    white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
+    background: #EAF7FF !important;
+    color: #35A9E0 !important;
+    border: none !important;
+    border-bottom: 3px solid #A6CE3A !important;
+    text-align: left !important;
 }
-
-/* Table Cells */
 body.pa-app .table-wrap td {
-    height: 40px;
-    padding: 0 12px;
-    border-right: 1px solid rgba(255,255,255,.9);
-    border-bottom: 1px solid #fff;
-    color: #545454;
-    font-size: 13px !important;
-    font-weight: 400 !important;
-    text-align: center;
-
-    /* Show complete information */
-    white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
+    background: #FFFFFF !important;
+    color: #333333 !important;
+    border: none !important;
+    border-bottom: 1px solid #EEEEEE !important;
+    text-align: left !important;
 }
 
 /* Give each column enough space */
@@ -747,11 +706,11 @@ body.pa-app .table-wrap td:first-child {
 }
 
 body.pa-app .table-wrap tbody tr {
-    background: #e5e5e5;
+    background: #FFFFFF !important;
 }
 
 body.pa-app .table-wrap tbody tr:hover {
-    background: #f4f8d4;
+    background: #F9FDF0 !important;
 }
 
 body.pa-app .status-badge {
@@ -798,12 +757,12 @@ body.pa-app .page-link[aria-current="page"] {
     color: #111;
 }
 
-@media (min-width: 1400px) {
+/*@media (min-width: 1400px) {
     body.pa-app .filter-grid {
         grid-template-columns: repeat(9, minmax(0, 1fr));
     }
 }
-
+*/
 @media (max-width: 900px) {
     body.pa-app .topbar {
         height: 60px;
@@ -835,12 +794,12 @@ body.pa-app .page-link[aria-current="page"] {
 <body class="pa-app">
 
 {{-- Report Details Modal --}}
-{{-- Report Details Modal --}}
+
 <div class="modal-backdrop" id="reportModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" style="background: #fff; border: 3px solid #d7e47a; border-radius: 16px; width: 950px; max-width: 95vw; max-height: 95vh; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+    <div class="modal-card" role="dialog" aria-modal="true" style="background: #fff; border: 3px solid #d7e47a; border: none; width: 950px; max-width: 95vw; max-height: 95vh; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
         
         <!-- Close X Button -->
-        <button type="button" onclick="closeReportModal()" style="position: absolute; top: 20px; right: 25px; background: transparent; border: none; font-size: 28px; font-weight: 400; color: #000; cursor: pointer; padding: 0; line-height: 1; z-index: 10;">&times;</button>
+        <button type="button" onclick="closeReportModal()" style="position: absolute; top: 20px; right: 25px; background: transparent !important; border: none !important; box-shadow: none !important; font-size: 45px !important; font-weight: 300 !important; color: #000; cursor: pointer; padding: 0; line-height: 1; z-index: 10;">&times;</button>
 
         <div style="padding: 2.5rem 3rem; overflow-y: auto; flex: 1;">
             
@@ -848,10 +807,10 @@ body.pa-app .page-link[aria-current="page"] {
             <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px;">
                 <div style="width: 56px; height: 56px; background-color: #c7da30; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <!-- YOUR CUSTOM IMAGE HERE -->
-                    <img src="{{ asset('images/21.png') }}" alt="Report Icon" style="width: 32px; height: 32px; object-fit: contain;">
+                    <img src="{{ asset('images/21.png') }}" alt="Report Icon" style="width: 45px; height: 45px; object-fit: contain;">
                 </div>
                 <div>
-                    <h2 style="margin: 0; font-size: 26px; font-weight: 700; color: #000000; line-height: 1.2;">Report Details</h2>
+                    <h2 style="margin: 0; font-size: 26px !important; font-weight: 500 !important; color: #000000 !important; line-height: 1.2;">Report Details</h2>
                     <p id="modalCaseNumber" style="margin: 0; font-size: 18px; font-weight: 400; color: #4b5563;"></p>
                 </div>
             </div>
@@ -862,7 +821,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 1 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/34.png') }}" alt="User" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/34.png') }}" alt="User" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Full Name</span>
@@ -871,7 +830,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/23.png') }}" alt="Type" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/23.png') }}" alt="Type" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Type:</span>
@@ -880,7 +839,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/26.png') }}" alt="Subtype" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/26.png') }}" alt="Subtype" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Subtype:</span>
@@ -891,7 +850,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 2 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/22.png') }}" alt="Email" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/22.png') }}" alt="Email" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Email:</span>
@@ -900,7 +859,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/16.png') }}" alt="ID" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/16.png') }}" alt="ID" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Report ID:</span>
@@ -909,7 +868,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/calendar.png') }}" alt="Calendar" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/24.png') }}" alt="Calendar" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Latest Reason:</span>
@@ -920,7 +879,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 3 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/phone.png') }}" alt="Phone" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/25.png') }}" alt="Phone" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Phone:</span>
@@ -929,7 +888,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/status.png') }}" alt="Status" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/30.png') }}" alt="Status" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Current Status:</span>
@@ -941,7 +900,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 4 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/school.png') }}" alt="School" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/28.png') }}" alt="School" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">School:</span>
@@ -950,7 +909,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/grade.png') }}" alt="Grade" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/27.png') }}" alt="Grade" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Grade:</span>
@@ -969,7 +928,7 @@ body.pa-app .page-link[aria-current="page"] {
             <div>
                 <div style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 400; color: #000; margin-bottom: 12px;">
                     <div style="width: 36px; height: 36px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
-                        <img src="{{ asset('images/attachment.png') }}" alt="Attachment" style="width: 18px; height: 18px; object-fit: contain;">
+                        <img src="{{ asset('images/31.png') }}" alt="Attachment" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     Attachments
                 </div>
@@ -1172,6 +1131,15 @@ body.pa-app .page-link[aria-current="page"] {
         </div>{{-- end .filter-panel --}}
         </form>
         {{-- ══════════════════════════ END FILTER PANEL ════════════════ --}}
+{{-- NEW - This is missing in your code --}}
+<div style="display:flex; justify-content:space-between; align-items:center; padding: 10px 5px; font-size:14px; color:#545454;">
+    <span>Show 
+        <select style="border:2px solid #c7da30; border-radius:6px; padding:3px 6px;">
+            <option>10</option><option>20</option><option>50</option><option>100</option>
+        </select> entries
+    </span>
+    <span>Showing 1 - 10 of <b>102</b> Reports</span>
+</div>
 
         <div class="table-wrap">
         <table aria-label="List of filtered reports">
@@ -1306,10 +1274,23 @@ function openReportModal(reportId) {
         attachmentSpan.replaceChildren();
 
         if (report.attachments && report.attachments.length > 0) {
+
+
+
+
             report.attachments.forEach((filePath, i) => {
                 const ext       = filePath.split('.').pop().toLowerCase();
                 const publicUrl = (report.attachment_urls || [])[i];   // authenticated handler URL
                 if (!publicUrl) return;
+
+
+            });
+
+            report.attachments.forEach(filePath => {
+                const ext = filePath.split('.').pop().toLowerCase();
+                const publicUrl = `/storage/${filePath.replace(/^\/+/, '')}`;
+
+
                 let elem;
 
                 if (['jpg','jpeg','png','gif','bmp','webp','svg'].includes(ext)) {
