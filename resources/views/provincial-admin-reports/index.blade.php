@@ -1918,21 +1918,15 @@ document.getElementById('modalPhone').textContent =
 
         if (report.attachments && report.attachments.length > 0) {
 
-
-
-
             report.attachments.forEach((filePath, i) => {
                 const ext       = filePath.split('.').pop().toLowerCase();
                 const publicUrl = (report.attachment_urls || [])[i];   // authenticated handler URL
                 if (!publicUrl) return;
-
-
             });
 
             report.attachments.forEach(filePath => {
                 const ext = filePath.split('.').pop().toLowerCase();
                 const publicUrl = `/storage/${filePath.replace(/^\/+/, '')}`;
-
 
                 let elem;
 
