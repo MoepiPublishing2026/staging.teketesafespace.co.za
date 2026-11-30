@@ -13,8 +13,8 @@
 /* Loaded with sidebar in <body> so page-level head CSS cannot override link colors */
 body.pa-app aside#pa-sidebar.provincial-admin-sidebar {
     position: relative !important;
-    width: 185px !important;
-    min-width: 185px !important;
+    width: 260px !important;
+    min-width: 250px !important;
     height: 100vh !important;
     background-color: #ffffff !important;
     border-right: 3px solid #d7d7d7 !important;
@@ -27,13 +27,17 @@ body.pa-app aside#pa-sidebar .sidebar-logo {
     position: absolute !important;
     top: 46px !important;
     left: 28px !important;
-    width: 140px !important;
-    height: auto !important;
+    width: 204.2px !important;
+    height: 87.3px !important;
     z-index: 1001 !important;
+    X: 33.9px;
+    Y: 52.1px;
 }
 body.pa-app aside#pa-sidebar .sidebar-logo img {
-    width: 140px !important;
-    height: auto !important;
+    width: 204.2px !important;
+    height: 87.3px !important;
+    X: 33.9px;
+    Y: 52.1px;
     display: block !important;
 }
 body.pa-app aside#pa-sidebar .sidebar-list {
@@ -48,33 +52,54 @@ body.pa-app aside#pa-sidebar .sidebar-list li {
 }
 body.pa-app aside#pa-sidebar nav a.sidebar-link {
     display: block !important;
-    width: 118px !important;
-    min-height: 31px !important;
+    width: 205.5px !important;
+    min-height: 24.4px !important;
     font-size: 15px !important;
-    font-weight: 400 !important;
+    font-weight: normal !important;
     color: #545454 !important;
-    font-family: 'Montserrat', sans-serif !important;
+    font-family: 'Montserrat' !important;
     padding: 5px 8px !important;
-    margin-bottom: 8px !important;
-    border-radius: 4px !important;
-    line-height: 21px !important;
+    margin-bottom: 10px !important;
+    border-radius: 10px !important;
+    line-height: 24.4px !important;
     text-decoration: none !important;
     transition: all 0.25s ease !important;
     box-sizing: border-box !important;
     background: transparent !important;
+    X: 78.1px;
+    Y: 210.5px;
     -webkit-text-fill-color: #545454 !important;
 }
+
+body.pa-app aside#pa-sidebar nav a.sidebar-link .side-logo{
+    height: 16px;
+    margin-bottom: -2px;
+}
+
+.side-logo{
+    transition: filter .2s;
+}
+
+.sidebar-link:hover .side-logo,
+.sidebar-link.active .side-logo {
+    filter: invert(62%) sepia(87%) saturate(1900%) hue-rotate(176deg) brightness(101%);
+}
+
 body.pa-app aside#pa-sidebar nav a.sidebar-link:visited {
     color: #545454 !important;
     -webkit-text-fill-color: #545454 !important;
 }
+
 body.pa-app aside#pa-sidebar nav a.sidebar-link:hover,
 body.pa-app aside#pa-sidebar nav a.sidebar-link.active {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    background: linear-gradient(to right, #38b6ff, #38b6ff) !important;
-    font-weight: 400 !important;
+    color: #38b6ff !important;
+    -webkit-text-fill-color: #38b6ff !important;
+    background: linear-gradient(to right, #ffffff, #ffffff) !important;
+    border-bottom: 2px solid;
+    border-color: #38b6ff;
+    font-weight: bold !important;
 }
+
 @media (max-width: 900px) {
     body.pa-app aside#pa-sidebar.provincial-admin-sidebar {
         position: fixed !important;
@@ -121,13 +146,13 @@ body.pa-app aside#pa-sidebar nav a.sidebar-link.active {
         <ul class="sidebar-list">
             <li>
                 <a href="{{ url('/provincial-admin/dashboard') }}"
-                   class="sidebar-link{{ $isDashboard ? ' active' : '' }}">
+                   class="sidebar-link{{ $isDashboard ? ' active' : '' }}"><img src="{{ asset('images/1.png') }}" alt="dashboard" class="side-logo">
                     Dashboard
                 </a>
             </li>
             <li>
                 <a href="{{ url('/provincial-admin/reports') }}"
-                   class="sidebar-link{{ $isReports ? ' active' : '' }}">
+                   class="sidebar-link{{ $isReports ? ' active' : '' }}"><img src="{{ asset('images/3.png') }}" alt="reports" class="side-logo">
                     Reports
                 </a>
             </li>
@@ -139,7 +164,7 @@ body.pa-app aside#pa-sidebar nav a.sidebar-link.active {
             </li>
             <li>
                 <a href="{{ url('/provincial-admin/settings') }}"
-                   class="sidebar-link{{ $isSettings ? ' active' : '' }}">
+                   class="sidebar-link{{ $isSettings ? ' active' : '' }}"><img src="{{ asset('images/5.png') }}" alt="myprofile" class="side-logo">
                     My Profile
                 </a>
             </li>
@@ -147,7 +172,7 @@ body.pa-app aside#pa-sidebar nav a.sidebar-link.active {
                 <li>
                     <a href="#"
                        class="sidebar-link"
-                       onclick="event.preventDefault(); if (typeof exportPDF === 'function') exportPDF();">
+                       onclick="event.preventDefault(); if (typeof exportPDF === 'function') exportPDF();"><img src="{{ asset('images/6.png') }}" alt="exportpdf" class="side-logo">
                         Export PDF
                     </a>
                 </li>
@@ -155,7 +180,7 @@ body.pa-app aside#pa-sidebar nav a.sidebar-link.active {
             <li>
                 <a href="{{ route('logout') }}"
                    class="sidebar-link"
-                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><img src="{{ asset('images/7.png') }}" alt="signout" class="side-logo">
                     Sign Out
                 </a>
             </li>
