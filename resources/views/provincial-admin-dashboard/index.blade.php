@@ -1503,7 +1503,7 @@ section[aria-label="Analytics"] .chart-status-host canvas {
             <form method="GET" action="{{ url()->current() }}" class="filters" id="filtersForm">
                 <input type="hidden" name="tab" value="{{ $activeTab }}">
                 <select name="district" id="districtSelect" onchange="this.form.submit()">
-                    <option value="">All Districts</option>
+                    <option value="">Districts</option>
                     @foreach ($districts as $district)
                         <option value="{{ $district->id }}" {{ $districtFilter == $district->id ? 'selected' : '' }}>
                             {{ $district->name }}
@@ -1511,7 +1511,7 @@ section[aria-label="Analytics"] .chart-status-host canvas {
                     @endforeach
                 </select>
                 <select name="school" id="schoolSelect" onchange="this.form.submit()">
-                    <option value="">All Schools</option>
+                    <option value="">Schools</option>
                     @foreach ($schools as $school)
                         <option value="{{ $school->school_id }}" {{ $schoolFilter == $school->school_id ? 'selected' : '' }}>
                             {{ $school->school_name }}
@@ -1519,7 +1519,7 @@ section[aria-label="Analytics"] .chart-status-host canvas {
                     @endforeach
                 </select>
                 <select name="abuse_type" onchange="this.form.submit()">
-                    <option value="">Any Report Type</option>
+                    <option value="">Report Type</option>
                     @foreach ($abuseTypes as $type)
                         <option value="{{ $type->id }}" {{ $abuseTypeFilter == $type->id ? 'selected' : '' }}>
                             {{ $type->type_name }}
@@ -1527,7 +1527,7 @@ section[aria-label="Analytics"] .chart-status-host canvas {
                     @endforeach
                 </select>
                 <select name="age_range" onchange="this.form.submit()">
-                    <option value="">Any Age</option>
+                    <option value="">Age</option>
                     @foreach (['0-10','11-15','16-20','21-22'] as $range)
                         <option value="{{ $range }}" {{ $ageRange == $range ? 'selected' : '' }}>
                             {{ $range }}
