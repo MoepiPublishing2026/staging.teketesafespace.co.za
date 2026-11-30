@@ -1374,18 +1374,84 @@ section[aria-label="Analytics"] .chart-status-host canvas {
     flex-shrink: 0;
 }
 
-.tr-logo, .ar-logo, .f-logo, .ur-logo, .c-logo, .u-logo, .fr-logo{
-    border-radius: 70%;
-    object-fit: contain;
-    height: 30px;
+/* Shared layout for status cards */
+.metric-card[class*="status-"] .metric-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.metric-card[class*="status-"] .card-title {
+    line-height: 1.25;
+    text-align: left;
+}
+
+.metric-card[class*="status-"] .card-value {
+    text-align: center;
+}
+
+/* Shared white circle badge */
+.metric-card[class*="status-"] .metric-icon-circle {
     width: 30px;
+    height: 30px;
+    border-radius: 50%;
     background-color: #ffffff !important;
-    padding: 5px; /* Padding inside the white circle for the icon */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+/* Reset old box styles on the logo classes */
+.ar-logo, .f-logo, .ur-logo, .c-logo, .u-logo, .fr-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
     flex-shrink: 0;
 }
 
-.tr-logo{
-    color: #38b6ff !important;
+.metric-card.status-total .metric-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.metric-icon-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #ffffff !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.tr-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    flex-shrink: 0;
+    filter: invert(62%) sepia(87%) saturate(1900%) hue-rotate(176deg) brightness(101%);
+}
+
+.metric-card.status-total .card-title {
+    line-height: 1.25;
+    text-align: left;
+}
+
+.metric-card.status-total .card-value {
+    text-align: center;
 }
 
     </style>
@@ -1488,32 +1554,73 @@ section[aria-label="Analytics"] .chart-status-host canvas {
         </section>
 
         <section class="metrics-row" aria-label="Headline metrics">
-            <div class="metric-card status-total" onclick="activateCard(this, 'total')"><img src="{{ asset('images/3.png') }}" alt="reports" class="tr-logo">
-                <span class="card-title">Total Reports</span>
+            <div class="metric-card status-total" onclick="activateCard(this, 'total')">
+                <div class="metric-card-top">
+                    <span class="metric-icon-circle">
+                        <img src="{{ asset('images/3.png') }}" alt="reports" class="tr-logo">
+                    </span>
+                    <span class="card-title">Total<br>Reports</span>
+                </div>
                 <div class="card-value">{{ number_format($summaryCounts['total'] ?? 0) }}</div>
             </div>
-            <div class="metric-card status-awaiting" onclick="activateCard(this, 'awaiting-resolution')"><img src="{{ asset('images/8.png') }}" alt="reports" class="ar-logo">
-                <span class="card-title">Awaiting Resolution</span>
+
+            <div class="metric-card status-awaiting" onclick="activateCard(this, 'awaiting-resolution')">
+                <div class="metric-card-top">
+                    <span class="metric-icon-circle">
+                        <img src="{{ asset('images/8.png') }}" alt="reports" class="ar-logo">
+                    </span>
+                    <span class="card-title">Awaiting<br>Resolution</span>
+                </div>
                 <div class="card-value">{{ number_format($summaryCounts['statuses']['awaiting-resolution'] ?? 0) }}</div>
             </div>
-            <div class="metric-card status-forwarded" onclick="activateCard(this, 'forwarded')"><img src="{{ asset('images/9.png') }}" alt="reports" class="f-logo">
-                <span class="card-title">Forwarded</span>
+
+            <div class="metric-card status-forwarded" onclick="activateCard(this, 'forwarded')">
+                <div class="metric-card-top">
+                    <span class="metric-icon-circle">
+                        <img src="{{ asset('images/9.png') }}" alt="reports" class="f-logo">
+                    </span>
+                    <span class="card-title">Forwarded</span>
+                </div>
                 <div class="card-value">{{ number_format($summaryCounts['statuses']['forwarded'] ?? 0) }}</div>
             </div>
-            <div class="metric-card status-review" onclick="activateCard(this, 'under-review')"><img src="{{ asset('images/10.png') }}" alt="reports" class="ur-logo">
-                <span class="card-title">Under Review</span>
+
+            <div class="metric-card status-review" onclick="activateCard(this, 'under-review')">
+                <div class="metric-card-top">
+                    <span class="metric-icon-circle">
+                        <img src="{{ asset('images/10.png') }}" alt="reports" class="ur-logo">
+                    </span>
+                    <span class="card-title">Under<br>Review</span>
+                </div>
                 <div class="card-value">{{ number_format($summaryCounts['statuses']['under-review'] ?? 0) }}</div>
             </div>
-            <div class="metric-card status-closed" onclick="activateCard(this, 'closed')"><img src="{{ asset('images/11.png') }}" alt="reports" class="c-logo">
-                <span class="card-title">Closed</span>
+
+            <div class="metric-card status-closed" onclick="activateCard(this, 'closed')">
+                <div class="metric-card-top">
+                    <span class="metric-icon-circle">
+                        <img src="{{ asset('images/11.png') }}" alt="reports" class="c-logo">
+                    </span>
+                    <span class="card-title">Closed</span>
+                </div>
                 <div class="card-value">{{ number_format($summaryCounts['statuses']['closed'] ?? 0) }}</div>
             </div>
-            <div class="metric-card status-unresolved" onclick="activateCard(this, 'unresolved')"><img src="{{ asset('images/12.png') }}" alt="reports" class="u-logo">
-                <span class="card-title">Unresolved</span>
+
+            <div class="metric-card status-unresolved" onclick="activateCard(this, 'unresolved')">
+                <div class="metric-card-top">
+                    <span class="metric-icon-circle">
+                        <img src="{{ asset('images/12.png') }}" alt="reports" class="u-logo">
+                    </span>
+                    <span class="card-title">Unresolved</span>
+                </div>
                 <div class="card-value">{{ number_format($summaryCounts['statuses']['unresolved'] ?? 0) }}</div>
             </div>
-            <div class="metric-card status-false" onclick="activateCard(this, 'false-report')"><img src="{{ asset('images/13.png') }}" alt="reports" class="fr-logo">
-                <span class="card-title">False-Report</span>
+
+            <div class="metric-card status-false" onclick="activateCard(this, 'false-report')">
+                <div class="metric-card-top">
+                    <span class="metric-icon-circle">
+                        <img src="{{ asset('images/13.png') }}" alt="reports" class="fr-logo">
+                    </span>
+                    <span class="card-title">False-<br>Report</span>
+                </div>
                 <div class="card-value">{{ number_format($summaryCounts['statuses']['false-report'] ?? 0) }}</div>
             </div>
         </section>
