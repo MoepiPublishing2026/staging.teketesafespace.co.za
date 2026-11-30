@@ -76,10 +76,18 @@ body.pa-app aside#pa-sidebar nav a.sidebar-link .side-logo{
     margin-bottom: -2px;
 }
 
-.side-logo{
+body.pa-app aside#pa-sidebar nav a.sidebar-link .ht-logo{
+    height: 16px;
+    margin-bottom: -2px;
+    margin-left: -7px;
+}
+
+.side-logo, .ht-logo{
     transition: filter .2s;
 }
 
+.sidebar-link:hover .ht-logo,
+.sidebar-link.active .ht-logo, 
 .sidebar-link:hover .side-logo,
 .sidebar-link.active .side-logo {
     filter: invert(62%) sepia(87%) saturate(1900%) hue-rotate(176deg) brightness(101%);
@@ -158,7 +166,7 @@ body.pa-app aside#pa-sidebar nav a.sidebar-link.active {
             </li>
             <li>
                 <a href="{{ url('/provincial/heatmap') }}"
-                   class="sidebar-link{{ $isHeatmap ? ' active' : '' }}">
+                   class="sidebar-link{{ $isHeatmap ? ' active' : '' }}"><img src="{{ asset('images/50.png') }}" alt="reports" class="ht-logo">
                     Heat-Map
                 </a>
             </li>

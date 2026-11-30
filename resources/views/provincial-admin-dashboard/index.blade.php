@@ -337,7 +337,7 @@ h2 {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-width: 150px;
+    min-width: 145px;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(56, 182, 255, 0.25);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -1384,6 +1384,10 @@ section[aria-label="Analytics"] .chart-status-host canvas {
     flex-shrink: 0;
 }
 
+.tr-logo{
+    color: #38b6ff !important;
+}
+
     </style>
     <x-provincial-admin-styles />
 </head>
@@ -1484,7 +1488,7 @@ section[aria-label="Analytics"] .chart-status-host canvas {
         </section>
 
         <section class="metrics-row" aria-label="Headline metrics">
-            <div class="metric-card status-total" onclick="activateCard(this, 'total')"><img src="{{ asset('images/15.png') }}" alt="reports" class="tr-logo">
+            <div class="metric-card status-total" onclick="activateCard(this, 'total')"><img src="{{ asset('images/3.png') }}" alt="reports" class="tr-logo">
                 <span class="card-title">Total Reports</span>
                 <div class="card-value">{{ number_format($summaryCounts['total'] ?? 0) }}</div>
             </div>

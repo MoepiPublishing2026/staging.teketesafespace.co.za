@@ -958,7 +958,7 @@ canvas {
             
             <!-- Metrics Cards (Clickable, themed, open modal, auto-active) -->
             <section class="metrics-row" aria-label="Headline metrics">
-                <div class="metric-card status-total" onclick="activateCard(this, 'total')"><img src="{{ asset('images/15.png') }}" alt="reports" class="tr-logo">
+                <div class="metric-card status-total" onclick="activateCard(this, 'total')"><img src="{{ asset('images/3.png') }}" alt="reports" class="tr-logo">
                     <span class="card-title">Total Reports</span>
                     <div class="card-value">{{ number_format($summaryCounts['total'] ?? 0) }}</div>
                 </div>
