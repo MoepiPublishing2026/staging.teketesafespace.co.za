@@ -245,14 +245,14 @@ h1 {
 .filter-logo{
     height: 16px;
     margin-bottom: -2px !important;
-    justify-content: space-between;
+    justify-content: space-between !important;
 }
 
 .btn-logo{
     height: 14px;
     margin-left: -1px !important;
     margin-bottom: -2px !important;
-    justify-content: space-between;
+    justify-content: space-between !important;
 }
 
 .ano-logo, .iden-logo, .tort-logo, .trt-logo{
@@ -578,12 +578,6 @@ form.filters label {
 form.filters label input[type="date"] {
     margin: 0;
 }
-
-/*form.filters button {
-    background: linear-gradient(90deg, var(--green) 0%, var(--green-light) 100%);
-    border: none;
-    color: white;
-}*/
 
 .filter-chips {
     display: flex;
