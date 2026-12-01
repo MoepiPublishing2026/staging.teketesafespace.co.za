@@ -1264,39 +1264,106 @@ section[aria-label="Analytics"] .chart-status-host canvas {
 .district-map-tooltip .tt-title { font-weight: 900; font-size: 12px; }
 .district-map-tooltip .tt-sub { font-weight: 700; font-size: 11px; color: #4b5563; margin-top: 2px; }
 /* Top Reporting Schools table */
-.schools-table-wrap {
-    width: 100%;
-    overflow-x: hidden;
-}
-
 .schools-table {
     width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
 }
 
-.schools-table th,
-.schools-table td {
-    padding: 0.35rem 0.5rem;
+/* Sky-blue header row */
+.schools-table thead th {
+    background-color: #29b6ff;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 16px;
     text-align: left;
-    vertical-align: top;
 }
 
-/* Give the School column most of the available space */
-.schools-table th:first-child,
-.schools-table td:first-child {
-    width: 80%;
-    padding-right: 1rem;
-    white-space: normal;
-    overflow-wrap: break-word;
-    word-break: normal;
+.schools-table thead th:last-child {
+    text-align: left;
+    width: 110px;
 }
 
-/* Keep Reports column narrower */
-.schools-table th:last-child,
-.schools-table td:last-child {
-    width: 20%;
+/* Data rows */
+.schools-table tbody tr:not(.schools-summary-row) td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+.school-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.school-rank {
+    color: #29b6ff;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 14px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.school-name {
+    color: #6b7280;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+}
+
+.school-count-cell {
+    color: #29b6ff;
+    font-size: 13px;
+    font-weight: 700;
     white-space: nowrap;
+}
+
+/* Bottom summary row */
+.schools-summary-row td {
+    padding: 10px 16px;
+    border-bottom: none;
+    background-color: #ffffff;
+}
+
+.schools-summary-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.schools-summary-right {
+    border-left: 1px solid #e5e7eb;
+    padding-left: 14px;
+    white-space: nowrap;
+}
+
+.blue-accent {
+    color: #29b6ff;
+    font-weight: 700;
+}
+
+.schools-empty-cell {
+    text-align: center;
+    color: #6b7280;
+    padding: 1rem;
+    font-size: 13px;
+}
+
+.schools-subnote {
+    font-size: 11.5px;
+    color: #6b7280;
 }
 
 .province-name{
@@ -1691,29 +1758,40 @@ section[aria-label="Analytics"] .chart-status-host canvas {
                             <tbody>
                                 @forelse($topSchools ?? [] as $schoolName => $schoolCount)
                                     <tr>
-                                        <td>{{ $schoolName }}</td>
-                                        <td>{{ number_format($schoolCount) }}</td>
+                                        <td class="school-name-cell">
+                                            <span class="school-rank">{{ $loop->iteration }}</span>
+                                            <span class="school-name">{{ strtoupper($schoolName) }}</span>
+                                        </td>
+                                        <td class="school-count-cell">{{ number_format($schoolCount) }}</td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="2" style="text-align:center; color:#6b7280; padding:1rem;">
+                                        <td colspan="2" class="schools-empty-cell">
                                             No schools with a linked record in this filter.
                                             @if(($reportsWithoutLinkedSchool ?? 0) > 0)
-                                                <br><span style="font-size:12px;">{{ number_format($reportsWithoutLinkedSchool) }} report(s) have no linked school.</span>
+                                                <br><span class="schools-subnote">{{ number_format($reportsWithoutLinkedSchool) }} report(s) have no linked school.</span>
                                             @endif
                                         </td>
                                     </tr>
                                 @endforelse
+
                                 @if(count($topSchools ?? []) > 0)
-                                @php $sumTopSchools = array_sum($topSchools); @endphp
-                                <tr>
-                                    <td colspan="2" style="font-size:12px; color:#6b7280; padding:0.65rem 0.5rem 0; line-height:1.45;">
-                                        Top {{ count($topSchools) }} by volume: <strong>{{ number_format($sumTopSchools) }}</strong> reports.
-                                        @if(($reportsWithoutLinkedSchool ?? 0) > 0)
-                                            <strong>{{ number_format($reportsWithoutLinkedSchool) }}</strong> report(s) have no linked school.
-                                        @endif
-                                    </td>
-                                </tr>
+                                    @php $sumTopSchools = array_sum($topSchools); @endphp
+                                    <tr class="schools-summary-row">
+                                        <td colspan="2" class="schools-summary-cell">
+                                            <div class="schools-summary-bar">
+                                                <span class="schools-summary-left">
+                                                    Top <strong class="blue-accent">{{ count($topSchools) }}</strong> by volume
+                                                    @if(($reportsWithoutLinkedSchool ?? 0) > 0)
+                                                        <span class="schools-subnote">({{ number_format($reportsWithoutLinkedSchool) }} unlinked)</span>
+                                                    @endif
+                                                </span>
+                                                <span class="schools-summary-right">
+                                                    Total: <strong class="blue-accent">{{ number_format($sumTopSchools) }}</strong> Reports.
+                                                </span>
+                                            </div>
+                                        </td>
+                                    </tr>
                                 @endif
                             </tbody>
                         </table>
@@ -1957,6 +2035,7 @@ function formatStatusLabel(slug) {
 }
 
 function renderOverviewCharts(dataset) {
+    // 1. Monthly Trends (Amber line, no fill, horizontal gridlines, angled month labels)
     createChart('monthlyTrendChart', {
         type: 'line',
         data: {
@@ -1964,75 +2043,101 @@ function renderOverviewCharts(dataset) {
             datasets: [{
                 label: 'Reports',
                 data: dataset.monthlyCounts || [],
-                borderColor: '#ff66c4',
-                backgroundColor: 'rgba(236, 144, 224, 0.2)',
-                fill: true,
-                tension: 0.3,
-                borderWidth: 2,
-                pointRadius: 4,
-                pointHoverRadius: 6
+                borderColor: '#fcb825',
+                backgroundColor: '#fcb825',
+                fill: false,
+                tension: 0.35,
+                borderWidth: 2.5,
+                pointRadius: 3.5,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#fcb825',
+                pointBorderColor: '#fcb825'
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { top: 4, bottom: 22, left: 2, right: 6 } },
-            plugins: { legend: { display: true, position: 'top' } },
+            layout: { padding: { top: 6, bottom: 10, left: 4, right: 8 } },
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                    align: 'center',
+                    labels: {
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        boxWidth: 10,
+                        boxHeight: 10,
+                        padding: 14,
+                        color: '#334155',
+                        font: { size: 12, weight: '500', family: 'Montserrat' }
+                    }
+                },
+                datalabels: { display: false }
+            },
             scales: {
-                x: { ticks: { color: '#4b5664', padding: 4 }, grid: { drawBorder: false } },
-                y: { beginAtZero: true, ticks: { precision: 0 }, grid: { drawBorder: false } }
+                x: {
+                    ticks: {
+                        color: '#334155',
+                        padding: 4,
+                        maxRotation: 45,
+                        minRotation: 45,
+                        font: { size: 11, family: 'Montserrat' }
+                    },
+                    grid: { display: false }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0,
+                        color: '#334155',
+                        font: { size: 11, family: 'Montserrat' }
+                    },
+                    grid: {
+                        display: true,
+                        color: '#e2e8f0',
+                        drawBorder: false
+                    }
+                }
             }
         }
     });
 
+    // 2. Report Types Distribution (Legend at top without % in labels, white slice borders)
     const abuseLabels = dataset.abuseLabels || [];
     const abuseCountsRaw = dataset.abuseCounts || [];
     const abuseCounts = abuseLabels.map((_, i) => abuseCountsRaw[i] ?? 0);
-    const abuseColors = ['#004c99', '#fcb825', '#00c382', '#9b57cc', '#81acef', '#38b6ff', '#ff66c4', '#C0C0C0', '#FF0000', '#FFFF00'];
+    const abuseColors = ['#3b82f6', '#a78bfa', '#fcb825', '#ef4444', '#65a30d', '#38b6ff', '#64748b', '#1d4ed8', '#16a34a', '#d9f99d'];
 
-    const abuseLegendPosition = 'bottom';
     createChart('abuseTypeChart', {
         type: 'pie',
         data: {
             labels: abuseLabels,
             datasets: [{
                 data: abuseCounts,
-                backgroundColor: abuseColors.slice(0, Math.max(abuseLabels.length, 1))
+                backgroundColor: abuseColors.slice(0, Math.max(abuseLabels.length, 1)),
+                borderColor: '#ffffff',
+                borderWidth: 2
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             layout: {
-                padding: abuseLegendPosition === 'right'
-                    ? { top: 8, right: 8, bottom: 8, left: 8 }
-                    : { top: 4, right: 12, bottom: 4, left: 12 }
+                padding: { top: 4, right: 12, bottom: 8, left: 12 }
             },
             plugins: {
                 legend: {
-                    position: abuseLegendPosition,
+                    position: 'top',
                     align: 'center',
                     fullSize: true,
                     labels: {
-                        padding: abuseLegendPosition === 'right' ? 10 : 14,
-                        boxWidth: 14,
-                        boxHeight: 14,
+                        padding: 10,
+                        boxWidth: 10,
+                        boxHeight: 10,
                         usePointStyle: true,
-                        maxWidth: abuseLegendPosition === 'bottom' ? 520 : 220,
-                        font: { size: abuseLabels.length > 10 ? 10 : 11, family: 'Montserrat' },
-                        generateLabels: function(chart) {
-                            const data = chart.data;
-                            const ds = data.datasets[0];
-                            const pcts = percentagesTo100(ds.data);
-                            return data.labels.map((label, i) => ({
-                                text: (label || '—') + ' (' + pcts[i] + '%)',
-                                fillStyle: ds.backgroundColor[i],
-                                strokeStyle: ds.borderColor ? ds.borderColor[i] : ds.backgroundColor[i],
-                                lineWidth: 1,
-                                hidden: false,
-                                index: i
-                            }));
-                        }
+                        pointStyle: 'circle',
+                        font: { size: 11, family: 'Montserrat' }
                     }
                 },
                 tooltip: {
@@ -2048,119 +2153,83 @@ function renderOverviewCharts(dataset) {
         }
     });
 
-    const statusCtx = document.getElementById('statusChart')?.getContext('2d');
-    const statusGradientColors = ['#99c4d3', '#fcb825', '#00c382', '#9b57cc', '#81acef', '#38b6ff', '#ff66c4'];
-    const statusBarColors = [];
-    const statusCapColors = [];
-    statusGradientColors.forEach((color) => {
-        if (statusCtx) {
-            const gradient = statusCtx.createLinearGradient(0, 0, 600, 0);
-            gradient.addColorStop(0, color);
-            gradient.addColorStop(1, color);
-            statusBarColors.push(gradient);
-        } else {
-            statusBarColors.push(color);
-        }
-        statusCapColors.push(color);
-    });
+    // 3. Status Breakdown (Rounded horizontal bars with raw count label on the right)
+    const statusOrder = [
+        'awaiting-resolution',
+        'forwarded',
+        'under-review',
+        'closed',
+        'unresolved',
+        'false-report'
+    ];
 
-    const statusBarPlugin = {
-        id: 'provincialStatusBarPlugin',
-        afterDatasetDraw(chart) {
-            const { ctx, chartArea } = chart;
-            const datasetMeta = chart.getDatasetMeta(0);
-            datasetMeta.data.forEach((bar, i) => {
-                const pct = parseFloat(chart.data.datasets[0].data[i]) || 0;
-                const percentage = pct.toFixed(1);
-                const fullX = chart.scales.x.getPixelForValue(100);
-                const filledX = chartArea.left + (parseFloat(percentage) / 100) * (fullX - chartArea.left);
-                const y = bar.y;
-                const h = bar.height;
-                const emptyBarColors = ['#c1e6f3ff', '#fdf0d4ff', '#cbffeeff', '#e6c8fcff', '#c5d7f5ff', '#cfeafaff', '#f7bfe1ff'];
-                ctx.fillStyle = emptyBarColors[i % emptyBarColors.length];
-                ctx.fillRect(chartArea.left, y - h / 2, fullX - chartArea.left, h);
-                ctx.fillStyle = statusBarColors[i % statusBarColors.length];
-                ctx.fillRect(chartArea.left, y - h / 2, filledX - chartArea.left, h);
-                const capWidth = 40;
-                const capHeight = 24;
-                let left = filledX;
-                if (filledX + capWidth > chartArea.right - 5) left = Math.max(chartArea.left, chartArea.right - capWidth - 5);
-                const mid = y;
-                ctx.beginPath();
-                ctx.moveTo(left, y - capHeight / 2);
-                ctx.lineTo(left + capWidth - 8, y - capHeight / 2);
-                ctx.lineTo(left + capWidth, mid);
-                ctx.lineTo(left + capWidth - 8, y + capHeight / 2);
-                ctx.lineTo(left, y + capHeight / 2);
-                ctx.closePath();
-                ctx.fillStyle = statusCapColors[i % statusCapColors.length];
-                ctx.fill();
-                ctx.fillStyle = '#fff';
-                ctx.font = '12px Montserrat';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(percentage + '%', left + capWidth / 2 - 4, mid);
+    const statuses = Object.entries(dataset.statusCounts || {})
+        .sort((a, b) => {
+            const aIndex = statusOrder.indexOf(a[0]);
+            const bIndex = statusOrder.indexOf(b[0]);
+            return (aIndex === -1 ? 999 : aIndex) - (bIndex === -1 ? 999 : bIndex);
+        });
+
+    const statusLabels = statuses.map(s => s[0]);
+    const statusValues = statuses.map(s => Number(s[1] ?? 0));
+    const statusBarColors = ['#4d7cf6', '#a78bfa', '#f5b963', '#f6dc5c', '#ee747c', '#f078c0'];
+    const tickFontSize = window.matchMedia('(max-width: 600px)').matches ? 11 : 13;
+
+    const statusCountLabelPlugin = {
+        id: 'statusCountLabelPlugin',
+        afterDatasetsDraw(chart) {
+            const { ctx } = chart;
+            const meta = chart.getDatasetMeta(0);
+            ctx.save();
+            ctx.font = '600 12px Montserrat';
+            ctx.fillStyle = '#334155';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+
+            meta.data.forEach((bar, i) => {
+                const val = statusValues[i] ?? 0;
+                ctx.fillText(Number(val).toLocaleString(), bar.x + 8, bar.y);
             });
+            ctx.restore();
         }
     };
 
-    const statusOrder = [
-    'awaiting-resolution',
-    'forwarded',
-    'under-review',
-    'closed',
-    'unresolved',
-    'false-report'
-];
-
-const statuses = Object.entries(dataset.statusCounts || {})
-    .sort((a, b) => {
-        const aIndex = statusOrder.indexOf(a[0]);
-        const bIndex = statusOrder.indexOf(b[0]);
-
-        return (aIndex === -1 ? 999 : aIndex) - (bIndex === -1 ? 999 : bIndex);
-    });
-    const statusLabels = statuses.map(s => s[0]);
-    const statusValues = statuses.map(s => s[1]);
-   const statusPctBars = percentagesTo100(statusValues);
-    const tickFontSize = window.matchMedia('(max-width: 600px)').matches ? 11 : 13;
-    const statusLayoutPad = window.matchMedia('(max-width: 600px)').matches ? 36 : 50;
-
     createChart('statusChart', {
         type: 'bar',
-        plugins: [statusBarPlugin],
+        plugins: [statusCountLabelPlugin],
         data: {
             labels: statusLabels,
             datasets: [{
-                label: '',
-                data: statusPctBars,
+                label: 'Reports',
+                data: statusValues,
                 backgroundColor: statusLabels.map((_, i) => statusBarColors[i % statusBarColors.length]),
-                borderRadius: { topLeft: 20, bottomLeft: 20, topRight: 0, bottomRight: 0 },
-                borderWidth: 0,
-                barPercentage: 0.55,
-                categoryPercentage: 0.55
+                borderRadius: {
+                    topRight: 30,
+                    bottomRight: 30,
+                    topLeft: 0,
+                    bottomLeft: 0
+                },
+                borderSkipped: false,
+                barPercentage: 0.92,
+                categoryPercentage: 0.94
             }]
         },
         options: {
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { right: statusLayoutPad, left: 4 } },
-            interaction: {
-                mode: 'nearest',
-                intersect: false,
-                axis: 'y'
-            },
+            layout: { padding: { top: 4, right: 42, bottom: 4, left: 4 } },
             scales: {
                 x: {
                     display: false,
-                    beginAtZero: true,
-                    max: 100
+                    beginAtZero: true
                 },
                 y: {
+                    grid: { display: false },
+                    border: { display: false },
                     ticks: {
-                        color: '#333',
-                        font: { size: tickFontSize, weight: '600', family: 'Montserrat' },
+                        color: '#334155',
+                        font: { size: tickFontSize, weight: '500', family: 'Montserrat' },
                         callback: function(value, index) {
                             const raw = statusLabels[index] !== undefined ? statusLabels[index] : statusLabels[value];
                             return raw != null ? formatStatusLabel(raw) : '';
@@ -2175,23 +2244,19 @@ const statuses = Object.entries(dataset.statusCounts || {})
                     displayColors: false,
                     backgroundColor: 'rgba(15, 23, 42, 0.94)',
                     titleFont: { size: 13, weight: '600', family: 'Montserrat' },
-                    bodyFont: { size: 17, weight: '700', family: 'Montserrat' },
-                    titleSpacing: 6,
-                    bodySpacing: 4,
-                    padding: 12,
-                    cornerRadius: 10,
+                    bodyFont: { size: 15, weight: '700', family: 'Montserrat' },
+                    padding: 10,
+                    cornerRadius: 8,
                     callbacks: {
                         title: (items) => (items.length ? formatStatusLabel(items[0].label) : ''),
-                        label: (item) => {
-                            const n = statusValues[item.dataIndex];
-                            return n != null ? Number(n).toLocaleString() : '';
-                        }
+                        label: (item) => `${Number(item.parsed.x ?? 0).toLocaleString()} reports`
                     }
                 }
             }
         }
     });
 
+    // 4. Anonymous vs Identified (Purple & #38b6ff sky blue, top legend with point dots)
     createChart('anonymousChart', {
         type: 'doughnut',
         data: {
@@ -2201,14 +2266,28 @@ const statuses = Object.entries(dataset.statusCounts || {})
                     getValue(dataset.anonymousCounts, 'anonymous', 0),
                     getValue(dataset.anonymousCounts, 'identified', 0)
                 ],
-                backgroundColor: ['#9b57cc', '#99c4d3']
+                backgroundColor: ['#c084fc', '#38b6ff'],
+                borderColor: '#ffffff',
+                borderWidth: 2
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            cutout: '50%',
             plugins: {
-                legend: { position: 'bottom' },
+                legend: {
+                    position: 'top',
+                    align: 'center',
+                    labels: {
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        boxWidth: 10,
+                        boxHeight: 10,
+                        padding: 14,
+                        font: { size: 12, family: 'Montserrat' }
+                    }
+                },
                 tooltip: {
                     callbacks: {
                         label: ctx => {
@@ -2217,17 +2296,7 @@ const statuses = Object.entries(dataset.statusCounts || {})
                         }
                     }
                 },
-                datalabels: {
-                    color: 'white',
-                    anchor: 'center',
-                    align: 'center',
-                    font: { weight: 'bold', size: 14, family: 'Montserrat' },
-                    display: function(ctx) { return ctx.dataset.data[ctx.dataIndex] > 0; },
-                    formatter: (value, ctx) => {
-                        const pcts = percentagesTo100(ctx.chart.data.datasets[0].data);
-                        return `${pcts[ctx.dataIndex]}%`;
-                    }
-                }
+                datalabels: { display: false }
             }
         }
     });
