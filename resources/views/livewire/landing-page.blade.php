@@ -237,7 +237,7 @@
                 #main-landing-container > section {
                     margin-top: 0 !important;
                     min-height: 0 !important;
-                    height: 49vw !important;
+                    height: 45vw !important;
                     padding: 0 7vw 7vw 7vw !important;
                     display: flex;
                     flex-direction: column;
@@ -285,11 +285,11 @@
 
                 #main-landing-container .landing-actions {
                     position: static !important;
-                    transform: translate(2vw, 1vw) !important; 
+                    transform: translate(2vw, 1.5vw) !important; 
                     flex-direction: row !important;
                     flex-wrap: nowrap !important;
                     justify-content: flex-end !important;
-                    gap: 1.65vw !important;
+                    gap: 1.55vw !important;
                     max-width: none !important;
                     margin: 0 !important;
                 }
@@ -302,10 +302,11 @@
                 }
 
                 #main-landing-container .landing-btn {
-                    width: 13.8vw !important;
-                    height: 4.9vw !important;
+                    width: 13.7vw !important;
+                    height: 4.8vw !important;
                     border-width: 0.3.9vw !important;
-                    font-size: 1.45vw !important;
+                    font-size: 1.50vw !important;
+                    color: #00B1D5 !important;
                     white-space: nowrap;
                 }
             }
@@ -477,12 +478,15 @@
             }
 
             .page-footer { padding-top: 25px !important; padding-bottom: 22px !important; }
+            
+            
             @media (min-width: 1024px) {
                 .page-footer p { position: relative !important; left: 50px !important; }
             }
             @media (min-width: 1440px) {
                 .page-footer img { position: relative !important; left: -15px !important; }
             }
+            
 
             /* Cookie notice */
             .force-cookie-bottom,
@@ -514,6 +518,7 @@
                     }
                     const scale = wrap.clientWidth / 1366;
                     nav.style.transform = 'scale(' + scale + ')';
+                    wrap.style.top = (67 * scale) + 'px';
                 };
 
                 refreshLandingViewport();
