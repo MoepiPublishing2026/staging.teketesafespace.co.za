@@ -77,7 +77,7 @@
             .nav .about { left: 936px; }
             .nav .workshops { left: 1049.8px; }
             .nav .contact { left: 1182.6px; }
-            .contact-title { position: absolute; left: 217.7px; top: 229.7px; margin: 0; font-weight: 400; font-size: 66.5px; line-height: 1; color: #000; letter-spacing: 0; }
+            .contact-title { position: absolute; left: 217.7px; top: 229.7px; margin: 0; font-weight: 400; font-size: 66.5px; line-height: 1; color:  #C5D931; letter-spacing: 0; }
             .art-board .phone-icon { position: absolute; left: 217.7px; top: 329.8px; width: 26.4px; height: 26.4px; }
             .art-board .email-icon { position: absolute; left: 217.7px; top: 382.8px; width: 25.9px; height: 17.9px; }
             .phone-link, .email-link { position: absolute; left: 262.2px; color: #000; text-decoration: none; font-family: Montserrat, sans-serif; font-weight: 400; font-size: 21.3px; line-height: 24.9px; z-index: 30; cursor: pointer; }
