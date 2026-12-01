@@ -1451,99 +1451,109 @@ function renderOverviewCharts(dataset) {
         statusCapColors.push(color);
     });
     
-    
-    
-    
-    
-    
-    
-    // Monthly Trends - vertical bar chart
-   createChart('monthlyTrendChart', {
-    type: 'line',  // Changed from 'bar' to 'line'
-    data: {
-        labels: dataset.months || [],
-        datasets: [{
-            label: 'Reports',
-            data: dataset.monthlyCounts || [],
-            borderColor: '#ff66c4',
-            backgroundColor: 'rgba(236, 144, 224, 0.2)',
-            fill: true,
-            tension: 0.3,  // smooth curves
-            borderWidth: 2,
-            pointRadius: 4,
-            pointHoverRadius: 6
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        layout: {
-            padding: { top: 4, bottom: 22, left: 2, right: 6 }
+   // 1. Monthly Trends (Amber line, no fill, horizontal gridlines, angled month labels)
+    createChart('monthlyTrendChart', {
+        type: 'line',
+        data: {
+            labels: dataset.months || [],
+            datasets: [{
+                label: 'Reports',
+                data: dataset.monthlyCounts || [],
+                borderColor: '#c084fc',
+                backgroundColor: '#c084fc',
+                fill: false,
+                tension: 0.35,
+                borderWidth: 2.5,
+                pointRadius: 3.5,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#c084fc',
+                pointBorderColor: '#c084fc'
+            }]
         },
-        plugins: { legend: { display: true, position: 'top' } },
-        scales: {
-            x: {
-                ticks: { color: '#4b5664', padding: 4 },
-                grid: { drawBorder: false }
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { top: 6, bottom: 10, left: 4, right: 8 } },
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                    align: 'center',
+                    labels: {
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        boxWidth: 10,
+                        boxHeight: 10,
+                        padding: 14,
+                        color: '#334155',
+                        font: { size: 12, weight: '500', family: 'Montserrat' }
+                    }
+                },
+                datalabels: { display: false }
             },
-            y: {
-                beginAtZero: true,
-                ticks: { precision: 0 },
-                grid: { drawBorder: false }
+            scales: {
+                x: {
+                    ticks: {
+                        color: '#334155',
+                        padding: 4,
+                        maxRotation: 45,
+                        minRotation: 45,
+                        font: { size: 11, family: 'Montserrat' }
+                    },
+                    grid: { display: false }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0,
+                        color: '#334155',
+                        font: { size: 11, family: 'Montserrat' }
+                    },
+                    grid: {
+                        display: true,
+                        color: '#e2e8f0',
+                        drawBorder: false
+                    }
+                }
             }
         }
-    }
-});
+    });
 
-    // Abuse Type Distribution - pie chart (Report Type Distribution)
+    // 2. Report Types Distribution (Legend at top without % in labels, white slice borders)
     const abuseLabels = dataset.abuseLabels || [];
     const abuseCountsRaw = dataset.abuseCounts || [];
     const abuseCounts = abuseLabels.map((_, i) => abuseCountsRaw[i] ?? 0);
-    const abuseColors = ['#004c99', '#fcb825', '#00c382', '#9b57cc', '#81acef', '#38b6ff', '#ff66c4', '#C0C0C0', '#FF0000', '#FFFF00'];
+    const abuseColors = ['#3b82f6', '#a78bfa', '#fcb825', '#ef4444', '#65a30d', '#38b6ff', '#64748b', '#1d4ed8', '#16a34a', '#d9f99d'];
 
-    const abuseLegendPosition = 'bottom';
     createChart('abuseTypeChart', {
         type: 'pie',
         data: {
             labels: abuseLabels,
             datasets: [{
                 data: abuseCounts,
-                backgroundColor: abuseColors.slice(0, Math.max(abuseLabels.length, 1))
+                backgroundColor: abuseColors.slice(0, Math.max(abuseLabels.length, 1)),
+                borderColor: '#ffffff',
+                borderWidth: 2
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             layout: {
-                padding: abuseLegendPosition === 'right'
-                    ? { top: 8, right: 8, bottom: 8, left: 8 }
-                    : { top: 4, right: 12, bottom: 4, left: 12 }
+                padding: { top: 4, right: 12, bottom: 8, left: 12 }
             },
             plugins: {
                 legend: {
-                    position: abuseLegendPosition,
+                    position: 'top',
                     align: 'center',
                     fullSize: true,
                     labels: {
-                             padding: isMobile ? 14 : (abuseLegendPosition === 'right' ? 10 : 14),
-                             boxWidth: isMobile ? 14 : 14,
-                             boxHeight: isMobile ? 14 : 14,
-                             usePointStyle: true,
-                             maxWidth: isMobile ? window.innerWidth - 60 : (abuseLegendPosition === 'bottom' ? 520 : 220),
-                             font: { size: isMobile ? 12 : (abuseLabels.length > 10 ? 12 : 13), family: 'Montserrat' },
-                        generateLabels: function(chart) {
-                            const data = chart.data;
-                            const ds = data.datasets[0];
-                            const pcts = percentagesTo100(ds.data);
-                            return data.labels.map((label, i) => ({
-                                text: (label || '—') + ' (' + pcts[i] + '%)',
-                                fillStyle: ds.backgroundColor[i],
-                                strokeStyle: ds.borderColor ? ds.borderColor[i] : ds.backgroundColor[i],
-                                lineWidth: 1,
-                                hidden: false,
-                                index: i
-                            }));
-                        }
+                        padding: 10,
+                        boxWidth: 10,
+                        boxHeight: 10,
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        font: { size: 11, family: 'Montserrat' }
                     }
                 },
                 tooltip: {
@@ -1558,17 +1568,18 @@ function renderOverviewCharts(dataset) {
             }
         }
     });
+
     // Status Breakdown — share of total (0–100%), gradients + caps (national admin pattern)
     const statusOrder = [
-    'awaiting-resolution',
-    'forwarded',
-    'under-review',
-    'closed',
-    'unresolved',
-    'false-report'
-];
+        'awaiting-resolution',
+        'forwarded',
+        'under-review',
+        'closed',
+        'unresolved',
+        'false-report'
+    ];
 
-const statuses = Object.entries(dataset.statusCounts || {})
+    const statuses = Object.entries(dataset.statusCounts || {})
     .sort((a, b) => {
         const aIndex = statusOrder.indexOf(a[0]);
         const bIndex = statusOrder.indexOf(b[0]);
@@ -1630,32 +1641,33 @@ const statuses = Object.entries(dataset.statusCounts || {})
                 label: '',
                 data: statusPctBars,
                 backgroundColor: statusLabels.map((_, i) => statusBarColors[i % statusBarColors.length]),
-                borderRadius: { topLeft: 20, bottomLeft: 20, topRight: 0, bottomRight: 0 },
-                borderWidth: 0,
-                barPercentage: 0.55,
-                categoryPercentage: 0.55
+                borderRadius: {
+                    topRight: 30,
+                    bottomRight: 30,
+                    topLeft: 0,
+                    bottomLeft: 0
+                },
+                borderSkipped: false,
+                barPercentage: 0.92,
+                categoryPercentage: 0.94
             }]
         },
-       options: {
+        options: {
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { right: statusLayoutPad, left: 4 } },
-            interaction: {
-                mode: 'nearest',
-                intersect: false,
-                axis: 'y'
-            },
+            layout: { padding: { top: 4, right: 42, bottom: 4, left: 4 } },
             scales: {
                 x: {
                     display: false,
-                    beginAtZero: true,
-                    max: 100
+                    beginAtZero: true
                 },
                 y: {
+                    grid: { display: false },
+                    border: { display: false },
                     ticks: {
-                        color: '#333',
-                        font: { size: tickFontSize, weight: '600', family: 'Montserrat' },
+                        color: '#334155',
+                        font: { size: tickFontSize, weight: '500', family: 'Montserrat' },
                         callback: function(value, index) {
                             const raw = statusLabels[index] !== undefined ? statusLabels[index] : statusLabels[value];
                             return raw != null ? formatStatusLabel(raw) : '';
@@ -1670,24 +1682,19 @@ const statuses = Object.entries(dataset.statusCounts || {})
                     displayColors: false,
                     backgroundColor: 'rgba(15, 23, 42, 0.94)',
                     titleFont: { size: 13, weight: '600', family: 'Montserrat' },
-                    bodyFont: { size: 17, weight: '700', family: 'Montserrat' },
-                    titleSpacing: 6,
-                    bodySpacing: 4,
-                    padding: 12,
-                    cornerRadius: 10,
+                    bodyFont: { size: 15, weight: '700', family: 'Montserrat' },
+                    padding: 10,
+                    cornerRadius: 8,
                     callbacks: {
                         title: (items) => (items.length ? formatStatusLabel(items[0].label) : ''),
-                        label: (item) => {
-                            const n = statusValues[item.dataIndex];
-                            return n != null ? Number(n).toLocaleString() : '';
-                        }
+                        label: (item) => `${Number(item.parsed.x ?? 0).toLocaleString()} reports`
                     }
                 }
             }
         }
     });
 
-    // Anonymous vs Identified - doughnut chart
+    // 4. Anonymous vs Identified (Purple & #38b6ff sky blue, top legend with point dots)
     createChart('anonymousChart', {
         type: 'doughnut',
         data: {
@@ -1697,15 +1704,28 @@ const statuses = Object.entries(dataset.statusCounts || {})
                     getValue(dataset.anonymousCounts, 'anonymous', 0),
                     getValue(dataset.anonymousCounts, 'identified', 0)
                 ],
-                backgroundColor: ['#9b57cc', '#99c4d3']
+                backgroundColor: ['#c084fc', '#38b6ff'],
+                borderColor: '#ffffff',
+                borderWidth: 2
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: 15 },
+            cutout: '50%',
             plugins: {
-                legend: { position: 'bottom' },
+                legend: {
+                    position: 'top',
+                    align: 'center',
+                    labels: {
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        boxWidth: 10,
+                        boxHeight: 10,
+                        padding: 14,
+                        font: { size: 12, family: 'Montserrat' }
+                    }
+                },
                 tooltip: {
                     callbacks: {
                         label: ctx => {
@@ -1714,19 +1734,7 @@ const statuses = Object.entries(dataset.statusCounts || {})
                         }
                     }
                 },
-                datalabels: {
-                    color: '#fff',
-                    anchor: 'center',
-                    align: 'center',
-                    font: { weight: '600', size: 12, family: 'Montserrat' },
-                    display: function(ctx) {
-                        return ctx.dataset.data[ctx.dataIndex] > 0;
-                    },
-                    formatter: (value, ctx) => {
-                        const pcts = percentagesTo100(ctx.chart.data.datasets[0].data);
-                        return pcts[ctx.dataIndex] + '%';
-                    }
-                }
+                datalabels: { display: false }
             }
         }
     });
