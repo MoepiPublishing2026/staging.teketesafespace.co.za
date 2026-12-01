@@ -1,82 +1,141 @@
-<div class="check-page min-h-screen bg-white flex flex-col font-[Montserrat] relative w-full overflow-x-hidden">
-
+<div class="min-h-screen bg-white flex flex-col font-[Montserrat] w-full overflow-x-hidden">
     {{-- Livewire supplies and starts Alpine. --}}
     <script src="{{ asset('js/report-turnstile.js') }}?v={{ substr(hash_file('sha256', base_path('public/js/report-turnstile.js')), 0, 12) }}"></script>
+
+    <style>
+        .page-footer { padding-top: 25px !important; padding-bottom: 22px !important; }
+        @media (min-width: 1024px) {
+            .page-footer p { position: relative !important; left: 50px !important; }
+        }
+        @media (min-width: 1440px) {
+            .page-footer img { position: relative !important; left: -15px !important; }
+        }
+
+        /* Contact Us page header/nav matching */
+        @media (min-width: 900px) {
+            .check-header-wrap {
+                position: relative;
+                height: 100px;
+                min-height: 100px;
+                padding: 0 !important;
+            }
+            .check-logo-link {
+                position: absolute !important;
+                left: 30px !important;
+                top: 16px !important;
+                z-index: 40;
+                display: block !important;
+            }
+            .check-logo {
+                width:260px !important;
+                height: auto !important;
+                object-fit: contain !important;
+                object-position: left center !important;
+                display: block !important;
+            }
+            .check-nav {
+                position: absolute;
+                left: 0;
+                top: 67px;
+                width: 1366px;
+                height: 24.4px;
+                font-family: Montserrat, sans-serif;
+                font-size: 19.97px;
+                line-height: 24.4px;
+                font-weight: 400;
+                z-index: 30;
+                transform-origin: top left;
+            }
+            .check-nav a {
+                position: absolute;
+                top: 0;
+                color: #000;
+                text-decoration: none;
+                white-space: nowrap;
+                cursor: pointer;
+            }
+            .check-nav a:hover { color: #c7da30; }
+            .check-nav .back { left: 765px; }
+            .check-nav .home { left: 851.4px; }
+            .check-nav .about { left: 936px; }
+            .check-nav .workshops { left: 1049.8px; }
+            .check-nav .contact { left: 1182.6px; }
+        }
+
+        @media (max-width: 899px) {
+            .check-header > div { padding-left: 1rem !important; padding-right: 1rem !important; }
+            .check-header img { width: 120px !important; margin-left: 0 !important; }
+        }
+    </style>
 
     <!-- ================= HEADER ================= -->
     <header
     class="check-header fixed top-0 left-0 w-full bg-white z-50 ">
 
-    <div class="flex justify-between items-center w-full px-6 lg:px-8 py-2">
+    <div class="flex justify-between items-center w-full px-6 lg:px-12 py-4 check-header-wrap">
 
         <!-- Logo -->
-        <div class="flex items-center">
+        <div class="flex items-center ml-4 lg:ml-10 check-logo-link">
     <img
         src="{{ asset('images/logo.png') }}"
         alt="Safe Space Logo"
         class="
             w-[120px]
             sm:w-[140px]
-            md:w-[170px]
-            lg:w-[190px]
-            xl:w-[200px]
-            2xl:w-[300px]
+            md:w-[200px]
+            lg:w-[300px]
+            xl:w-[300px]
             h-auto
             object-contain
-            flex-shrink-0">
+            flex-shrink-0 check-logo">
 </div>
 
         <!-- Top Right Links -->
         <div class="flex items-center gap-4">
 
             <!-- Desktop Navigation -->
-            <div class="hidden md:flex items-center gap-6 lg:gap-8 xl:gap-10
-            font-[Montserrat]
-            text-[18px]
-            lg:text-[18px]
-            xl:text-[20px]
-            ">
+            <nav class="hidden md:block check-nav" aria-label="Primary">
 
                  <a href="javascript:void(0);" onclick="window.history.back();"
-                        class="transition-colors hover:!text-[#c7da30]" style="color: black; text-decoration: none;">
+                        class="back transition-colors hover:!text-[#c7da30]" style="color: black; text-decoration: none;">
                         Back
                     </a>
 
                 <a href="{{ route('landing-page') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="home text-black transition-colors hover:!text-[#c7da30]">
                     Home
                 </a>
 
                 <a href="{{ route('about-us') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="about text-black transition-colors hover:!text-[#c7da30]">
                     About Us
                 </a>
 
                 <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="workshops text-black transition-colors hover:!text-[#c7da30]">
                     Workshops
                 </a>
 
                 <a href="{{ route('contact-us') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="contact text-black transition-colors hover:!text-[#c7da30]">
                     Contact Us
                 </a>
 
-            </div>
+            </nav>
 
             <!-- Mobile Hamburger Menu -->
             <div class="md:hidden">
              <button id="mobile-menu-button"
-        type="button"
-        class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
+         type="button"
+         class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none">
+                     <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                         <path stroke-linecap="round"
+                             stroke-linejoin="round"
+                             stroke-width="2"
+                             d="M4 6h16M4 12h16M4 18h16" />
+                     </svg>
 
-                </button>
+                 </button>
             </div>
 
         </div>
@@ -111,12 +170,14 @@
 </div>
 
     <!-- ================= MAIN CONTENT ================= -->
-    <div class="check-main flex flex-col flex-1 pt-[120px] px-4 sm:px-6">
+    <main class="flex-1">
+        <div class="pt-[104px] lg:pt-[188px] px-6 pb-10" style="font-family: 'Montserrat', sans-serif; background-color: #fff; min-height: auto; position: relative;">
+            <div style="max-width: 1280px; margin: 0 auto; width: 100%;">
 
-        <h1 class="text-2xl sm:text-3xl font-bold text-center uppercase mb-8 tracking-wider font-[Montserrat]">TRACK
-            STATUS</h1>
+                <h1 class="text-2xl sm:text-3xl font-bold text-center uppercase mb-8 tracking-wider font-[Montserrat]">TRACK
+                    STATUS</h1>
 
-        <div class="check-stack max-w-2xl mx-auto w-full flex flex-col items-center">
+                <div class="check-stack max-w-2xl mx-auto w-full flex flex-col items-center">
 
             <!-- ================= ALERT ================= -->
             <div x-data="{
@@ -408,147 +469,22 @@
             </div>
         </div>
     </div>
+</main>
 
-<x-site-footer />
-
-<style>
-    /* 1366×768 Chrome is shorter than this page. Fit the header, form,
-       status box, and footer in the viewport. Taller screens keep the
-       existing spacing, which already fits at 1920×1080. */
-    @media (min-width: 768px) and (max-height: 800px) {
-        html:has(.check-page),
-        body:has(.check-page) {
-            height: 100%;
-            overflow: hidden;
-        }
-
-        .check-page {
-            height: 100dvh;
-            max-height: 100dvh;
-            min-height: 0;
-            overflow: hidden;
-        }
-
-        .check-header {
-            position: relative;
-            padding-top: 8px;
-            padding-bottom: 8px;
-        }
-
-        .check-header img {
-            width: auto !important;
-            height: 72px;
-            max-width: 180px;
-        }
-
-        .check-main {
-            display: flex;
-            flex-direction: column;
-            flex: 1 1 auto;
-            min-height: 0;
-            padding-top: 4px !important;
-            padding-bottom: 0 !important;
-        }
-
-        .check-main > h1 {
-            margin-bottom: 8px;
-            font-size: 26px;
-            line-height: 1.1;
-        }
-
-        .check-stack {
-            flex: 1 1 auto;
-            min-height: 0;
-        }
-
-        .check-card {
-            display: flex;
-            flex-direction: column;
-            flex: 1 1 auto;
-            min-height: 0;
-            padding: 12px 16px !important;
-        }
-
-        .check-form {
-            gap: 8px;
-        }
-
-        .check-form input,
-        .check-form button {
-            padding-top: 8px !important;
-            padding-bottom: 8px !important;
-        }
-
-        .check-status-title {
-            margin-top: 8px !important;
-            margin-bottom: 8px !important;
-        }
-
-        .check-status-box {
-            flex: 1 1 auto;
-            min-height: 0 !important;
-            overflow-y: auto;
-            padding: 12px !important;
-        }
-
-        #check-status-footer-container footer {
-            padding-top: 12px !important;
-            padding-bottom: 12px !important;
-        }
-    }
-
-    /* Sit the footer on the bottom edge. Extra space stays above it,
-       and the bar itself keeps its height. */
-    .check-page .check-main {
-        padding-bottom: 0;
-    }
-
-    .check-page .check-stack {
-        margin-bottom: 24px;
-    }
-
-    .check-page footer {
-        margin-top: auto;
-        flex-shrink: 0;
-        width: calc(100% + 2rem);
-        margin-left: -1rem;
-        margin-right: -1rem;
-    }
-
-    @media (min-width: 640px) {
-        .check-page footer {
-            width: calc(100% + 3rem);
-            margin-left: -1.5rem;
-            margin-right: -1.5rem;
-        }
-    }
-
-    /* Match landing page footer sizing/spacing */
-    #check-status-footer-container footer {
-        padding-top: 25px !important;
-        padding-bottom: 22px !important;
-    }
-
-    /* Footer text move left (size unchanged) */
-    @media (min-width: 1024px) {
-        #check-status-footer-container footer p {
-            position: relative !important;
-            left: 50px !important;
-        }
-    }
-
-    /* Footer icons move left (size unchanged) */
-    @media (min-width: 1440px) {
-        #check-status-footer-container footer svg,
-        #check-status-footer-container footer img {
-            position: relative !important;
-            left: -15px !important;
-            transform: translateX(0) !important;
-        }
-    }
-</style>
+<x-site-footer class="page-footer" />
 
 <script>
+    function fitCheckNav() {
+        const wrap = document.querySelector('.check-header-wrap');
+        const nav = document.querySelector('.check-nav');
+        if (!wrap || !nav || window.innerWidth < 900) {
+            if (nav) nav.style.transform = '';
+            return;
+        }
+        const scale = wrap.clientWidth / 1366;
+        nav.style.transform = 'scale(' + scale + ')';
+    }
+
     function toggleMobileMenu() {
         const menu = document.getElementById('mobile-menu');
         const slide = document.getElementById('mobile-menu-slide');
@@ -578,13 +514,18 @@
             }, 300); // Matches the 300ms duration-300 transition time
         }
     }
-       
+        
 document.addEventListener('DOMContentLoaded', function () {
     const btn = document.getElementById('mobile-menu-button');
 
     if (btn) {
         btn.addEventListener('click', toggleMobileMenu);
     }
+    
+    fitCheckNav();
+    window.addEventListener('resize', fitCheckNav);
+    window.addEventListener('orientationchange', fitCheckNav);
+    window.addEventListener('pageshow', fitCheckNav);
 });
 </script>
 

@@ -1,6 +1,19 @@
 <div class="min-h-screen bg-white flex flex-col font-[Montserrat] relative w-full pt-[104px] lg:pt-[188px]"> <!-- Header -->
     <style>
-        @media (max-width: 1023px) {
+        @media (min-width: 900px) {
+            .report-header-wrap { position: relative; height: 100px; min-height: 100px; padding: 0 !important; }
+            .report-logo-link { position: absolute !important; left: 30px !important; top: 16px !important; z-index: 40; display: block !important; }
+            .report-logo { width: 260px !important; height: auto !important; object-fit: contain !important; object-position: left center !important; display: block !important; }
+            .report-nav { position: absolute; left: 0; top: 67px; width: 1366px; height: 24.4px; font-family: Montserrat, sans-serif; font-size: 19.97px; line-height: 24.4px; font-weight: 400; z-index: 30; transform-origin: top left; }
+            .report-nav a { position: absolute; top: 0; color: #000; text-decoration: none; white-space: nowrap; cursor: pointer; }
+            .report-nav a:hover { color: #c7da30; }
+            .report-nav .back { left: 765px; }
+            .report-nav .home { left: 851.4px; }
+            .report-nav .about { left: 936px; }
+            .report-nav .workshops { left: 1049.8px; }
+            .report-nav .contact { left: 1182.6px; }
+        }
+        @media (max-width: 899px) {
             .report-header > div { padding-left: 1rem !important; padding-right: 1rem !important; }
             .report-header img { width: 120px !important; margin-left: 0 !important; }
         }
@@ -15,10 +28,10 @@
     <header
     class="report-header fixed top-0 left-0 w-full bg-white z-50 ">
 
-    <div class="flex justify-between items-center w-full px-6 lg:px-12 py-4">
+    <div class="flex justify-between items-center w-full px-6 lg:px-12 py-4 report-header-wrap">
 
         <!-- Logo -->
-        <div class="flex items-center ml-4 lg:ml-10">
+        <div class="flex items-center ml-4 lg:ml-10 report-logo-link">
     <img
         src="{{ asset('images/logo.png') }}"
         alt="Safe Space Logo"
@@ -30,7 +43,7 @@
             xl:w-[300px]
             h-auto
             object-contain
-            flex-shrink-0">
+            flex-shrink-0 report-logo">
 </div>
 
         <!-- Top Right Links -->
@@ -38,39 +51,34 @@
 
             <!-- Desktop Navigation -->
             
-             <div class="hidden md:flex items-center gap-6 lg:gap-8 xl:gap-10
-            font-[Montserrat]
-            text-[18px]
-            lg:text-[18px]
-            xl:text-[20px]
-            ">
+              <nav class="hidden md:block report-nav" aria-label="Primary">
 
                
                   <a href="javascript:void(0);" onclick="window.history.back();"
-                        class="transition-colors hover:!text-[#c7da30]" style="color: black; text-decoration: none;">
+                        class="back transition-colors hover:!text-[#c7da30]" style="color: black; text-decoration: none;">
                         Back
                     </a>
                 <a href="{{ route('landing-page') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="home text-black transition-colors hover:!text-[#c7da30]">
                     Home
                 </a>
 
                 <a href="{{ route('about-us') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="about text-black transition-colors hover:!text-[#c7da30]">
                     About Us
                 </a>
 
                 <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="workshops text-black transition-colors hover:!text-[#c7da30]">
                     Workshops
                 </a>
 
                 <a href="{{ route('contact-us') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="contact text-black transition-colors hover:!text-[#c7da30]">
                     Contact Us
                 </a>
 
-            </div>
+            </nav>
 
             <!-- Mobile Hamburger Menu -->
             <div class="md:hidden">
@@ -235,6 +243,16 @@
 </div>
 
 <script>
+    function fitReportNav() {
+        const wrap = document.querySelector('.report-header-wrap');
+        const nav = document.querySelector('.report-nav');
+        if (!wrap || !nav || window.innerWidth < 900) {
+            if (nav) nav.style.transform = '';
+            return;
+        }
+        nav.style.transform = 'scale(' + (wrap.clientWidth / 1366) + ')';
+    }
+
     // Mobile menu functionality
     function toggleMobileMenu() {
         const mobileMenu = document.getElementById('mobile-menu');
@@ -255,5 +273,9 @@
         if (mobileMenuButton) {
             mobileMenuButton.addEventListener('click', toggleMobileMenu);
         }
+        fitReportNav();
+        window.addEventListener('resize', fitReportNav);
+        window.addEventListener('orientationchange', fitReportNav);
+        window.addEventListener('pageshow', fitReportNav);
     });
 </script>

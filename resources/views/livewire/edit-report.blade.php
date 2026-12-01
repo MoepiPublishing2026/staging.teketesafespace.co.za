@@ -1,40 +1,157 @@
-<div class="min-h-screen bg-white flex flex-col font-[Montserrat] relative w-full overflow-x-hidden">
-    <!-- Header -->
-    <header
-        style="position: fixed; top: 0; left: 0; width: 100vw; background-color: #ffffff; z-index: 50; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
-                <div class="flex justify-between items-center py-2" style="width: 100%; padding-left: 2vw; padding-right: 2vw;">
+<div class="min-h-screen bg-white flex flex-col font-[Montserrat] w-full overflow-x-hidden">
+    {{-- Livewire supplies Alpine; loading another copy breaks widget lifecycle. --}}
+    <script src="{{ asset('js/report-turnstile.js') }}?v={{ substr(hash_file('sha256', base_path('public/js/report-turnstile.js')), 0, 12) }}" defer></script>
 
-            <div>
-                <img src="{{ asset('images/logo.png') }}" alt="Safe Space Logo" style="width: 110px; height: auto;">
+    <style>
+        .native-file-input::file-selector-button {
+            background-color: #efefef;
+            color: #000;
+            border: 1px solid #767676;
+            border-radius: 3px;
+            padding: 1px 6px;
+            margin-right: 4px;
+            font: 13.3333px Arial, sans-serif;
+            cursor: pointer;
+        }
+        .native-file-input::file-selector-button:hover { background-color: #e5e5e5; border-color: #4f4f4f; }
+        .page-footer { padding-top: 25px !important; padding-bottom: 22px !important; }
+        @media (min-width: 1024px) {
+            .page-footer p { position: relative !important; left: 50px !important; }
+        }
+        @media (min-width: 1440px) {
+            .page-footer img { position: relative !important; left: -15px !important; }
+        }
+
+        /* Check Status page header/nav matching */
+        @media (min-width: 900px) {
+            .report-header-wrap {
+                position: relative;
+                height: 100px;
+                min-height: 100px;
+                padding: 0 !important;
+            }
+            .report-logo-link {
+                position: absolute !important;
+                left: 88px !important;
+                top: 16px !important;
+                z-index: 40;
+                display: block !important;
+            }
+            .report-logo {
+                width: 300px !important;
+                height: auto !important;
+                object-fit: contain !important;
+                object-position: left center !important;
+                display: block !important;
+            }
+            .report-nav {
+                position: absolute;
+                left: 0;
+                top: 67px;
+                width: 1366px;
+                height: 24.4px;
+                font-family: Montserrat, sans-serif;
+                font-size: 19.97px;
+                line-height: 24.4px;
+                font-weight: 400;
+                z-index: 30;
+                transform-origin: top left;
+            }
+            .report-nav a {
+                position: absolute;
+                top: 0;
+                color: #000;
+                text-decoration: none;
+                white-space: nowrap;
+                cursor: pointer;
+            }
+            .report-nav a:hover { color: #c7da30; }
+            .report-nav .back { left: 765px; }
+            .report-nav .home { left: 851.4px; }
+            .report-nav .about { left: 936px; }
+            .report-nav .workshops { left: 1049.8px; }
+            .report-nav .contact { left: 1182.6px; }
+        }
+
+        @media (max-width: 899px) {
+            .report-header > div { padding-left: 1rem !important; padding-right: 1rem !important; }
+            .report-header img { width: 120px !important; margin-left: 0 !important; }
+        }
+    </style>
+
+    <header
+    class="report-header fixed top-0 left-0 w-full bg-white z-50 ">
+
+    <div class="flex justify-between items-center w-full px-6 lg:px-12 py-4 report-header-wrap">
+
+        <!-- Logo -->
+        <div class="flex items-center ml-4 lg:ml-10 report-logo-link">
+    <img
+        src="{{ asset('images/logo.png') }}"
+        alt="Safe Space Logo"
+        class="
+            w-[120px]
+            sm:w-[140px]
+            md:w-[200px]
+            lg:w-[300px]
+            xl:w-[300px]
+            h-auto
+            object-contain
+            flex-shrink-0 report-logo">
+</div>
+
+        <!-- Top Right Links -->
+        <div class="flex items-center gap-4">
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:block report-nav" aria-label="Primary">
+
+                 <a href="javascript:void(0);" onclick="window.history.back();"
+                        class="back transition-colors hover:!text-[#c7da30]" style="color: black; text-decoration: none;">
+                        Back
+                    </a>
+
+                <a href="{{ route('landing-page') }}"
+                    class="home text-black transition-colors hover:!text-[#c7da30]">
+                    Home
+                </a>
+
+                <a href="{{ route('about-us') }}"
+                    class="about text-black transition-colors hover:!text-[#c7da30]">
+                    About Us
+                </a>
+
+                <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops"
+                    class="workshops text-black transition-colors hover:!text-[#c7da30]">
+                    Workshops
+                </a>
+
+                <a href="{{ route('contact-us') }}"
+                    class="contact text-black transition-colors hover:!text-[#c7da30]">
+                    Contact Us
+                </a>
+
+            </nav>
+
+            <!-- Mobile Hamburger Menu -->
+            <div class="md:hidden">
+             <button id="mobile-menu-button"
+         type="button"
+         class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none">
+                     <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                         <path stroke-linecap="round"
+                             stroke-linejoin="round"
+                             stroke-width="2"
+                             d="M4 6h16M4 12h16M4 18h16" />
+                     </svg>
+
+                 </button>
             </div>
-            <div class="flex items-center gap-4">
-                <div class="hidden md:flex gap-8"
-                    style="font-family: 'Montserrat', sans-serif; font-size: 17px; color: black;">
-                    <a href="javascript:void(0);" onclick="window.history.back();"
-                        class="transition-colors hover:!text-[#c7da30]"
-                        style="color: black; text-decoration: none;">Back</a>
-                    <a href="{{ route('landing-page') }}" class="transition-colors hover:!text-[#c7da30]"
-                        style="color: black; text-decoration: none;">Home</a>
-                    <a href="{{ route('about-us') }}" class="transition-colors hover:!text-[#c7da30]"
-                        style="color: black; text-decoration: none;">About Us</a>
-                    <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops"
-                        class="transition-colors hover:!text-[#c7da30]"
-                        style="color: black; text-decoration: none;">Workshops</a>
-                       <a href="{{ route('contact-us') }}" class="transition-colors hover:!text-[#c7da30]"
-                        style="color: black; text-decoration: none;">Contact Us</a>
-                </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-button"
-                        class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#c7da30]">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
+
         </div>
-    </header>
+
+    </div>
+</header>
 
     <!-- Mobile Menu Overlay -->
     <!-- ================= MOBILE MENU ================= -->
@@ -656,47 +773,58 @@
             document.addEventListener('click', function(e) {
                 if (!input.contains(e.target) && !dropdown.contains(e.target)) clearSuggestions();
             });
-            dropdown.addEventListener('click', function(e) {
-                e.stopPropagation();
-            });
         })();
 
+        function fitReportNav() {
+            const wrap = document.querySelector('.report-header-wrap');
+            const nav = document.querySelector('.report-nav');
+            if (!wrap || !nav || window.innerWidth < 900) {
+                if (nav) nav.style.transform = '';
+                return;
+            }
+            const scale = wrap.clientWidth / 1366;
+            nav.style.transform = 'scale(' + scale + ')';
+        }
+
         function toggleMobileMenu() {
-    const menu = document.getElementById('mobile-menu');
-    const slide = document.getElementById('mobile-menu-slide');
+            const menu = document.getElementById('mobile-menu');
+            const slide = document.getElementById('mobile-menu-slide');
 
-    if (!menu || !slide) return;
+            if (!menu || !slide) return;
 
-    if (menu.classList.contains('hidden')) {
+            const isHidden = menu.classList.contains('hidden');
 
-        menu.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
 
-        setTimeout(() => {
-            slide.classList.remove('translate-x-full');
-            slide.classList.add('translate-x-0');
-        }, 10);
+                setTimeout(() => {
+                    slide.classList.remove('translate-x-full');
+                    slide.classList.add('translate-x-0');
+                }, 10);
+            } else {
+                slide.classList.remove('translate-x-0');
+                slide.classList.add('translate-x-full');
+                document.body.style.overflow = '';
 
-    } else {
+                setTimeout(() => {
+                    menu.classList.add('hidden');
+                }, 300);
+            }
+        }
 
-        slide.classList.remove('translate-x-0');
-        slide.classList.add('translate-x-full');
+        document.addEventListener('DOMContentLoaded', function () {
+            const btn = document.getElementById('mobile-menu-button');
 
-        document.body.style.overflow = '';
+            if (btn) {
+                btn.addEventListener('click', toggleMobileMenu);
+            }
 
-        setTimeout(() => {
-            menu.classList.add('hidden');
-        }, 300);
-    }
-}
-
-document.addEventListener('DOMContentLoaded', function () {
-    const btn = document.getElementById('mobile-menu-button');
-
-    if (btn) {
-        btn.addEventListener('click', toggleMobileMenu);
-    }
-});
+            fitReportNav();
+            window.addEventListener('resize', fitReportNav);
+            window.addEventListener('orientationchange', fitReportNav);
+            window.addEventListener('pageshow', fitReportNav);
+        });
     </script>
 
 </div>
