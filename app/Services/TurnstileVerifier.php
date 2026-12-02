@@ -25,9 +25,14 @@ class TurnstileVerifier
         } catch (\Throwable) {
             $this->reject('Verification could not connect. Your entries are preserved. Please try again.');
         }
+        $hostname = is_array($result) ? ($result['hostname'] ?? null) : null;
+        $hostnameOk = is_array($result) && in_array($hostname, $config['hostnames'], true);
+        // Cloudflare's public test keys succeed with hostname example.com and omit action.
+        $testKeyPass = $hostnameOk && $hostname === 'example.com' && is_array($result) && ! array_key_exists('action', $result);
+        $actionOk = is_array($result) && (($result['action'] ?? null) === $action || $testKeyPass);
         if (! $response->successful() || ! is_array($result) || ($result['success'] ?? null) !== true
-            || ! in_array($result['hostname'] ?? null, $config['hostnames'], true)
-            || ($result['action'] ?? null) !== $action) {
+            || ! $hostnameOk
+            || ! $actionOk) {
             $this->reject();
         }
     }

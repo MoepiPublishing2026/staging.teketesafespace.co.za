@@ -18,6 +18,7 @@
                 height: 100px;
                 min-height: 100px;
                 padding: 0 !important;
+                container-type: inline-size;
             }
             .check-logo-link {
                 position: absolute !important;
@@ -37,14 +38,13 @@
                 position: absolute;
                 left: 0;
                 top: 67px;
-                width: 1366px;
-                height: 24.4px;
+                width: 100%;
+                height: 1.786cqw;
                 font-family: Montserrat, sans-serif;
-                font-size: 19.97px;
-                line-height: 24.4px;
+                font-size: 1.462cqw;
+                line-height: 1.786cqw;
                 font-weight: 400;
                 z-index: 30;
-                transform-origin: top left;
             }
             .check-nav a {
                 position: absolute;
@@ -55,16 +55,61 @@
                 cursor: pointer;
             }
             .check-nav a:hover { color: #c7da30; }
-            .check-nav .back { left: 765px; }
-            .check-nav .home { left: 851.4px; }
-            .check-nav .about { left: 936px; }
-            .check-nav .workshops { left: 1049.8px; }
-            .check-nav .contact { left: 1182.6px; }
+            .check-nav .back { left: 56.003cqw; }
+            .check-nav .home { left: 62.328cqw; }
+            .check-nav .about { left: 68.521cqw; }
+            .check-nav .workshops { left: 76.852cqw; }
+            .check-nav .contact { left: 86.574cqw; }
         }
 
         @media (max-width: 899px) {
             .check-header > div { padding-left: 1rem !important; padding-right: 1rem !important; }
             .check-header img { width: 120px !important; margin-left: 0 !important; }
+        }
+
+        .status-verify-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(107, 114, 128, 0.45);
+            padding: 24px;
+        }
+        .status-verify-card {
+            width: min(364px, 100%);
+            background: #fff;
+            border-radius: 12px;
+            padding: 22px 22px 20px;
+            text-align: left;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+            font-family: Montserrat, sans-serif;
+        }
+        .status-verify-card h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #111827;
+        }
+        .status-verify-card .status-verify-lead {
+            margin: 6px 0 0;
+            font-size: 14px;
+            line-height: 1.35;
+            color: #9ca3af;
+        }
+        .status-verify-widget {
+            margin-top: 16px;
+            width: 300px;
+            max-width: 100%;
+            min-height: 65px;
+        }
+        /* Cloudflare's public test key draws a red "For testing only" line under the check. */
+        .status-verify-widget-testing {
+            height: 49px;
+            min-height: 0;
+            overflow: hidden;
         }
     </style>
 
@@ -241,8 +286,6 @@
                             </div>
                         @enderror
                     </div>
-
-                    <x-report-turnstile action="check_status" />
 
                     <button type="submit" wire:loading.attr="disabled" wire:target="checkStatus"
     class="w-full py-4 px-4 border-2 sm:border-4 border-[#c7da30] rounded-full text-[#38b6ff] hover:opacity-90 transition font-[Montserrat] text-lg">
@@ -471,20 +514,25 @@
     </div>
 </main>
 
+    @if ($showVerification && !$errors->has('caseNumber'))
+        <div class="status-verify-overlay"
+            role="dialog" aria-modal="true" aria-labelledby="status-verification-title"
+            wire:click.self="closeVerification"
+            x-data
+            @keydown.escape.window="$wire.closeVerification()">
+            <div class="status-verify-card">
+                <h2 id="status-verification-title">Security Check</h2>
+                <p class="status-verify-lead">Complete the security check to continue</p>
+                <div class="status-verify-widget {{ config('turnstile.site_key') === '1x00000000000000000000AA' ? 'status-verify-widget-testing' : '' }}">
+                    <x-report-turnstile action="check_status" onVerified="checkStatus" :label="false" align="left" :flush="true" size="normal" theme="light" />
+                </div>
+            </div>
+        </div>
+    @endif
+
 <x-site-footer class="page-footer" />
 
 <script>
-    function fitCheckNav() {
-        const wrap = document.querySelector('.check-header-wrap');
-        const nav = document.querySelector('.check-nav');
-        if (!wrap || !nav || window.innerWidth < 900) {
-            if (nav) nav.style.transform = '';
-            return;
-        }
-        const scale = wrap.clientWidth / 1366;
-        nav.style.transform = 'scale(' + scale + ')';
-    }
-
     function toggleMobileMenu() {
         const menu = document.getElementById('mobile-menu');
         const slide = document.getElementById('mobile-menu-slide');
@@ -521,11 +569,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (btn) {
         btn.addEventListener('click', toggleMobileMenu);
     }
-    
-    fitCheckNav();
-    window.addEventListener('resize', fitCheckNav);
-    window.addEventListener('orientationchange', fitCheckNav);
-    window.addEventListener('pageshow', fitCheckNav);
 });
 </script>
 

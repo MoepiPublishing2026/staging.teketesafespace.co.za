@@ -50,10 +50,22 @@ window.reportTurnstile = function (wire, root) {
                 const provider = await loadProvider();
                 if (this.disposed) return;
                 if (this.widget !== null) { this.reset(); return; }
-                this.size = root.clientWidth < 300 ? 'compact' : 'flexible';
+                const chosen = root.dataset.size;
+                this.size = chosen === 'normal' || chosen === 'compact' || chosen === 'flexible'
+                    ? chosen
+                    : (root.clientWidth < 300 ? 'compact' : 'flexible');
+                const theme = root.dataset.theme === 'light' || root.dataset.theme === 'dark' ? root.dataset.theme : 'auto';
                 this.widget = provider.render(challenge, {
-                    sitekey, action, size: this.size,
-                    callback: token => { if (this.disposed) return; this.failed = false; wire.set('turnstileToken', token, false); },
+                    sitekey, action, size: this.size, theme,
+                    callback: token => {
+                        if (this.disposed) return;
+                        this.failed = false;
+                        wire.set('turnstileToken', token, false);
+                        const method = root.dataset.onVerified;
+                        if (method && typeof wire[method] === 'function') {
+                            setTimeout(() => { if (!this.disposed) wire[method](); }, 1200);
+                        }
+                    },
                     'expired-callback': () => this.reset(),
                     'timeout-callback': () => this.reset(),
                     'error-callback': () => { if (this.disposed) return; wire.set('turnstileToken', '', false); this.failed = true; },
@@ -68,6 +80,7 @@ window.reportTurnstile = function (wire, root) {
             catch { this.failed = true; }
         },
         resize() {
+            if (root.dataset.size) return;
             const size = root.clientWidth < 300 ? 'compact' : 'flexible';
             if (this.widget !== null && size !== this.size) {
                 wire.set('turnstileToken', '', false);

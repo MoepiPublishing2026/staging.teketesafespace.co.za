@@ -19,6 +19,7 @@ class CheckStatus extends Component
     #[Locked] public array $reportData = []; //stops clients tampering with id/status
     public $message = '';
     public $turnstileToken = '';
+    public bool $showVerification = false;
 
     protected $rules = [
         'caseNumber' => ['required', 'string', 'max:40', 'regex:/^[A-Za-z0-9-]{3,40}$/D'],
@@ -38,13 +39,21 @@ class CheckStatus extends Component
         $this->caseNumber = strtoupper(trim($this->caseNumber, " "));
     }
 
+    public function closeVerification(): void
+    {
+        $this->showVerification = false;
+        $this->turnstileToken = '';
+        $this->resetErrorBag('turnstileToken');
+    }
+
     public function checkStatus()
     {
         $this->validate();
 
         if (blank($this->turnstileToken)) {
-            $this->addError('turnstileToken', 'Please complete the verification and try again.');
+            $this->showVerification = true;
             $this->reportData = [];
+            $this->resetErrorBag('turnstileToken');
             return;
         }
 
@@ -54,6 +63,7 @@ class CheckStatus extends Component
         if (RateLimiter::tooManyAttempts($ipKey, 5)) {
             $this->addError('caseNumber', 'Too many attempts. Please try again in a few minutes.');
             $this->reportData = [];
+            $this->showVerification = false;
             return;
         }
         RateLimiter::hit($ipKey, 900);
@@ -61,6 +71,7 @@ class CheckStatus extends Component
 
         if (! $this->passesBotCheck()) {
             $this->reportData = [];
+            $this->showVerification = true;
             return;
         }
 
@@ -72,6 +83,7 @@ class CheckStatus extends Component
             $this->addError('caseNumber', 'No report found with the provided case number.');
             $this->message = '';
             $this->reportData = [];
+            $this->showVerification = false;
             return;
         }
 
@@ -99,6 +111,7 @@ class CheckStatus extends Component
         ];
 
         $this->message = '';
+        $this->showVerification = false;
     }
 
     //CAPTCHA verification using Cloudflare Turnstile

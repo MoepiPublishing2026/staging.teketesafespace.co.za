@@ -529,6 +529,7 @@
 
     <x-site-footer class="page-footer" />
 
+
     <script>
         function toggleMobileMenu() {
         const menu = document.getElementById('mobile-menu');
@@ -874,4 +875,5 @@ clearTimeout(timer);
         <input type="text" id="website" wire:model="website" tabindex="-1" autocomplete="off"
                data-lpignore="true" data-1p-ignore="true" data-form-type="other">
     </div>
+</div>
 </div>
