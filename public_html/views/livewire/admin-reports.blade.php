@@ -48,11 +48,23 @@ button:hover, .sidebar-link:hover, .sidebar-link.active {
 /* ── Filter Panel ─────────────────────────────────────────────────── */
 .filter-panel {
     background: #f9fafb;
-    border: 2px solid #e5e7eb;
+    border: 2px solid #c7da30;
     border-radius: 12px;
     padding: 18px 20px;
     margin-bottom: 20px;
+    box-sizing: border-box;
+
 }
+.filter-panel-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a4a4a;
+    padding: 0 12px;
+    margin-left: 12px;
+    text-transform: uppercase;
+}
+
 .filter-label {
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;

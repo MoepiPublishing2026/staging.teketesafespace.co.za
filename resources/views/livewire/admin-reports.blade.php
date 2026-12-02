@@ -285,7 +285,9 @@ border-radius: 16px 0 0 16px;
     border: 1px solid #e5e7eb; /* Light gray outer border */
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); /* Soft shadow */
     -webkit-overflow-scrolling: touch;
+    
 }
+
 .school-reports-shell #refreshBtn .btn-icon {
     width: 20px;                   /* Adjust this to make the icon bigger/smaller */
     height: 20px;
@@ -333,7 +335,7 @@ border-radius: 16px 0 0 16px;
     border-bottom: 1px solid #f3f4f6; /* Very faint line between rows */
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    /*text-overflow: ellipsis;*/
     font-weight: 500;
 }
 
@@ -665,13 +667,403 @@ line-height: 1.25;
     font-weight: 700;
     text-transform: uppercase;
 }
-.school-reports-shell.modal-open > #sa-sidebar .sidebar-logo {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
+
+
+/* ==========================================
+   SCHOOL REPORTS - PROTOTYPE MATCH
+   ========================================== */
+
+/* FILTER PANEL */
+.school-reports-shell .filter-panel {
+    margin: 0 0 28px;
+    padding: 14px 24px 18px;
+    background: transparent !important;
+    border: none !important;
+    border-left: 3px solid #c7da30 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
 }
 
+/* SEARCH FIELD */
+.school-reports-shell .search-wrap {
+    margin-bottom: 14px;
+}
 
+.school-reports-shell .search-wrap input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 38px;
+    padding: 0 14px;
+    border: 5px solid #858585;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #545454;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    outline: none;
+}
+
+.school-reports-shell .search-wrap input::placeholder {
+    color: #64748b;
+}
+
+/* FILTER GRID - SIX COLUMNS */
+.school-reports-shell .filter-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr 1.1fr 1.25fr 1.25fr 1.1fr;
+    gap: 15px 16px;
+    align-items: end;
+}
+
+.school-reports-shell .filter-grid > div {
+    min-width: 0;
+}
+
+/* FILTER LABELS */
+.school-reports-shell .filter-label {
+    display: block;
+    height: auto;
+    margin: 0 0 8px;
+    overflow: visible;
+    color: #555f70;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 400 !important;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* FILTER INPUTS */
+.school-reports-shell .filter-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    border: 5px solid #858585;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #555f70;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    outline: none;
+}
+
+.school-reports-shell .filter-input:focus,
+.school-reports-shell .search-wrap input:focus {
+    border-color: #38b6ff;
+    box-shadow: none;
+}
+
+.school-reports-shell .filter-input.is-disabled {
+    background: #f3f4f6;
+    opacity: 0.5;
+}
+
+/* REFRESH BUTTON */
+.school-reports-shell .refresh-row {
+    display: flex;
+    align-items: end;
+    justify-content: flex-start;
+    margin-top: 0;
+}
+
+.school-reports-shell #refreshBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 213px;
+    height: 41px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 9px;
+    background: #38b6ff !important;
+    color: #ffffff !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 400 !important;
+    cursor: pointer;
+}
+
+.school-reports-shell #refreshBtn:hover {
+    background: #1aa0e8 !important;
+}
+
+.school-reports-shell #refreshBtn .btn-icon {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+}
+
+/* TABLE CONTAINER */
+.school-reports-shell .reports-table-wrap {
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    background: transparent;
+    border: 1px solid #d5d5d5;
+    border-radius: 12px;
+    box-shadow: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* TABLE TOOLBAR */
+.school-reports-shell .pagination-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 28px 16px;
+    margin: 0 !important;
+    color: #111111;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+}
+
+.school-reports-shell .show-entries {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.school-reports-shell .per-page-select {
+    min-width: 70px;
+    height: 38px !important;
+    padding: 0 7px !important;
+    border: 5px solid #38b6ff !important;
+    border-radius: 9px !important;
+    background: #ffffff;
+    color: #38b6ff !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+.school-reports-shell .showing-entries {
+    font-size: 16px;
+    color: #222222;
+    white-space: nowrap;
+}
+
+/* REPORT TABLE */
+.school-reports-shell .reports-table {
+    display: table;
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: transparent;
+    color: #222222;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+}
+
+/* TABLE HEADER */
+.school-reports-shell .reports-table thead tr {
+    height: 54px;
+    background: #eaf6fc !important;
+    border-bottom: 5px solid #c7da30;
+}
+
+.school-reports-shell .reports-table th {
+    height: 54px;
+    padding: 0 12px;
+    background: #eaf6fc !important;
+    color: #38b6ff !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    white-space: nowrap;
+    border: none;
+}
+
+/* TABLE BODY */
+.school-reports-shell .reports-table tbody tr {
+    height: 60px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.school-reports-shell .reports-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.school-reports-shell .reports-table td {
+    height: 60px;
+    padding: 0 12px;
+    color: #222222;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    border-bottom: 1px solid #eeeeee;
+    overflow: visible;
+}
+
+.school-reports-shell .reports-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.school-reports-shell .case-number {
+    color: #111111;
+    font-weight: 700 !important;
+}
+
+/* STATUS PILLS */
+.school-reports-shell .status-pill {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: #fef9c3;
+    color: #854d0e;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ACTION DROPDOWNS */
+.school-reports-shell .action-select {
+    box-sizing: border-box;
+    width: 128px;
+    height: 34px;
+    padding: 0 7px;
+    border: none;
+    border-radius: 5px;
+    background: #f3f4f6;
+    color: #333333;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    outline: none;
+}
+
+/* RESPONSIVE TABLE AND FILTERS */
+@media (max-width: 1200px) {
+    .school-reports-shell .filter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .school-reports-shell .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .school-reports-shell .pagination-toolbar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .school-reports-shell .showing-entries {
+        white-space: normal;
+    }
+
+    .school-reports-shell .reports-table {
+        min-width: 1050px;
+    }
+}
+
+@media (max-width: 540px) {
+    .school-reports-shell .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .school-reports-shell .filter-label {
+        font-size: 13px;
+    }
+}
+
+/* FIX: School Reports table column overlapping */
+.school-reports-shell table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse;
+}
+
+/* Keep all table cells within their own columns */
+.school-reports-shell table th,
+.school-reports-shell table td {
+    box-sizing: border-box;
+    padding: 12px 10px !important;
+    vertical-align: middle;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.45;
+}
+
+/* Set balanced widths for the 8 report columns */
+.school-reports-shell table th:nth-child(1),
+.school-reports-shell table td:nth-child(1) {
+    width: 14%;
+}
+
+.school-reports-shell table th:nth-child(2),
+.school-reports-shell table td:nth-child(2) {
+    width: 13%;
+}
+
+.school-reports-shell table th:nth-child(3),
+.school-reports-shell table td:nth-child(3) {
+    width: 14%;
+}
+
+.school-reports-shell table th:nth-child(4),
+.school-reports-shell table td:nth-child(4) {
+    width: 14%;
+}
+
+.school-reports-shell table th:nth-child(5),
+.school-reports-shell table td:nth-child(5) {
+    width: 8%;
+}
+
+.school-reports-shell table th:nth-child(6),
+.school-reports-shell table td:nth-child(6) {
+    width: 10%;
+}
+
+.school-reports-shell table th:nth-child(7),
+.school-reports-shell table td:nth-child(7) {
+    width: 15%;
+}
+
+.school-reports-shell table th:nth-child(8),
+.school-reports-shell table td:nth-child(8) {
+    width: 12%;
+}
+
+/* Keep dates on one line */
+.school-reports-shell table td:nth-child(6) {
+    white-space: nowrap !important;
+}
+
+/* Keep status badges together */
+.school-reports-shell table td:nth-child(7) span {
+    white-space: nowrap;
+}
+
+/* Keep the Update dropdown inside its column */
+.school-reports-shell table td:nth-child(8) select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
 
 
 </style>
@@ -793,19 +1185,21 @@ line-height: 1.25;
                             <option value="closed">Closed</option>
                             <option value="unresolved">Unresolved</option>
                             <option value="false-report">False Report</option>
+                            
                         </select>
+                        
                     </div>
 
-                    
-                </div>
-
-                <div class="refresh-row">
+                     <div class="refresh-row">
     <button type="button" id="refreshBtn" wire:click="clearFilters">
         <img src="{{ asset('images/14.png') }}" alt="Refresh" class="btn-icon">
         
         Refresh Table
     </button>
 </div>
+                </div>
+
+               
 {{-- Active Dashboard Filters --}}
 @if(
     $filterAge !== '' ||
@@ -982,10 +1376,33 @@ line-height: 1.25;
             
 
                         @if($selectedReport)
-                <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-[9999] p-4">
-                    <!-- Modal Container -->
-                    <div style="background-color: #ffffff; border-radius: 12px; padding: 32px; width: 100%; max-width: 950px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); font-family: 'Montserrat', sans-serif;">
-                        
+    <div class="fixed inset-0 flex items-center justify-center z-[9999] p-4"
+         style="background: rgba(255, 255, 255, 0.15);">
+                    <<!-- Modal Container -->
+<div style="position: relative; background-color: #ffffff; border-radius: 12px; padding: 32px; width: 100%; max-width: 950px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); font-family: 'Montserrat', sans-serif;">
+
+    <!-- Close X Button -->
+   <button
+    type="button"
+    wire:click="closeReport"
+    aria-label="Close report details"
+    style="
+        position: absolute;
+        top: 8px;
+        right: 14px;
+        background: transparent;
+        border: none;
+        color: #545454;
+        font-size: 48px !important;
+        font-weight: 400 !important;
+        line-height: 1 !important;
+        width: 55px;
+        height: 55px;
+        padding: 0;
+        cursor: pointer;
+    ">
+    &times;
+</button>
                         <!-- Header -->
                         <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px;">
                             <div style="width: 56px; height: 56px; background-color: #c7da30; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
