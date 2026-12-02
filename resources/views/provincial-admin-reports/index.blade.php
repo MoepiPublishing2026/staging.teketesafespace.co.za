@@ -1607,9 +1607,7 @@ body.pa-app .reports-table td {
     </div>
     <main id="main-content">
         <h1>All Reports</h1>
-        <h2>Filters</h2>
-
-        {{-- ════════════════════════════════════════════════════════════ --}}
+                {{-- ════════════════════════════════════════════════════════════ --}}
         {{--  SEARCH BAR + FILTER PANEL                                  --}}
         {{-- ════════════════════════════════════════════════════════════ --}}
         <form id="filterForm" method="GET" action="{{ url('/provincial-admin/reports') }}">
