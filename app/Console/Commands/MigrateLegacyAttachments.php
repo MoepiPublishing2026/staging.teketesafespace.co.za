@@ -47,7 +47,7 @@ class MigrateLegacyAttachments extends Command
         $originals = [];
         $disk = Storage::disk(config('attachments.disk'));
 
-        $tally = ['migrated' => 0, 'already_private' => 0, 'missing' => 0, 'blocked' => 0, 'kept_unsupported' => 0];
+        $tally = ['migrated' => 0, 'already_private' => 0, 'missing' => 0, 'ambiguous' => 0, 'blocked' => 0, 'kept_unsupported' => 0];
 
         $this->info($dry ? 'DRY RUN - nothing will be changed.' : 'Migrating legacy attachments...');
 
@@ -77,6 +77,15 @@ class MigrateLegacyAttachments extends Command
                                 $this->warn("  report {$report->id}: file not found on disk ({$entry})");
                             }
                             $result[] = $entry;
+                            continue;
+                        }
+
+                        $digests = $backups->distinctDigests($sources);
+                        if ($digests === null || count($digests) !== 1) {
+                            $this->error("  report {$report->id}: AMBIGUOUS {$clean} - public copies contain different originals");
+                            $result[] = $entry;
+                            $tally['ambiguous']++;
+                            $tally['blocked']++;
                             continue;
                         }
 

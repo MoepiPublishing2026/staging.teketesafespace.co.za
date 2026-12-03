@@ -6,6 +6,27 @@ use RuntimeException;
 
 class LegacyUploadBackup
 {
+    /**
+     * @param  string[]  $sources
+     * @return string[]|null
+     */
+    public function distinctDigests(array $sources): ?array
+    {
+        $digests = [];
+
+        foreach ($sources as $source) {
+            $digest = @hash_file('sha256', $source);
+
+            if ($digest === false) {
+                return null;
+            }
+
+            $digests[$digest] = $digest;
+        }
+
+        return array_values($digests);
+    }
+
     public function directory(?string $requested): string
     {
         $directory = $requested ?? storage_path('app/private/legacy-upload-backups');
