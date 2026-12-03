@@ -23,8 +23,93 @@ body {
     min-height: 100vh;
     width: 100%;
     min-width: 0;
-    overflow-x: hidden;
-    overflow-y: hidden;
+    overflow-x: clip;
+}
+
+.filter-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 20px 20px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.04);
+    border-left: 5px solid #c7da30;
+    margin-bottom: 18px;
+}
+.filter-search {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #d1d1d1;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    margin-bottom: 18px;
+}
+.filter-label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 7px;
+    font-weight: 400;
+}
+.filter-input, .filter-select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 2px solid #d1d1d1;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #666;
+    background: #fff;
+    outline: none;
+}
+.filter-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,[STRIPPED]");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+    cursor: pointer;
+}
+.filter-input:focus, .filter-select:focus, .filter-search:focus {
+    border-color: #38b6ff !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+.filter-row-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.filter-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 16px;
+    align-items: end;
+}
+.btn-refresh {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #38b6ff;
+    color: #fff;
+    border: none;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+@media (max-width: 900px) {
+    .filter-row-1, .filter-row-2 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 500px) {
+    .filter-row-1, .filter-row-2 { grid-template-columns: 1fr; }
 }
 
 .sidebar-link, button, select, input, label { font-size: 15px !important; font-weight: 400 !important; color: #545454 !important; font-family: 'Montserrat', sans-serif !important; }
@@ -197,8 +282,9 @@ tbody tr:last-child td { border-bottom: none; }
     color: white; font-size: 24px;
 }
 .modal-header-text h3 {
-    margin: 0; font-size: 24px; font-weight: 800; color: #000;
-    text-transform: none; border: none; padding: 0; letter-spacing: 0;
+    font-size: 19.8px;
+    font-weight: 600; /* SemiBold */
+    font-family: 'Montserrat', sans-serif;
 }
 .modal-header-text p {
     margin: 0; font-size: 16px; color: #666; display: block;
@@ -220,13 +306,20 @@ tbody tr:last-child td { border-bottom: none; }
 }
 .grid-text { display: flex; flex-direction: column; }
 .grid-label {
-    font-weight: 700; color: #000; font-size: 15px; margin-bottom: 2px;
+    font-size: 15px;
+    font-weight: 700; /* Bold - keep */
 }
 .grid-value {
-    color: #333; font-size: 15px; word-break: break-word;
+    font-size: 14px; /* prototype says 14 */
+    font-weight: 400;
 }
-.text-italic { font-style: italic; }
+#modalReason {
+    font-style: italic;
+    color: #a37b4e;
+}
+/*.text-italic { font-style: italic; }
 .text-brown { color: #a37b4e; }
+*/
 
 /* Description Box */
 .modal-desc-section { margin-bottom: 2rem; }
@@ -290,13 +383,7 @@ tbody tr:last-child td { border-bottom: none; }
 }
 
 /* ── Filter Panel ──────────────────────────────────────────────── */
-.filter-panel {
-    background: #f9fafb;
-    border: 2px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 18px 20px;
-    margin-bottom: 24px;
-}
+v
 .filter-label {
     font-family: 'Montserrat', sans-serif;
     font-size: 13px !important;
@@ -448,15 +535,11 @@ tbody tr:last-child td { border-bottom: none; }
 
 /* Provincial Reports — match the School/National Admin reports visual system */
 body.pa-app {
-    --reports-lime: #c7da30;
-    --reports-blue: #38b6ff;
-    background: #fff !important;
+    background: #FFFFFF !important;
 }
 
 body.pa-app .main-panel {
-    height: 100vh;
-    overflow: hidden;
-    background: #fff;
+    background: #FFFFFF !important;
 }
 
 body.pa-app .topbar {
@@ -508,29 +591,26 @@ body.pa-app .profile-avatar svg {
 }
 
 body.pa-app main#main-content {
-    min-width: 0;
-    padding: 3px 39px 18px 24px;
-    background: #fff;
+    background: #FFFFFF !important;
+    padding: 3px 39px 18px 24px !important;
+    text-align: left !important;
 }
 
 body.pa-app main#main-content > h1 {
-    margin: 0 0 1.5rem !important;
-    color: #545454 !important;
-    font-size: 32px !important;
-    font-weight: 900 !important;
-    letter-spacing: 0.03em !important;
-    text-transform: uppercase !important;
-    line-height: 1.25 !important;
-    text-align: center !important;
+    font-size: 22px !important;
+    font-weight: 700 !important; /* Bold */
+    font-family: 'Montserrat', sans-serif;
+    text-align: left !important;
+    align-items: flex-start !important;
 }
 
 body.pa-app .filter-panel {
-    margin: 0 0 1.25rem;
-    padding: 1rem 1.15rem;
-    border: 2px solid var(--reports-lime) !important;
+    min-height: 233px;
+    border: 1.5px solid #C9C9C9;
     border-radius: 10px;
-    background: #f5f5f5;
     box-shadow: none;
+    padding: 20px;
+    /* keep your other existing styles */
 }
 
 body.pa-app .search-wrap {
@@ -542,21 +622,15 @@ body.pa-app .search-icon {
 }
 
 body.pa-app .search-wrap input {
-    width: 100%;
-    height: 40px;
-    margin: 0 !important;
-    padding: 0 16px !important;
-    border: 2px solid var(--reports-lime) !important;
-    border-radius: 999px;
-    background: #fff !important;
-    color: #545454 !important;
-    font-size: 15px !important;
-    font-weight: 400 !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #C9C9C9 !important;
+    border-radius: 999px !important;
+    height: 40px !important;
 }
 
 body.pa-app .filter-grid {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.75rem;
     align-items: end;
 }
@@ -566,43 +640,210 @@ body.pa-app .filter-grid > div {
 }
 
 body.pa-app .filter-label {
-    display: block;
-    height: auto;
-    margin: 0 0 0.35rem;
-    overflow: hidden;
-    color: #545454 !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0;
-    line-height: 1.3;
-    white-space: nowrap;
+    font-size: 11px !important;
+    font-weight: 400 !important; /* Regular */
 }
 
-body.pa-app .filter-input,
-body.pa-app #refreshBtn {
-    box-sizing: border-box;
-    width: 100%;
-    height: 40px;
-    margin: 0 !important;
-    padding: 0 0.65rem !important;
-    border-radius: 6px !important;
-    font-family: 'Montserrat', sans-serif !important;
-    font-size: 15px !important;
+
+/* =========================================================
+   PROVINCIAL ADMIN FILTER PANEL
+   MATCH SCHOOL ADMIN REPORTS PROTOTYPE
+   ========================================================= */
+
+body.pa-app .filter-panel {
+    position: relative !important;
+    min-height: 233px !important;
+    background: #fff !important;
+    border: none !important;
+    border-left: 4px solid #c7da30 !important;
+    border-radius: 17px !important;
+    padding: 12px 24px 14px !important;
+    margin-bottom: 24px !important;
+    box-shadow: none !important;
 }
 
-body.pa-app .filter-input {
-    border: 2px solid var(--reports-lime) !important;
+/* Search */
+body.pa-app .search-wrap {
+    margin-bottom: 13px !important;
+}
+
+body.pa-app .search-icon {
+    display: none !important;
+}
+
+body.pa-app .search-wrap input {
+    width: 100% !important;
+    height: 42px !important;
+    padding: 8px 14px !important;
+    border: 5px solid #858585 !important;
+    border-radius: 13px !important;
     background: #fff !important;
     color: #545454 !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 17px !important;
     font-weight: 400 !important;
+    box-sizing: border-box !important;
 }
 
-body.pa-app #refreshBtn {
-    border: 0 !important;
-    background: var(--reports-blue) !important;
-    color: #fff !important;
-    font-weight: 700 !important;
+/* Six-column filter arrangement */
+body.pa-app .filter-grid {
+    display: grid !important;
+    grid-template-columns: 0.7fr 1.1fr 0.95fr 1.1fr 1.1fr 0.95fr !important;
+    gap: 16px !important;
+    align-items: end !important;
 }
+
+body.pa-app .filter-grid > div {
+    min-width: 0 !important;
+}
+body.pa-app .refresh-button-wrap {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+}
+
+
+
+
+/* Filter labels */
+body.pa-app .filter-label {
+    display: block !important;
+    margin-bottom: 7px !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 400 !important;
+    color: #545454 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0 !important;
+}
+
+/* Text inputs, dates and native dropdowns */
+body.pa-app .filter-input {
+    width: 100% !important;
+    height: 38px !important;
+    padding: 5px 9px !important;
+    border: 5px solid #858585 !important;
+    border-radius: 13px !important;
+    background: #fff !important;
+    color: #545454 !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+body.pa-app .filter-input:focus {
+    outline: none !important;
+    border-color: #38b6ff !important;
+    box-shadow: none !important;
+}
+
+/* School search dropdown */
+body.pa-app #schoolDropdown {
+    border: 2px solid #c7da30 !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    z-index: 9999 !important;
+}
+
+
+/* Active filter badges */
+body.pa-app .active-filter-badge {
+    background: #f0f9d4 !important;
+    border: 1px solid #c7da30 !important;
+    border-radius: 20px !important;
+    padding: 4px 10px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #4a5e00 !important;
+}
+
+/* Choices.js dropdowns, if initialized */
+body.pa-app .choices {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+body.pa-app .choices__inner {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 2px 8px !important;
+    border: 5px solid #858585 !important;
+    border-radius: 13px !important;
+    background: #fff !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 15px !important;
+    color: #545454 !important;
+}
+
+body.pa-app .choices__list--single .choices__item {
+    font-size: 15px !important;
+    padding: 0 !important;
+}
+
+body.pa-app .choices__list--dropdown {
+    border: 2px solid #c7da30 !important;
+    border-radius: 8px !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 13px !important;
+    z-index: 9999 !important;
+}
+
+body.pa-app .choices__list--dropdown .choices__item--selectable.is-highlighted {
+    background: #f7fcd4 !important;
+    color: #000 !important;
+}
+
+/* Tablet layout */
+@media (max-width: 1200px) {
+    body.pa-app .filter-panel {
+        padding-bottom: 65px !important;
+    }
+
+    body.pa-app .filter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 15px !important;
+    }
+
+    
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    body.pa-app .filter-panel {
+        padding: 12px 12px 65px !important;
+    }
+
+    body.pa-app .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    body.pa-app .filter-input,
+    body.pa-app .choices__inner {
+        height: 40px !important;
+        min-height: 40px !important;
+        border-width: 3px !important;
+    }
+
+    body.pa-app .search-wrap input {
+        height: 40px !important;
+        border-width: 3px !important;
+    }
+
+    
+}
+
+
+body.pa-app .filter-input {
+    background: #FFFFFF !important;
+    border: 1.5px solid #C9C9C9 !important;
+    border-radius: 6px !important;
+    height: 40px !important;
+}
+
+
 
 body.pa-app .active-filter-badge {
     padding: 0.25rem 0.55rem;
@@ -628,67 +869,35 @@ body.pa-app .choices__list--dropdown .choices__item {
 }
 
 body.pa-app .table-wrap {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    border: 0;
-    border-radius: 0;
-    background: #e5e5e5;
-    -webkit-overflow-scrolling: touch;
+    background: #FFFFFF !important;
+    border: 1px solid #D9D9D9 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
 }
 
 body.pa-app .table-wrap table {
-    display: table;
-    width: max-content !important;
-    min-width: 100%;
-    border-collapse: collapse;
-    table-layout: auto !important;
-    background: #e5e5e5;
-    color: #545454;
-    font-size: 13px !important;
+    background: #FFFFFF !important;
 }
 
 /* Table Header */
 body.pa-app .table-wrap thead {
-    background: #c4df20;
-    color: #fff;
-    font-size: 11px !important;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+    background: #EAF7FF !important;
+    border-bottom: 3px solid #A6CE3A !important;
 }
 
 body.pa-app .table-wrap th {
-    height: 40px;
-    padding: 0 12px;
-    border-right: 1px solid rgba(255,255,255,.9);
-    border-bottom: 0;
-    color: #fff;
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    text-align: center;
-
-    /* Do not cut header text */
-    white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
+    background: #EAF7FF !important;
+    color: #35A9E0 !important;
+    border: none !important;
+    border-bottom: 3px solid #A6CE3A !important;
+    text-align: left !important;
 }
-
-/* Table Cells */
 body.pa-app .table-wrap td {
-    height: 40px;
-    padding: 0 12px;
-    border-right: 1px solid rgba(255,255,255,.9);
-    border-bottom: 1px solid #fff;
-    color: #545454;
-    font-size: 13px !important;
-    font-weight: 400 !important;
-    text-align: center;
-
-    /* Show complete information */
-    white-space: nowrap;
-    overflow: visible;
-    text-overflow: clip;
+    background: #FFFFFF !important;
+    color: #333333 !important;
+    border: none !important;
+    border-bottom: 1px solid #EEEEEE !important;
+    text-align: left !important;
 }
 
 /* Give each column enough space */
@@ -747,11 +956,11 @@ body.pa-app .table-wrap td:first-child {
 }
 
 body.pa-app .table-wrap tbody tr {
-    background: #e5e5e5;
+    background: #FFFFFF !important;
 }
 
 body.pa-app .table-wrap tbody tr:hover {
-    background: #f4f8d4;
+    background: #F9FDF0 !important;
 }
 
 body.pa-app .status-badge {
@@ -798,12 +1007,12 @@ body.pa-app .page-link[aria-current="page"] {
     color: #111;
 }
 
-@media (min-width: 1400px) {
+/*@media (min-width: 1400px) {
     body.pa-app .filter-grid {
         grid-template-columns: repeat(9, minmax(0, 1fr));
     }
 }
-
+*/
 @media (max-width: 900px) {
     body.pa-app .topbar {
         height: 60px;
@@ -829,18 +1038,407 @@ body.pa-app .page-link[aria-current="page"] {
         grid-template-columns: 1fr !important;
     }
 }
+
+/* =========================================
+   PROVINCIAL REPORTS TABLE - REFERENCE STYLE
+========================================= */
+
+.reports-table-card {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* REPORT TABLE */
+.reports-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+    border: 1px solid #d9e3e8 !important;
+    font-family: 'Montserrat', sans-serif !important;
+}
+
+/* TABLE HEADER */
+.reports-table thead th {
+    height: 41px !important;
+    padding: 8px 10px !important;
+    background: #eaf6fc !important;
+    color: #38b6ff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    text-align: left;
+    white-space: nowrap;
+    border: 1px solid #d9e3e8 !important;
+    border-bottom: 2px solid #c7da30 !important;
+}
+
+/* TABLE BODY */
+/* REPORT TABLE */
+.reports-table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    table-layout: auto;
+    border: 1px solid #d9e3e8 !important;
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif !important;
+}
+
+/* TABLE HEADER */
+.reports-table thead th {
+    height: 41px !important;
+    padding: 8px 10px !important;
+    background: #eaf6fc !important;
+    color: #38b6ff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    text-align: left;
+    white-space: nowrap;
+
+    border: none !important;
+    border-bottom: 2px solid #c7da30 !important;
+}
+
+/* TABLE BODY */
+.reports-table tbody td {
+    padding: 8px 10px !important;
+    color: #000000 !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+    vertical-align: middle;
+
+    border: none !important;
+}
+
+/* REPORT TABLE */
+.reports-table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    table-layout: auto;
+    border: 1px solid #d9e3e8 !important;
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif !important;
+}
+
+/* TABLE HEADER */
+.reports-table thead th {
+    height: 41px !important;
+    padding: 8px 10px !important;
+    background: #eaf6fc !important;
+    color: #38b6ff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    text-align: left;
+    white-space: nowrap;
+    border: none !important;
+    border-bottom: 2px solid #c7da30 !important;
+}
+
+/* TABLE BODY */
+.reports-table tbody td {
+    padding: 8px 10px !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+    vertical-align: middle;
+    border: none !important;
+}
+
+/* TABLE OUTER BORDER ONLY */
+.reports-table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 1px solid #d9e3e8 !important;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* REMOVE HEADER DIVISION LINES */
+.reports-table thead th {
+    border: none !important;
+    border-bottom: none !important;
+}
+
+/* REPORT TABLE - PROTOTYPE BORDER */
+.reports-table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 1px solid #E5E7EB !important;
+    border-radius: 6px !important;
+    background: #FEFEFE !important;
+    overflow: hidden;
+}
+
+/* HEADER */
+.reports-table thead th {
+    background: rgba(56, 182, 255, 0.10) !important;
+    border: none !important;
+}
+
+/* BODY */
+.reports-table tbody td,
+.reports-table tbody tr {
+    border: none !important;
+}
+
+/* NO HOVER COLOUR */
+.reports-table tbody tr:hover,
+.reports-table tbody tr:hover td {
+    background: #FEFEFE !important;
+}
+body.pa-app .reports-table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 52px;
+    padding: 4px 20px 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    color: #222222;
+}
+
+body.pa-app .entries-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    font-size: 17px !important;
+}
+
+body.pa-app #entriesPerPage {
+    width: 70px;
+    height: 43px;
+    padding: 3px 5px;
+    border: 5px solid #38B6FF !important;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #38B6FF !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+}
+
+body.pa-app .reports-count {
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+body.pa-app .reports-count strong {
+    font-weight: 800;
+    color: #111111;
+}
+
+body.pa-app .reports-table-card .table-wrap {
+    width: 100%;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+}
+
+body.pa-app .reports-table-card table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    background: #FFFFFF !important;
+    table-layout: auto;
+}
+
+body.pa-app .reports-table-card th {
+    padding: 17px 15px !important;
+    background: #EAF6FC !important;
+    color: #38B6FF !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    border: none !important;
+    border-bottom: 5px solid #C7DA30 !important;
+}
+
+body.pa-app .reports-table-card td {
+    padding: 16px 15px !important;
+    height: 54px;
+    background: #FFFFFF !important;
+    color: #222222 !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    border: none !important;
+    border-bottom: 1px solid #EEEEEE !important;
+}
+
+body.pa-app .reports-table-card tbody tr:hover td {
+    background: #F9FDF0 !important;
+}
+
+body.pa-app .reports-table-card td:first-child {
+    font-weight: 700 !important;
+}
+
+body.pa-app .reports-table-card .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 13px;
+    border: none;
+    border-radius: 30px;
+    background: #FFF7BD;
+    color: #946000;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    white-space: nowrap;
+}
+
+body.pa-app .empty-reports {
+    text-align: center !important;
+    padding: 25px !important;
+}
+
+@media (max-width: 700px) {
+    body.pa-app .reports-table-controls {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 8px;
+    }
+
+    body.pa-app .reports-count {
+        font-size: 13px;
+    }
+}
+/* =========================================
+   CONSISTENT FILTER AND REFRESH BUTTON SIZES
+========================================= */
+
+body.pa-app .filter-grid input,
+body.pa-app .filter-grid select {
+    height: 42px !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+    padding: 0 12px !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 13px !important;
+    border-radius: 9px !important;
+}
+
+body.pa-app #refreshBtn {
+    height: 42px !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+}
+
+/* Keep filter labels aligned */
+body.pa-app .filter-grid label {
+    display: block;
+    margin-bottom: 7px;
+    text-transform: none !important;
+}
+body.pa-app #refreshBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+}
+
+body.pa-app #refreshBtn .refresh-icon {
+    display: block !important;
+    width: 17px !important;
+    height: 17px !important;
+    flex-shrink: 0 !important;
+    fill: none !important;
+    stroke: #ffffff !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+body.pa-app #refreshBtn i {
+    font-size: 15px !important;
+    color: inherit !important;
+}
+/* Make all filters from Anonymous to Status consistent */
+body.pa-app .filter-panel select,
+body.pa-app .filter-panel input {
+    width: 100%;
+    height: 50px;
+    min-height: 50px;
+    padding: 0 14px;
+    border: 2px solid #858585 !important;
+    border-radius: 10px !important;
+    background-color: #ffffff !important;
+    color: #4a4a4a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: none !important;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Keep the same border when a filter is selected or focused */
+body.pa-app .filter-panel select:focus,
+body.pa-app .filter-panel input:focus {
+    border-color: #858585 !important;
+    outline: none;
+    box-shadow: none !important;
+}
+/* Match Reports filters to Heat-Map filter borders */
+body.pa-app .filter-panel input,
+body.pa-app .filter-panel select {
+    border: 4px solid #cbd5e1 !important;
+    border-radius: 7px !important;
+    background-color: #fff !important;
+    box-sizing: border-box !important;
+    outline: none !important;
+}
+
+body.pa-app .filter-panel input:focus,
+body.pa-app .filter-panel select:focus {
+    border-color: #38b6ff !important;
+    box-shadow: 0 0 0 2px rgba(56, 182, 255, 0.12) !important;
+}
+
+body.pa-app .filter-panel input,
+body.pa-app .filter-panel select {
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: #262626 !important;
+}
+/* Remove grey lines between table rows */
+body.pa-app .reports-table tbody tr,
+body.pa-app .reports-table tbody td {
+    border-bottom: none !important;
+    border-top: none !important;
+}
+
+/* Remove grey vertical dividers */
+body.pa-app .reports-table th,
+body.pa-app .reports-table td {
+    border-left: none !important;
+    border-right: none !important;
+}
+
     </style>
     <x-provincial-admin-styles />
 </head>
 <body class="pa-app">
 
 {{-- Report Details Modal --}}
-{{-- Report Details Modal --}}
+
 <div class="modal-backdrop" id="reportModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" style="background: #fff; border: 3px solid #d7e47a; border-radius: 16px; width: 950px; max-width: 95vw; max-height: 95vh; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+    <div class="modal-card" role="dialog" aria-modal="true" style="background: #fff; border: 3px solid #d7e47a; border: none; width: 950px; max-width: 95vw; max-height: 95vh; display: flex; flex-direction: column; font-family: 'Montserrat', sans-serif; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
         
         <!-- Close X Button -->
-        <button type="button" onclick="closeReportModal()" style="position: absolute; top: 20px; right: 25px; background: transparent; border: none; font-size: 28px; font-weight: 400; color: #000; cursor: pointer; padding: 0; line-height: 1; z-index: 10;">&times;</button>
+        <button type="button" onclick="closeReportModal()" style="position: absolute; top: 20px; right: 25px; background: transparent !important; border: none !important; box-shadow: none !important; font-size: 45px !important; font-weight: 300 !important; color: #000; cursor: pointer; padding: 0; line-height: 1; z-index: 10;">&times;</button>
 
         <div style="padding: 2.5rem 3rem; overflow-y: auto; flex: 1;">
             
@@ -848,10 +1446,10 @@ body.pa-app .page-link[aria-current="page"] {
             <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px;">
                 <div style="width: 56px; height: 56px; background-color: #c7da30; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <!-- YOUR CUSTOM IMAGE HERE -->
-                    <img src="{{ asset('images/21.png') }}" alt="Report Icon" style="width: 32px; height: 32px; object-fit: contain;">
+                    <img src="{{ asset('images/21.png') }}" alt="Report Icon" style="width: 45px; height: 45px; object-fit: contain;">
                 </div>
                 <div>
-                    <h2 style="margin: 0; font-size: 26px; font-weight: 700; color: #000000; line-height: 1.2;">Report Details</h2>
+                    <h2 style="margin: 0; font-size: 26px !important; font-weight: 500 !important; color: #000000 !important; line-height: 1.2;">Report Details</h2>
                     <p id="modalCaseNumber" style="margin: 0; font-size: 18px; font-weight: 400; color: #4b5563;"></p>
                 </div>
             </div>
@@ -862,16 +1460,16 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 1 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/34.png') }}" alt="User" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/34.png') }}" alt="User" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
-                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Full Name</span>
-                        <span id="modalFullName" style="color: #333; font-size: 15px; word-break: break-word;"></span>
+                        <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Email</span>
+                        <span id="modalEmail" style="color: #333; font-size: 15px; word-break: break-word;"></span>
                     </div>
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/23.png') }}" alt="Type" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/23.png') }}" alt="Type" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Type:</span>
@@ -880,7 +1478,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/26.png') }}" alt="Subtype" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/26.png') }}" alt="Subtype" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Subtype:</span>
@@ -891,7 +1489,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 2 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/22.png') }}" alt="Email" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/22.png') }}" alt="Email" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Email:</span>
@@ -900,7 +1498,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/16.png') }}" alt="ID" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/16.png') }}" alt="ID" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Report ID:</span>
@@ -909,7 +1507,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/calendar.png') }}" alt="Calendar" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/24.png') }}" alt="Calendar" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Latest Reason:</span>
@@ -920,7 +1518,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 3 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/phone.png') }}" alt="Phone" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/25.png') }}" alt="Phone" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Phone:</span>
@@ -929,7 +1527,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/status.png') }}" alt="Status" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/30.png') }}" alt="Status" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Current Status:</span>
@@ -941,7 +1539,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <!-- Row 4 -->
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/school.png') }}" alt="School" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/28.png') }}" alt="School" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">School:</span>
@@ -950,7 +1548,7 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <div style="width: 42px; height: 42px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                        <img src="{{ asset('images/grade.png') }}" alt="Grade" style="width: 20px; height: 20px; object-fit: contain;">
+                        <img src="{{ asset('images/27.png') }}" alt="Grade" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     <div style="display: flex; flex-direction: column; padding-top: 2px;">
                         <span style="font-weight: 800; color: #000; font-size: 16px; margin-bottom: 2px;">Grade:</span>
@@ -969,7 +1567,7 @@ body.pa-app .page-link[aria-current="page"] {
             <div>
                 <div style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 400; color: #000; margin-bottom: 12px;">
                     <div style="width: 36px; height: 36px; background: #38b6ff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
-                        <img src="{{ asset('images/attachment.png') }}" alt="Attachment" style="width: 18px; height: 18px; object-fit: contain;">
+                        <img src="{{ asset('images/31.png') }}" alt="Attachment" style="width: 30px; height: 30px; object-fit: contain;">
                     </div>
                     Attachments
                 </div>
@@ -1009,8 +1607,7 @@ body.pa-app .page-link[aria-current="page"] {
     </div>
     <main id="main-content">
         <h1>All Reports</h1>
-
-        {{-- ════════════════════════════════════════════════════════════ --}}
+                {{-- ════════════════════════════════════════════════════════════ --}}
         {{--  SEARCH BAR + FILTER PANEL                                  --}}
         {{-- ════════════════════════════════════════════════════════════ --}}
         <form id="filterForm" method="GET" action="{{ url('/provincial-admin/reports') }}">
@@ -1023,7 +1620,7 @@ body.pa-app .page-link[aria-current="page"] {
                     type="text"
                     name="search"
                     value="{{ request('search') }}"
-                    placeholder="Search by  email, case number, description"
+                    placeholder="Search by name, email, case number , description"
                     autocomplete="off"
                 />
             </div>
@@ -1074,9 +1671,9 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
 
                 <div>
-                    <label class="filter-label">Report Type</label>
+                    <label class="filter-label">Status</label>
                     <select name="type_id" class="filter-input" onchange="document.getElementById('subtypeSelect').value=''; if(typeof filterSubtypes==='function') filterSubtypes(); this.form.submit();">
-                        <option value="">All Types</option>
+                        <option value="">All Statuses</option>
                         @foreach($typeOptions as $type)
                             <option value="{{ $type->id }}" {{ request('type_id') == $type->id ? 'selected' : '' }}>
                                 {{ $type->type_name }}
@@ -1100,9 +1697,9 @@ body.pa-app .page-link[aria-current="page"] {
                 </div>
 
                 <div>
-                    <label class="filter-label">Status</label>
+                    <label class="filter-label">Report Type</label>
                     <select name="status" class="filter-input" onchange="this.form.submit()">
-                        <option value="">All Statuses</option>
+                        <option value="">All Types</option>
                         <option value="awaiting-resolution" {{ request('status') == 'awaiting-resolution' ? 'selected' : '' }}>Awaiting Resolution</option>
                         <option value="under-review"        {{ request('status') == 'under-review'        ? 'selected' : '' }}>Under Review</option>
                         <option value="forwarded"           {{ request('status') == 'forwarded'           ? 'selected' : '' }}>Forwarded</option>
@@ -1112,27 +1709,20 @@ body.pa-app .page-link[aria-current="page"] {
                     </select>
                 </div>
 
-                <div>
-                    <label class="filter-label">School</label>
-                    <div style="position:relative;">
-                        <input
-                            type="text"
-                            name="school_name"
-                            id="schoolSearch"
-                            class="filter-input"
-                            autocomplete="off"
-                            placeholder="Type to search school…"
-                            value="{{ $schoolName }}"
-                        />
-                        <input type="hidden" name="school_id" id="schoolId" value="{{ request('school_id') }}" />
-                        <div id="schoolDropdown"
-                             style="display:none; position:absolute; left:0; right:0; top:100%; background:#fff; border:1px solid #d1d5db; max-height:200px; overflow-y:auto; z-index:9999; font-size:13px;"></div>
-                    </div>
-                </div>
-                
-                <div style="display:flex; align-items:flex-end;">
-                    <button type="button" id="refreshBtn">Refresh Table</button>
-                </div>
+           
+
+{{-- Refresh Table button --}}
+<div class="refresh-button-wrap">
+    <button type="button" id="refreshBtn">
+    <svg class="refresh-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 7v5h-5"></path>
+        <path d="M4 17v-5h5"></path>
+        <path d="M5.6 9a7 7 0 0 1 11.6-2L20 12"></path>
+        <path d="M18.4 15a7 7 0 0 1-11.6 2L4 12"></path>
+    </svg>
+    <span>Refresh Table</span>
+</button>
+</div>
 
             </div>{{-- end .filter-grid --}}
 
@@ -1172,50 +1762,79 @@ body.pa-app .page-link[aria-current="page"] {
         </div>{{-- end .filter-panel --}}
         </form>
         {{-- ══════════════════════════ END FILTER PANEL ════════════════ --}}
+{{-- NEW - This is missing in your code --}}
 
+{{-- Reports table card --}}
+<div class="reports-table-card">
+
+    {{-- Table controls --}}
+    <div class="reports-table-controls">
+        <label class="entries-control" for="entriesPerPage">
+            Show
+            <select id="entriesPerPage" name="per_page">
+                @foreach ([10, 20, 50, 100] as $limit)
+                    <option value="{{ $limit }}"
+                        {{ (int) request('per_page', 10) === $limit ? 'selected' : '' }}>
+                        {{ $limit }}
+                    </option>
+                @endforeach
+            </select>
+            entries
+        </label>
+
+        <span class="reports-count">
+            Showing {{ $reports->firstItem() ?? 0 }}
+            - {{ $reports->lastItem() ?? 0 }}
+            of <strong>{{ $reports->total() }}</strong> Reports
+        </span>
+    </div>
+
+    
         <div class="table-wrap">
-        <table aria-label="List of filtered reports">
-            <thead>
-                <tr>
-                    <th>Case Number</th>
-                    <th>Full Name</th>
-                    <th>Province</th>
-                    <th>District</th>
-                    <th>School</th>
-                    <th>Grade</th>
-                    <th>Report Type</th>
-                    <th>Status</th>
-                    <th>Anonymous</th>
-                    <th>Created At</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($reports as $report)
-                    <tr onclick="openReportModal({{ $report->id }})" style="cursor:pointer;">
-                        <td>{{ $report->case_number ?? 'N/A' }}</td>
-                        <td>{{ $report->full_name ?? 'Anonymous' }}</td>
-                        <td>{{ $report->province->province_name ?? 'N/A' }}</td>
-                        <td>{{ $report->district->district_name ?? 'N/A' }}</td>
-                        <td>{{ $report->school->school_name ?? 'N/A' }}</td>
-                        <td>{{ $report->grade ?? 'N/A' }}</td>
-                      <td>{{ $report->abuseType->type_name ?? 'N/A' }}</td>
-                        <td style="text-align: center;">
-                            <span class="status-badge status-{{ str_replace('_', '-', $report->status) }}">
-                                {{ str_replace(' ', '-', ucwords(str_replace(['-', '_'], ' ', $report->status))) }}
-                            </span>
-                        </td>
-                        <td>{{ $report->is_anonymous ? 'YES' : 'NO' }}</td>
-                        <td>{{ $report->created_at->format('Y-m-d') }}</td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="10" style="text-align:center; padding:1rem;">
-                            No reports found for this filter.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+        <table class="reports-table" aria-label="List of filtered reports">
+    <thead>
+        <tr>
+            <th>Case Number</th>
+            <th>Email</th>
+            <th>Province</th>
+            <th>District</th>
+            <th>School</th>
+            <th>Grade</th>
+            <th>Report Type</th>
+            <th>Status</th>
+            <th>Anonymous</th>
+            <th>Created At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @forelse ($reports as $report)
+            <tr onclick="openReportModal({{ $report->id }})" style="cursor:pointer;">
+                <td>{{ $report->case_number ?? 'N/A' }}</td>
+                <td>
+    {{ $report->is_anonymous ? 'Anonymous' : ($report->reporter_email ?? 'N/A') }}
+</td>
+                <td>{{ $report->province->province_name ?? 'N/A' }}</td>
+                <td>{{ $report->district->district_name ?? 'N/A' }}</td>
+                <td>{{ $report->school->school_name ?? 'N/A' }}</td>
+                <td>{{ $report->grade ?? 'N/A' }}</td>
+                <td>{{ $report->abuseType->type_name ?? 'N/A' }}</td>
+                <td style="text-align: center;">
+                    <span class="status-badge status-{{ str_replace('_', '-', $report->status) }}">
+                        {{ str_replace(' ', '-', ucwords(str_replace(['-', '_'], ' ', $report->status))) }}
+                    </span>
+                </td>
+                <td>{{ $report->is_anonymous ? 'YES' : 'NO' }}</td>
+                <td>{{ $report->created_at->format('Y-m-d') }}</td>
+            </tr>
+        @empty
+            <tr>
+                <td colspan="10" style="text-align:center; padding:8px;">
+                    No reports found for this filter.
+                </td>
+            </tr>
+        @endforelse
+    </tbody>
+</table>
         </div>
 
         {{-- Pagination — preserve all active filters across pages --}}
@@ -1226,19 +1845,7 @@ body.pa-app .page-link[aria-current="page"] {
                 <a href="{{ $reports->previousPageUrl() }}&{{ http_build_query(request()->except('page')) }}" class="page-link" rel="prev">←</a>
             @endif
 
-            @foreach ($reports->getUrlRange(1, $reports->lastPage()) as $page => $url)
-                @if ($page == $reports->currentPage())
-                    <span class="page-link" aria-current="page">{{ $page }}</span>
-                @else
-                    <a href="{{ $url }}&{{ http_build_query(request()->except('page')) }}" class="page-link">{{ $page }}</a>
-                @endif
-            @endforeach
-
-            @if ($reports->hasMorePages())
-                <a href="{{ $reports->nextPageUrl() }}&{{ http_build_query(request()->except('page')) }}" class="page-link" rel="next">→</a>
-            @else
-                <span class="page-link" aria-disabled="true">→</span>
-            @endif
+            
         </div>
 
     </main>
@@ -1279,10 +1886,12 @@ function openReportModal(reportId) {
         document.getElementById('modalCaseNumber').textContent = 'Case-' + (report.case_number || 'N/A');
         
         // Grid Data
-        document.getElementById('modalFullName').textContent = isAnon ? 'Anonymous' : (report.full_name || 'N/A');
-        document.getElementById('modalEmail').textContent    = isAnon ? 'Hidden (Anonymous)' : (report.reporter_email || 'N/A');
-        document.getElementById('modalPhone').textContent    = isAnon ? 'Hidden (Anonymous)' : (report.phone_number || 'N/A');
-        
+       // Grid Data
+document.getElementById('modalEmail').textContent =
+    isAnon ? 'Hidden (Anonymous)' : (report.reporter_email || 'N/A');
+
+document.getElementById('modalPhone').textContent =
+    isAnon ? 'Hidden (Anonymous)' : (report.phone_number || 'N/A');
         document.getElementById('modalType').textContent     = report.abuseType || 'N/A';
         document.getElementById('modalSubtype').textContent  = report.subtype || 'N/A';
         document.getElementById('modalReportId').textContent = 'Case-' + (report.case_number || 'N/A');
@@ -1306,10 +1915,17 @@ function openReportModal(reportId) {
         attachmentSpan.replaceChildren();
 
         if (report.attachments && report.attachments.length > 0) {
+
             report.attachments.forEach((filePath, i) => {
                 const ext       = filePath.split('.').pop().toLowerCase();
                 const publicUrl = (report.attachment_urls || [])[i];   // authenticated handler URL
                 if (!publicUrl) return;
+            });
+
+            report.attachments.forEach(filePath => {
+                const ext = filePath.split('.').pop().toLowerCase();
+                const publicUrl = `/storage/${filePath.replace(/^\/+/, '')}`;
+
                 let elem;
 
                 if (['jpg','jpeg','png','gif','bmp','webp','svg'].includes(ext)) {
@@ -1660,7 +2276,20 @@ function filterSubtypes() {
 
     filterSubtypes();
 });
+document.addEventListener('DOMContentLoaded', function () {
+    const entriesSelect = document.getElementById('entriesPerPage');
 
+    if (entriesSelect) {
+        entriesSelect.addEventListener('change', function () {
+            const url = new URL(window.location.href);
+
+            url.searchParams.set('per_page', this.value);
+            url.searchParams.delete('page');
+
+            window.location.href = url.toString();
+        });
+    }
+});
 </script>
 
 <x-provincial-admin-sidebar-script />

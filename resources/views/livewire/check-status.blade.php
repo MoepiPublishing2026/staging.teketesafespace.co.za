@@ -1,82 +1,180 @@
-<div class="check-page min-h-screen bg-white flex flex-col font-[Montserrat] relative w-full overflow-x-hidden">
-
+<div class="min-h-screen bg-white flex flex-col font-[Montserrat] w-full overflow-x-hidden">
     {{-- Livewire supplies and starts Alpine. --}}
     <script src="{{ asset('js/report-turnstile.js') }}?v={{ substr(hash_file('sha256', base_path('public/js/report-turnstile.js')), 0, 12) }}"></script>
+
+    <style>
+        .page-footer { padding-top: 25px !important; padding-bottom: 22px !important; }
+        @media (min-width: 1024px) {
+            .page-footer p { position: relative !important; left: 50px !important; }
+        }
+        @media (min-width: 1440px) {
+            .page-footer img { position: relative !important; left: -15px !important; }
+        }
+
+        /* Contact Us page header/nav matching */
+        @media (min-width: 900px) {
+            .check-header-wrap {
+                position: relative;
+                height: 100px;
+                min-height: 100px;
+                padding: 0 !important;
+                container-type: inline-size;
+            }
+            .check-logo-link {
+                position: absolute !important;
+                left: 30px !important;
+                top: 16px !important;
+                z-index: 40;
+                display: block !important;
+            }
+            .check-logo {
+                width:260px !important;
+                height: auto !important;
+                object-fit: contain !important;
+                object-position: left center !important;
+                display: block !important;
+            }
+            .check-nav {
+                position: absolute;
+                left: 0;
+                top: 67px;
+                width: 100%;
+                height: 1.786cqw;
+                font-family: Montserrat, sans-serif;
+                font-size: 1.462cqw;
+                line-height: 1.786cqw;
+                font-weight: 400;
+                z-index: 30;
+            }
+            .check-nav a {
+                position: absolute;
+                top: 0;
+                color: #000;
+                text-decoration: none;
+                white-space: nowrap;
+                cursor: pointer;
+            }
+            .check-nav a:hover { color: #c7da30; }
+            .check-nav .back { left: 56.003cqw; }
+            .check-nav .home { left: 62.328cqw; }
+            .check-nav .about { left: 68.521cqw; }
+            .check-nav .workshops { left: 76.852cqw; }
+            .check-nav .contact { left: 86.574cqw; }
+        }
+
+        @media (max-width: 899px) {
+            .check-header > div { padding-left: 1rem !important; padding-right: 1rem !important; }
+            .check-header img { width: 120px !important; margin-left: 0 !important; }
+        }
+
+        .status-verify-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(107, 114, 128, 0.45);
+            padding: 24px;
+        }
+        .status-verify-card {
+            width: min(364px, 100%);
+            background: #fff;
+            border-radius: 12px;
+            padding: 22px 22px 20px;
+            text-align: left;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+            font-family: Montserrat, sans-serif;
+        }
+        .status-verify-card h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #111827;
+        }
+        .status-verify-card .status-verify-lead {
+            margin: 6px 0 0;
+            font-size: 14px;
+            line-height: 1.35;
+            color: #4b5563;
+        }
+        .status-verify-widget {
+            margin-top: 16px;
+            width: 300px;
+            max-width: 100%;
+            min-height: 65px;
+        }
+    </style>
 
     <!-- ================= HEADER ================= -->
     <header
     class="check-header fixed top-0 left-0 w-full bg-white z-50 ">
 
-    <div class="flex justify-between items-center w-full px-6 lg:px-8 py-2">
+    <div class="flex justify-between items-center w-full px-6 lg:px-12 py-4 check-header-wrap">
 
         <!-- Logo -->
-        <div class="flex items-center">
+        <div class="flex items-center ml-4 lg:ml-10 check-logo-link">
     <img
         src="{{ asset('images/logo.png') }}"
         alt="Safe Space Logo"
         class="
             w-[120px]
             sm:w-[140px]
-            md:w-[170px]
-            lg:w-[190px]
-            xl:w-[200px]
-            2xl:w-[300px]
+            md:w-[200px]
+            lg:w-[300px]
+            xl:w-[300px]
             h-auto
             object-contain
-            flex-shrink-0">
+            flex-shrink-0 check-logo">
 </div>
 
         <!-- Top Right Links -->
         <div class="flex items-center gap-4">
 
             <!-- Desktop Navigation -->
-            <div class="hidden md:flex items-center gap-6 lg:gap-8 xl:gap-10
-            font-[Montserrat]
-            text-[18px]
-            lg:text-[18px]
-            xl:text-[20px]
-            ">
+            <nav class="hidden md:block check-nav" aria-label="Primary">
 
                  <a href="javascript:void(0);" onclick="window.history.back();"
-                        class="transition-colors hover:!text-[#c7da30]" style="color: black; text-decoration: none;">
+                        class="back transition-colors hover:!text-[#c7da30]" style="color: black; text-decoration: none;">
                         Back
                     </a>
 
                 <a href="{{ route('landing-page') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="home text-black transition-colors hover:!text-[#c7da30]">
                     Home
                 </a>
 
                 <a href="{{ route('about-us') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="about text-black transition-colors hover:!text-[#c7da30]">
                     About Us
                 </a>
 
                 <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="workshops text-black transition-colors hover:!text-[#c7da30]">
                     Workshops
                 </a>
 
                 <a href="{{ route('contact-us') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="contact text-black transition-colors hover:!text-[#c7da30]">
                     Contact Us
                 </a>
 
-            </div>
+            </nav>
 
             <!-- Mobile Hamburger Menu -->
             <div class="md:hidden">
              <button id="mobile-menu-button"
-        type="button"
-        class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
+         type="button"
+         class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none">
+                     <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                         <path stroke-linecap="round"
+                             stroke-linejoin="round"
+                             stroke-width="2"
+                             d="M4 6h16M4 12h16M4 18h16" />
+                     </svg>
 
-                </button>
+                 </button>
             </div>
 
         </div>
@@ -85,10 +183,10 @@
 </header>
 
     <div id="mobile-menu" class="fixed inset-0 z-[200] hidden">
-    <div class="fixed inset-0 bg-black bg-opacity-50" onclick="toggleMobileMenu()"></div>
+    <div class="fixed inset-0" onclick="toggleMobileMenu()"></div>
     
   <div id="mobile-menu-slide"
-    class="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-in-out">    
+    class="fixed top-0 right-0 z-10 h-full w-64 bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-in-out">    
         <div class="flex items-center justify-start px-4 pt-16 pb-4">
             <button type="button" onclick="toggleMobileMenu()" class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none">
                 <svg class="h-8 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -101,22 +199,24 @@
               <a href="javascript:void(0);"
        onclick="window.history.back(); toggleMobileMenu();"class="block py-3 text-[#38b6ff]"> Back</a>
 
-            <a href="{{ route('landing-page') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Home</a>
-            <a href="{{ route('about-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">About Us</a>
+            <a href="{{ route('landing-page') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('landing-page') ? 'font-bold' : '' }}">Home</a>
+            <a href="{{ route('about-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('about-us') ? 'font-bold' : '' }}">About Us</a>
             <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Workshops</a>
-           <a href="{{ route('contact-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Contact Us</a>
+           <a href="{{ route('contact-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('contact-us') ? 'font-bold' : '' }}">Contact Us</a>
 
         </nav>
     </div>
 </div>
 
     <!-- ================= MAIN CONTENT ================= -->
-    <div class="check-main flex-1 pt-[120px] pb-16 px-4 sm:px-6">
+    <main class="flex-1">
+        <div class="pt-[104px] lg:pt-[188px] px-6 pb-10" style="font-family: 'Montserrat', sans-serif; background-color: #fff; min-height: auto; position: relative;">
+            <div style="max-width: 1280px; margin: 0 auto; width: 100%;">
 
-        <h1 class="text-2xl sm:text-3xl font-bold text-center uppercase mb-8 tracking-wider font-[Montserrat]">TRACK
-            STATUS</h1>
+                <h1 class="text-2xl sm:text-3xl font-bold text-center uppercase mb-8 tracking-wider font-[Montserrat]">TRACK
+                    STATUS</h1>
 
-        <div class="check-stack max-w-2xl mx-auto w-full flex flex-col items-center">
+                <div class="check-stack max-w-2xl mx-auto w-full flex flex-col items-center">
 
             <!-- ================= ALERT ================= -->
             <div x-data="{
@@ -204,10 +304,10 @@
                     @if ($showCaptcha)
                         {{-- Keep keyboard focus inside the security dialog and restore it after cancel or completion. --}}
                         <div x-data="checkStatusCaptchaDialog($wire, $el)" x-init="init()" @keydown.window="onKeydown($event)" @focusin.window="keepFocus($event)"
-                             class="fixed inset-0 z-[300] flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="check-status-captcha-title" tabindex="-1">
-                            <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
-                                <h2 id="check-status-captcha-title" class="text-xl font-bold text-gray-900">Security check</h2>
-                                <p class="mt-2 text-sm text-gray-600">Complete the security check to view your case status.</p>
+                             class="status-verify-overlay" role="dialog" aria-modal="true" aria-labelledby="check-status-captcha-title" tabindex="-1">
+                            <div class="status-verify-card">
+                                <h2 id="check-status-captcha-title">Security check</h2>
+                                <p class="status-verify-lead">Complete the security check to view your case status.</p>
                                 @if ($captchaPassed)
                                     {{-- The success screen leaves a short, cancelable window before finishCaptcha looks up the case. --}}
                                     <div wire:poll.750ms="finishCaptcha" class="mt-5 rounded-xl border border-green-200 bg-green-50 p-5 text-center" role="status" aria-live="polite">
@@ -220,8 +320,8 @@
                                         Cancel
                                     </button>
                                 @else
-                                    <div class="mt-5">
-                                        <x-report-turnstile action="check_status" auto-submit verify-method="verifyTurnstile" :challenge-id="$captchaChallengeId" />
+                                    <div class="status-verify-widget">
+                                        <x-report-turnstile action="check_status" auto-submit verify-method="verifyTurnstile" :challenge-id="$captchaChallengeId" :label="false" theme="light" />
                                     </div>
                                     <button type="button" data-dialog-cancel @click="$dispatch('report-turnstile-cancel'); $wire.cancelCaptcha()"
                                         class="mt-5 w-full rounded-full border border-gray-300 px-5 py-2 font-semibold text-gray-700 hover:bg-gray-50">
@@ -451,119 +551,9 @@
             </div>
         </div>
     </div>
+</main>
 
-<x-site-footer />
-
-<style>
-    /* 1366×768 Chrome is shorter than this page. Fit the header, form,
-       status box, and footer in the viewport. Taller screens keep the
-       existing spacing, which already fits at 1920×1080. */
-    @media (min-width: 768px) and (max-height: 800px) {
-        html:has(.check-page),
-        body:has(.check-page) {
-            height: 100%;
-            overflow: hidden;
-        }
-
-        .check-page {
-            height: 100dvh;
-            max-height: 100dvh;
-            min-height: 0;
-            overflow: hidden;
-        }
-
-        .check-header {
-            position: relative;
-            padding-top: 8px;
-            padding-bottom: 8px;
-        }
-
-        .check-header img {
-            width: auto !important;
-            height: 72px;
-            max-width: 180px;
-        }
-
-        .check-main {
-            display: flex;
-            flex-direction: column;
-            flex: 1 1 auto;
-            min-height: 0;
-            padding-top: 4px !important;
-            padding-bottom: 8px !important;
-        }
-
-        .check-main > h1 {
-            margin-bottom: 8px;
-            font-size: 26px;
-            line-height: 1.1;
-        }
-
-        .check-stack {
-            flex: 1 1 auto;
-            min-height: 0;
-        }
-
-        .check-card {
-            display: flex;
-            flex-direction: column;
-            flex: 1 1 auto;
-            min-height: 0;
-            padding: 12px 16px !important;
-        }
-
-        .check-form {
-            gap: 8px;
-        }
-
-        .check-form input,
-        .check-form button {
-            padding-top: 8px !important;
-            padding-bottom: 8px !important;
-        }
-
-        .check-status-title {
-            margin-top: 8px !important;
-            margin-bottom: 8px !important;
-        }
-
-        .check-status-box {
-            flex: 1 1 auto;
-            min-height: 0 !important;
-            overflow-y: auto;
-            padding: 12px !important;
-        }
-
-        #check-status-footer-container footer {
-            padding-top: 12px !important;
-            padding-bottom: 12px !important;
-        }
-    }
-
-    /* Match landing page footer sizing/spacing */
-    #check-status-footer-container footer {
-        padding-top: 25px !important;
-        padding-bottom: 22px !important;
-    }
-
-    /* Footer text move left (size unchanged) */
-    @media (min-width: 1024px) {
-        #check-status-footer-container footer p {
-            position: relative !important;
-            left: 50px !important;
-        }
-    }
-
-    /* Footer icons move left (size unchanged) */
-    @media (min-width: 1440px) {
-        #check-status-footer-container footer svg,
-        #check-status-footer-container footer img {
-            position: relative !important;
-            left: -15px !important;
-            transform: translateX(0) !important;
-        }
-    }
-</style>
+<x-site-footer class="page-footer" />
 
 <script>
     window.checkStatusCaptchaDialog = function (wire, element) {
@@ -636,7 +626,7 @@
             }, 300); // Matches the 300ms duration-300 transition time
         }
     }
-       
+
 document.addEventListener('DOMContentLoaded', function () {
     const btn = document.getElementById('mobile-menu-button');
 
