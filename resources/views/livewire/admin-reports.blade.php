@@ -669,21 +669,6 @@ line-height: 1.25;
 }
 
 
-/* ==========================================
-   SCHOOL REPORTS - PROTOTYPE MATCH
-   ========================================== */
-
-/* FILTER PANEL */
-.school-reports-shell .filter-panel {
-    margin: 0 0 28px;
-    padding: 14px 24px 18px;
-    background: transparent !important;
-    border: none !important;
-    border-left: 3px solid #c7da30 !important;
-    border-radius: 12px !important;
-    box-shadow: none !important;
-}
-
 /* SEARCH FIELD */
 .school-reports-shell .search-wrap {
     margin-bottom: 14px;
@@ -1376,33 +1361,10 @@ line-height: 1.25;
             
 
                         @if($selectedReport)
-    <div class="fixed inset-0 flex items-center justify-center z-[9999] p-4"
-         style="background: rgba(255, 255, 255, 0.15);">
-                    <<!-- Modal Container -->
-<div style="position: relative; background-color: #ffffff; border-radius: 12px; padding: 32px; width: 100%; max-width: 950px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); font-family: 'Montserrat', sans-serif;">
-
-    <!-- Close X Button -->
-   <button
-    type="button"
-    wire:click="closeReport"
-    aria-label="Close report details"
-    style="
-        position: absolute;
-        top: 8px;
-        right: 14px;
-        background: transparent;
-        border: none;
-        color: #545454;
-        font-size: 48px !important;
-        font-weight: 400 !important;
-        line-height: 1 !important;
-        width: 55px;
-        height: 55px;
-        padding: 0;
-        cursor: pointer;
-    ">
-    &times;
-</button>
+                <div class="fixed inset-0 flex items-center justify-center z-[9999] p-4" style="background: transparent;">
+                    <!-- Modal Container -->
+                    <div style="background-color: #ffffff; border-radius: 12px; padding: 32px; width: 100%; max-width: 950px; max-height: 90vh; overflow-y: auto; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.05); font-family: 'Montserrat', sans-serif;">
+                        
                         <!-- Header -->
                         <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 32px;">
                             <div style="width: 56px; height: 56px; background-color: #c7da30; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -1609,7 +1571,7 @@ line-height: 1.25;
                                 <p style="margin: 0; font-size: 18px; font-weight: 400; color: #111827;">Update Status</p>
                             </div>
                             
-                            <select wire:change.stop="promptForStatusUpdate({{ $selectedReport->id }}, $event.target.value)" style="width: 100%; border: 3px solid #c7da30; border-radius: 8px; padding: 10px 14px; font-size: 15px; color: #374151; outline: none; font-family: inherit; background-color: #ffffff; cursor: pointer; appearance: auto; margin-bottom: 6px;">
+                            <select wire:change.stop="promptForStatusUpdate({{ $selectedReport->id }}, $event.target.value)" style="width: 100%; height: 44px; display: block; border: 3px solid #c7da30; border-radius: 8px; padding: 0 14px; font-size: 15px; color: #374151; outline: none; font-family: inherit; background-color: #ffffff; cursor: pointer; margin-bottom: 6px;">
                                 <option value="awaiting-resolution" {{ $selectedReport->status == 'awaiting-resolution' ? 'selected' : '' }}>Awaiting Resolution</option>
                                 <option value="under-review"        {{ $selectedReport->status == 'under-review'        ? 'selected' : '' }}>Under Review</option>
                                 <option value="forwarded"           {{ $selectedReport->status == 'forwarded'           ? 'selected' : '' }}>Forwarded</option>
@@ -1660,8 +1622,8 @@ line-height: 1.25;
             @endif
 
                         @if($showReasonModal)
-                <div class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-[9999] p-4">
-                    <div style="background-color: #ffffff; border-radius: 12px; padding: 32px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); font-family: 'Montserrat', sans-serif;">
+                <div class="fixed inset-0 flex items-center justify-center z-[9999] p-4" style="background: transparent;">
+                    <div style="background-color: #ffffff; border-radius: 12px; padding: 32px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.05); font-family: 'Montserrat', sans-serif;">
                         
                         <!-- Header -->
                         <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
