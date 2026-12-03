@@ -690,7 +690,7 @@
     ];
 @endphp
 
-<script id="district-initial-data" type="application/json">{!! json_encode($initialPayload) !!}</script>
+<script id="district-initial-data" type="application/json">{!! \Illuminate\Support\Js::encode($initialPayload) !!}</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>

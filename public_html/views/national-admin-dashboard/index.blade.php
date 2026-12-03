@@ -1096,7 +1096,7 @@ canvas { width: 100% !important; height: 280px !important; }
 </div>
 
 <script id="dashboard-data" type="application/json">
-{!! json_encode([
+{!! \Illuminate\Support\Js::encode([
     'months' => $months,
     'monthlyCounts' => $monthlyCounts,
     'abuseLabels' => $abuseTypeLabels,

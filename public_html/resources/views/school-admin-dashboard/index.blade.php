@@ -971,7 +971,7 @@ canvas {
 
     <!-- Chart Data -->
     <script id="dashboard-data" type="application/json">
-    {!! json_encode([
+    {!! \Illuminate\Support\Js::encode([
         'months' => $months,
         'monthlyCounts' => $monthlyCounts,
         'abuseLabels' => $abuseTypeLabels,
