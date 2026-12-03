@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="{{ asset('css/provincial-admin-mobile.css') }}">
 <style>
 /*
- * Provincial Admin type scale (sidebar = source of truth for base)
+ * Provincial Admin type scale (matches school/national)
  * xs 11 | sm 13 | base 15 | md 18 | lg 22 | xl 32
  * regular 400 | semibold 600 | bold 700 | black 900
  */
@@ -66,22 +66,29 @@ body.pa-app .dashboard-scroll {
 /* Page title */
 body.pa-app h1 {
     margin: 0 0 1.5rem !important;
-    font-size: var(--pa-size-xl) !important;
-    font-weight: var(--pa-weight-black) !important;
+    font-size: 22px; !important;
+    font-family: Montserrat;
+    font-weight: bold !important;
     letter-spacing: 0.03em !important;
     text-transform: uppercase !important;
-    color: var(--pa-text) !important;
-    text-align: center !important;
+    color: var(--sa-text) !important;
+    text-align: left !important;
     line-height: 1.25 !important;
+    Width: 688.1px;
+    Height: 76.1px;
+    X: 276.9px;
+    Y: 52.1px;
 }
 
 /* Section headings */
 body.pa-app h2 {
-    font-size: var(--pa-size-md) !important;
-    font-weight: var(--pa-weight-bold) !important;
-    color: var(--pa-accent) !important;
+    font-size:var(--sa-size-md) !important;
+    font-weight: var(--sa-weight-regular) !important;
+    font-family: 'Montserrat' !important;
+    color:#4a4a4a !important;
     line-height: 1.3 !important;
 }
+
 body.pa-app h3 {
     font-size: var(--pa-size-base) !important;
     font-weight: var(--pa-weight-bold) !important;
@@ -90,11 +97,16 @@ body.pa-app h3 {
 }
 
 body.pa-app .subtitle {
-    font-size: var(--pa-size-sm) !important;
-    font-weight: var(--pa-weight-regular) !important;
-    color: var(--pa-text-muted) !important;
-    margin-bottom: 2rem !important;
-    text-align: center;
+    Font family: Montserrat;
+    font-size: 14px !important;
+    font-weight: var(--sa-weight-regular) !important;
+    color: var(--sa-text-muted) !important;
+    margin-bottom: 0,5rem !important;
+    text-align: left;
+    Width: 484px;
+    Height: 22.3px;
+    X: 281.5px;
+    Y: 159.7px;
 }
 
 /* Chrome: profile, form controls, buttons */
@@ -271,9 +283,7 @@ body.pa-app #pa-sidebar .sidebar-link:not(.active):not(:hover) {
     -webkit-text-fill-color: #545454 !important;
 }
 body.pa-app #pa-sidebar .sidebar-link:hover,
-body.pa-app #pa-sidebar .sidebar-link.active,
-body.pa-app .provincial-admin-sidebar .sidebar-link:hover,
-body.pa-app .provincial-admin-sidebar .sidebar-link.active {
+body.pa-app #pa-sidebar .sidebar-link.active, {
     color: #ffffff !important;
     background: linear-gradient(to right, #38b6ff, #38b6ff) !important;
     font-weight: 400 !important;

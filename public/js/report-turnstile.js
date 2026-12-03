@@ -37,7 +37,7 @@ window.reportTurnstile = function (wire, root) {
     const action = root.dataset.action || 'report_submit';
     const challenge = root.querySelector('[data-turnstile-host]');
     return {
-        widget: null, failed: false, size: null, disposed: false, loading: false,
+        widget: null, failed: false, size: null, disposed: false, loading: false, inFlight: false, cancelled: false,
         async init() { await this.retry(); },
         async retry() {
             if (this.disposed || this.loading) return;
@@ -50,20 +50,28 @@ window.reportTurnstile = function (wire, root) {
                 const provider = await loadProvider();
                 if (this.disposed) return;
                 if (this.widget !== null) { this.reset(); return; }
-                const chosen = root.dataset.size;
-                this.size = chosen === 'normal' || chosen === 'compact' || chosen === 'flexible'
-                    ? chosen
-                    : (root.clientWidth < 300 ? 'compact' : 'flexible');
-                const theme = root.dataset.theme === 'light' || root.dataset.theme === 'dark' ? root.dataset.theme : 'auto';
+                this.size = root.clientWidth < 300 ? 'compact' : 'flexible';
+                const theme = root.dataset.theme === 'light' ? 'light' : 'auto';
                 this.widget = provider.render(challenge, {
                     sitekey, action, size: this.size, theme,
-                    callback: token => {
-                        if (this.disposed) return;
+                    callback: async token => {
+                        // A widget can callback more than once; allow only one Livewire verification at a time.
+                        if (this.disposed || this.cancelled || this.inFlight) return;
                         this.failed = false;
-                        wire.set('turnstileToken', token, false);
-                        const method = root.dataset.onVerified;
-                        if (method && typeof wire[method] === 'function') {
-                            setTimeout(() => { if (!this.disposed) wire[method](); }, 1200);
+                        this.inFlight = true;
+                        if (root.dataset.autoSubmit === 'true') {
+                            const method = root.dataset.verifyMethod || 'checkStatus';
+                            try {
+                                // Send the widget's challenge id with its token so the server can reject stale callbacks.
+                                await wire.call(method, token, root.dataset.challengeId || '');
+                            } catch {
+                                this.failed = true;
+                                this.reset();
+                            }
+                            finally { this.inFlight = false; }
+                        } else {
+                            try { await wire.set('turnstileToken', token, false); }
+                            finally { this.inFlight = false; }
                         }
                     },
                     'expired-callback': () => this.reset(),
@@ -74,13 +82,20 @@ window.reportTurnstile = function (wire, root) {
             finally { this.loading = false; }
         },
         reset() {
-            if (this.disposed) return;
+            if (this.disposed || this.cancelled) return;
             wire.set('turnstileToken', '', false);
             try { if (this.widget !== null && window.turnstile) window.turnstile.reset(this.widget); }
             catch { this.failed = true; }
         },
+        cancel() {
+            // Remove the widget immediately; its server-side challenge is invalidated by the dialog cancel action.
+            this.cancelled = true;
+            if (this.widget !== null && window.turnstile) {
+                window.turnstile.remove(this.widget);
+                this.widget = null;
+            }
+        },
         resize() {
-            if (root.dataset.size) return;
             const size = root.clientWidth < 300 ? 'compact' : 'flexible';
             if (this.widget !== null && size !== this.size) {
                 wire.set('turnstileToken', '', false);

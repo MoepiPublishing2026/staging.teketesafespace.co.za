@@ -28,13 +28,10 @@
                    My Profile
                 </a>
 
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit"
-                        class="w-full text-left flex items-center px-4 py-3 rounded-lg transition-all font-semibold hover:bg-gradient-to-r from-[#c7da30] to-[#d7e47a]">
-                        Sign Out
-                    </button>
-                </form>
+                <a href="{{ url('/provincial/logout-confirm') }}"
+   class="w-full text-left flex items-center px-4 py-3 rounded-lg transition-all font-semibold text-black hover:bg-gradient-to-r from-[#c7da30] to-[#d7e47a]">
+    Sign Out
+</a>
             </nav>
         </div>
     </aside>
@@ -171,6 +168,7 @@
             </form>
         </div>
     </main>
+    
 </div>
 
 

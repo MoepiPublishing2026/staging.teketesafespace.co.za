@@ -141,7 +141,7 @@
     color: #fff !important;
     border: none !important;
 
-    border-radius: 999px; /* pill shape */
+    border-radius: 10px !important;
     padding: 0.5rem 1.5rem;
     margin-top: 0.5rem;
 
@@ -239,20 +239,18 @@
         /* Main Panel */
         .main-panel { flex: 1 1 0; display: flex; flex-direction: column; height: 100vh; min-height: 0; min-width: 0; background: #fff; overflow: hidden; }
         .topbar {
-            width: 100%;
-            background: #fff;
-            border: 0;
-            display: flex;
-            justify-content: flex-end;
-            align-items: flex-start;
-            padding: 24px 39px 0;
-            position: relative;
-            z-index: 10;
-            box-shadow: none;
-            height: 78px;
-            flex: 0 0 78px;
-            min-height: 0;
-        }
+    width: 100%;
+    background: #fff;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    padding: 0 48px 0 40px;
+    position: relative;
+    z-index: 10;
+    height: 95px;
+    flex: 0 0 95px;
+    box-shadow: none;
+}
         .profile { display: flex; align-items: flex-start; gap: 12px; }
         .profile-avatar {
             width: 52px; height: 52px; flex: 0 0 52px; border-radius: 50%;
@@ -267,16 +265,27 @@
         .profile .meta .role { margin-top: 2px; font-weight: 400; color: #4a4a4a; font-size: 13px; }
 
         /* Main Content */
-        main { flex: 1; padding: 3px 2rem 2rem; background: #fff; overflow-y: auto; min-height: 0; min-width: 0; }
-        h1 {
-            font-size: 32px;
-            font-weight: 900;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            text-align: center;
-            margin-bottom: 1.5rem;
-            color: #545454;
-        }
+    main {
+    flex: 1;
+    padding: 70px 2rem 2rem;
+    background: #fff;
+    overflow-y: auto;
+    min-height: 0;
+    min-width: 0;
+}
+    main h1 {
+    font-size: 32px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-align: left !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    width: 100% !important;
+    display: block !important;
+    margin-bottom: 1.5rem;
+    color: #545454;
+}
 
         .card {
             background: #fff;
@@ -313,12 +322,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #c7da30;
-    color: #000;
+    background: #38b6ff;
+    color: #ffffff;
     font-size: 15px;
     font-weight: 700;
     font-family: 'Montserrat', sans-serif;
-    border-radius: 9999px;
+    border-radius: 10px !important;
     padding: 0.5rem 1.5rem;
     min-width: 130px;
     height: 42px;
@@ -329,9 +338,10 @@
 }
 
 button.submit-btn {
-    border: 4px solid #c7da30;
-    border-radius: 100px;
-    color: #38b6ff !important;
+    background-color: #38b6ff !important;
+    border: 4px solid #38b6ff !important;
+    border-radius: 10px !important;
+    color: #ffffff !important;
     font-weight: 700;
     padding: 0.75rem 5rem;
     font-size: 15px;
@@ -341,9 +351,14 @@ button.submit-btn {
     align-items: center;
     justify-content: center;
     margin-top: 1rem;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: all 0.2s ease;
 }
 
+button.submit-btn:hover {
+    background-color: #2196e0 !important;
+    border-color: #2196e0 !important;
+    color: #ffffff !important;
+}
 
         .alert-success {
             background: #d4edda;
@@ -363,6 +378,52 @@ button.submit-btn {
         }
     </style>
     <x-provincial-admin-styles />
+    <style>
+    .main-panel main h1 {
+        text-align: left !important;
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .main-panel main .file-label {
+        background-color: #38b6ff !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        border: 2px solid #38b6ff !important;
+    }
+
+    .main-panel main button.submit-btn {
+        background-color: #38b6ff !important;
+        color: #ffffff !important;
+        border: 4px solid #38b6ff !important;
+    }
+    /* Position MY PROFILE on the left */
+.main-panel .topbar h1 {
+    font-size: 32px !important;
+    font-weight: 900 !important;
+    color: #545454 !important;
+    text-align: left !important;
+    margin: 0 auto 0 0 !important;
+    width: auto !important;
+    flex-shrink: 0;
+}
+
+/* Keep Administrator details on the far right */
+.main-panel .topbar .profile {
+    margin-left: auto !important;
+    flex-shrink: 0;
+}
+/* Move heading and administrator details down */
+.main-panel .topbar h1,
+.main-panel .topbar .profile {
+    position: relative;
+    top: 25px;
+}
+/* Move the profile form down */
+.main-panel main > .card {
+    margin-top: 45px !important;
+}
+</style>
 </head>
 <body class="pa-app">
 
@@ -372,6 +433,7 @@ button.submit-btn {
     <div class="main-panel">
         <button class="menu-icon" id="sidebarToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="pa-sidebar" type="button">&#9776;</button>
         <div class="topbar">
+              <h1>MY PROFILE</h1>
             <div class="profile">
                 <div class="meta">
                     <span>{{ auth()->user()->name ?? 'Administrator' }}</span>
@@ -393,7 +455,7 @@ button.submit-btn {
         </div>
 
     <main>
-        <h1>MY PROFILE</h1>
+        
 
         @if(session('success_message'))
             <div class="alert-success">{{ session('success_message') }}</div>
@@ -458,8 +520,7 @@ button.submit-btn {
                     </div>
 
                     <div style="text-align:right; flex: 1; min-width: 150px;">
-                        <h2 style="margin:0;">{{ $user->name }}</h2>
-                        <p style="color:#4b5563; margin:0; font-size:13px;">Administrator</p>
+                        
                     </div>
                 </div>
 

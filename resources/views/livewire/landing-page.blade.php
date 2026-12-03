@@ -285,7 +285,7 @@
 
                 #main-landing-container .landing-actions {
                     position: static !important;
-                    transform: translate(2vw, 1.5vw) !important; 
+                    transform: translate(2vw, 1.5vw) !important;
                     flex-direction: row !important;
                     flex-wrap: nowrap !important;
                     justify-content: flex-end !important;
@@ -478,15 +478,15 @@
             }
 
             .page-footer { padding-top: 25px !important; padding-bottom: 22px !important; }
-            
-            
+
+
             @media (min-width: 1024px) {
                 .page-footer p { position: relative !important; left: 50px !important; }
             }
             @media (min-width: 1440px) {
                 .page-footer img { position: relative !important; left: -15px !important; }
             }
-            
+
 
             /* Cookie notice */
             .force-cookie-bottom,

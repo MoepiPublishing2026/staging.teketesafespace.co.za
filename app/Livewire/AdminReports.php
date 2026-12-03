@@ -383,9 +383,7 @@ if ($age !== null && $age !== '' && is_numeric($age)) {
         $query = Report::with(['abuseType', 'subtype', 'user']);
 
         // Restrict school admins to their own school
-        if ($user && $user->role === 'school') {
-            $query->where('school_name', $user->school_name);
-        }
+        $query->forSchoolAdmin($user);
 
         // Sidebar status tab filter
         if ($this->filter !== 'all') {

@@ -24,6 +24,10 @@ class AdminLoginForm extends Component
     public function mount(): void
     {
         session(['admin_login_form_started_at' => now()->timestamp]);
+
+        if (session()->pull('admin_login_role_rejected')) {
+            $this->addError('login', 'The provided credentials do not match our records.');
+        }
     }
 
     private function limiterKey(): string
@@ -225,10 +229,10 @@ class AdminLoginForm extends Component
             $role = (string) Auth::user()->role;
             if (!in_array($role, ['school', 'district', 'provincial', 'national', 'admin'], true)) {
                 Auth::logout();
-                session()->forget('admin_login_turnstile_passed');
-                $this->showCaptcha = false;
-                $this->addError('login', 'The provided credentials do not match our records.');
-                return;
+                session()->invalidate();
+                session()->regenerateToken();
+                // Reload the form so Livewire picks up the regenerated CSRF token.
+                return redirect()->route('school-admin')->with('admin_login_role_rejected', true);
             }
 
             Cache::forget($this->failureCountKey());

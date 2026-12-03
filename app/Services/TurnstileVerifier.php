@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 class TurnstileVerifier
@@ -25,14 +26,19 @@ class TurnstileVerifier
         } catch (\Throwable) {
             $this->reject('Verification could not connect. Your entries are preserved. Please try again.');
         }
-        $hostname = is_array($result) ? ($result['hostname'] ?? null) : null;
-        $hostnameOk = is_array($result) && in_array($hostname, $config['hostnames'], true);
-        // Cloudflare's public test keys succeed with hostname example.com and omit action.
-        $testKeyPass = $hostnameOk && $hostname === 'example.com' && is_array($result) && ! array_key_exists('action', $result);
-        $actionOk = is_array($result) && (($result['action'] ?? null) === $action || $testKeyPass);
         if (! $response->successful() || ! is_array($result) || ($result['success'] ?? null) !== true
-            || ! $hostnameOk
-            || ! $actionOk) {
+            || ! in_array($result['hostname'] ?? null, $config['hostnames'], true)
+            || ($result['action'] ?? null) !== $action) {
+            // Diagnostics only: never log the token or secret.
+            Log::notice('Turnstile verification rejected', [
+                'expected_action' => $action,
+                'action' => is_array($result) ? ($result['action'] ?? null) : null,
+                'success' => is_array($result) ? ($result['success'] ?? null) : null,
+                'error_codes' => is_array($result) ? ($result['error-codes'] ?? []) : [],
+                'hostname' => is_array($result) ? ($result['hostname'] ?? null) : null,
+                'hostname_allowed' => is_array($result) && in_array($result['hostname'] ?? null, $config['hostnames'], true),
+                'http_status' => $response->status(),
+            ]);
             $this->reject();
         }
     }

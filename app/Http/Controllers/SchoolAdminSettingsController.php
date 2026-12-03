@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use App\Support\AvatarStore;
+use Illuminate\Validation\ValidationException;
 
 class SchoolAdminSettingsController extends AdminController
 {
@@ -90,17 +92,14 @@ class SchoolAdminSettingsController extends AdminController
                     throw new \Exception('Invalid file upload');
                 }
 
-                if ($user->profile_picture) {
-                    $oldPath = str_replace('public/', '', $user->profile_picture);
-                    if (Storage::disk('public')->exists($oldPath)) {
-                        Storage::disk('public')->delete($oldPath);
-                    }
-                }
-
-                $filename = 'profile_' . $user->id . '_' . time() . '.' . $file->getClientOriginalExtension();
-                $path = $file->storeAs('profile_pictures', $filename, 'public');
+                // Store the new picture first, then drop the old one (a failed upload keeps the old one).
+                $avatars = app(AvatarStore::class);
+                $path    = $avatars->store($file);
+                $avatars->delete($user->profile_picture);
                 $user->profile_picture = $path;
                 $updated = true;
+            } catch (ValidationException $e) {
+                return back()->withErrors(['profile_picture' => $e->errors()['profile_picture'][0] ?? 'Failed to upload profile picture.'])->withInput();
             } catch (\Exception $e) {
                 Log::error('School admin profile picture upload failed', [
                     'error' => $e->getMessage(),
@@ -150,10 +149,7 @@ class SchoolAdminSettingsController extends AdminController
 
         if ($user->profile_picture) {
             try {
-                $path = str_replace('public/', '', $user->profile_picture);
-                if (Storage::disk('public')->exists($path)) {
-                    Storage::disk('public')->delete($path);
-                }
+                app(AvatarStore::class)->delete($user->profile_picture);
 
                 $user->profile_picture = null;
                 $user->save();

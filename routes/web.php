@@ -12,6 +12,7 @@ use App\Livewire\AdminHome;
 use App\Livewire\CheckStatus;
 use App\Livewire\EditReport;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\AdminDashboardController;
@@ -29,6 +30,7 @@ use App\Http\Controllers\SchoolAdminReportsController;
 use App\Livewire\ContactUs;
 use App\Livewire\ClarificationModal;
 use App\Http\Controllers\NationalHeatmapController;
+use App\Http\Controllers\AvatarController;
 
 /*
 |--------------------------------------------------------------------------
@@ -166,8 +168,11 @@ Route::middleware(['auth', 'otp.verified'])
 // ==========================================
 // UTILITIES & LOGOUT
 // ==========================================
-Route::post('/logout', function () {
-    Auth::logout();
+Route::post('/logout', function (Request $request) {
+    Auth::guard('web')->logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
     return redirect('/');
 })->name('logout');
 
@@ -176,6 +181,11 @@ Route::get('/attachments/{report}/{file}', [\App\Http\Controllers\AttachmentCont
     ->whereNumber('report')
     ->where('file', '[^/]+')
     ->name('attachments.show');
+
+Route::get('/avatars/{user}', [AvatarController::class, 'show'])
+    ->middleware(['auth', 'otp.verified'])
+    ->whereNumber('user')
+    ->name('avatars.show');
 
 Route::get('/report-attachments/{caseNumber}/{file}', [\App\Http\Controllers\AttachmentController::class, 'showForReporter'])
     ->middleware(['signed', 'throttle:60,1'])
@@ -191,3 +201,6 @@ Route::view('/about-us', 'about.index')->name('about-us');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/admin/fetch-dashboard-data', [AdminDashboardController::class, 'fetchData'])->name('admin.fetchData');
+
+
+
