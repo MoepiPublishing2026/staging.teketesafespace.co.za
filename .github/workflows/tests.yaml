@@ -18,7 +18,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          # The locked lcobucci/clock 2.x dependency supports PHP through 8.2.
+          php-version: '8.2'
           extensions: gd, fileinfo, mbstring, pdo_sqlite, sqlite3
           coverage: none
       - name: GD must be enabled

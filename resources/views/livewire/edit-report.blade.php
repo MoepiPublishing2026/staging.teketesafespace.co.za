@@ -1,97 +1,185 @@
-<div class="min-h-screen bg-white flex flex-col font-[Montserrat] relative w-full overflow-x-hidden">
-    <!-- Header -->
+<div class="min-h-screen bg-white flex flex-col font-[Montserrat] w-full overflow-x-hidden">
+    {{-- Livewire supplies Alpine; loading another copy breaks widget lifecycle. --}}
+    <script src="{{ asset('js/report-turnstile.js') }}?v={{ substr(hash_file('sha256', base_path('public/js/report-turnstile.js')), 0, 12) }}" defer></script>
+
+    <style>
+        .native-file-input::file-selector-button {
+            background-color: #efefef;
+            color: #000;
+            border: 1px solid #767676;
+            border-radius: 3px;
+            padding: 1px 6px;
+            margin-right: 4px;
+            font: 13.3333px Arial, sans-serif;
+            cursor: pointer;
+        }
+        .native-file-input::file-selector-button:hover { background-color: #e5e5e5; border-color: #4f4f4f; }
+
+        /* Footer: identical to Check Status page */
+        .page-footer { padding-top: 25px !important; padding-bottom: 22px !important; }
+        @media (min-width: 1024px) {
+            .page-footer p { position: relative !important; left: 50px !important; }
+        }
+        @media (min-width: 1440px) {
+            .page-footer img { position: relative !important; left: -15px !important; }
+        }
+
+        /* Header/nav: identical to Check Status page */
+        @media (min-width: 900px) {
+            .check-header-wrap {
+                position: relative;
+                height: 100px;
+                min-height: 100px;
+                padding: 0 !important;
+                container-type: inline-size;
+            }
+            .check-logo-link {
+                position: absolute !important;
+                left: 30px !important;
+                top: 16px !important;
+                z-index: 40;
+                display: block !important;
+            }
+            .check-logo {
+                width: 260px !important;
+                height: auto !important;
+                object-fit: contain !important;
+                object-position: left center !important;
+                display: block !important;
+            }
+            .check-nav {
+                position: absolute;
+                left: 0;
+                top: 67px;
+                width: 100%;
+                height: 1.786cqw;
+                font-family: Montserrat, sans-serif;
+                font-size: 1.462cqw;
+                line-height: 1.786cqw;
+                font-weight: 400;
+                z-index: 30;
+            }
+            .check-nav a {
+                position: absolute;
+                top: 0;
+                color: #000;
+                text-decoration: none;
+                white-space: nowrap;
+                cursor: pointer;
+            }
+            .check-nav a:hover { color: #c7da30; }
+            .check-nav .back { left: 56.003cqw; }
+            .check-nav .home { left: 62.328cqw; }
+            .check-nav .about { left: 68.521cqw; }
+            .check-nav .workshops { left: 76.852cqw; }
+            .check-nav .contact { left: 86.574cqw; }
+        }
+
+        @media (max-width: 899px) {
+            .check-header > div { padding-left: 1rem !important; padding-right: 1rem !important; }
+            .check-header img { width: 120px !important; margin-left: 0 !important; }
+        }
+    </style>
+
+    <!-- ================= HEADER ================= -->
     <header
-        style="position: fixed; top: 0; left: 0; width: 100vw; background-color: #ffffff; z-index: 50; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
-                <div class="flex justify-between items-center py-2" style="width: 100%; padding-left: 2vw; padding-right: 2vw;">
+    class="check-header fixed top-0 left-0 w-full bg-white z-50 ">
 
-            <div>
-                <img src="{{ asset('images/logo.png') }}" alt="Safe Space Logo" style="width: 110px; height: auto;">
+    <div class="flex justify-between items-center w-full px-6 lg:px-12 py-4 check-header-wrap">
+
+        <!-- Logo -->
+        <div class="flex items-center ml-4 lg:ml-10 check-logo-link">
+    <img
+        src="{{ asset('images/logo.png') }}"
+        alt="Safe Space Logo"
+        class="
+            w-[120px]
+            sm:w-[140px]
+            md:w-[200px]
+            lg:w-[300px]
+            xl:w-[300px]
+            h-auto
+            object-contain
+            flex-shrink-0 check-logo">
+</div>
+
+        <!-- Top Right Links -->
+        <div class="flex items-center gap-4">
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:block check-nav" aria-label="Primary">
+
+                 <a href="javascript:void(0);" onclick="window.history.back();"
+                        class="back transition-colors hover:!text-[#c7da30]" style="color: black; text-decoration: none;">
+                        Back
+                    </a>
+
+                <a href="{{ route('landing-page') }}"
+                    class="home text-black transition-colors hover:!text-[#c7da30]">
+                    Home
+                </a>
+
+                <a href="{{ route('about-us') }}"
+                    class="about text-black transition-colors hover:!text-[#c7da30]">
+                    About Us
+                </a>
+
+                <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops"
+                    class="workshops text-black transition-colors hover:!text-[#c7da30]">
+                    Workshops
+                </a>
+
+                <a href="{{ route('contact-us') }}"
+                    class="contact text-black transition-colors hover:!text-[#c7da30]">
+                    Contact Us
+                </a>
+
+            </nav>
+
+            <!-- Mobile Hamburger Menu -->
+            <div class="md:hidden">
+             <button id="mobile-menu-button"
+         type="button"
+         class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none">
+                     <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                         <path stroke-linecap="round"
+                             stroke-linejoin="round"
+                             stroke-width="2"
+                             d="M4 6h16M4 12h16M4 18h16" />
+                     </svg>
+
+                 </button>
             </div>
-            <div class="flex items-center gap-4">
-                <div class="hidden md:flex gap-8"
-                    style="font-family: 'Montserrat', sans-serif; font-size: 17px; color: black;">
-                    <a href="javascript:void(0);" onclick="window.history.back();"
-                        class="transition-colors hover:!text-[#c7da30]"
-                        style="color: black; text-decoration: none;">Back</a>
-                    <a href="{{ route('landing-page') }}" class="transition-colors hover:!text-[#c7da30]"
-                        style="color: black; text-decoration: none;">Home</a>
-                    <a href="{{ route('about-us') }}" class="transition-colors hover:!text-[#c7da30]"
-                        style="color: black; text-decoration: none;">About Us</a>
-                    <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops"
-                        class="transition-colors hover:!text-[#c7da30]"
-                        style="color: black; text-decoration: none;">Workshops</a>
-                       <a href="{{ route('contact-us') }}" class="transition-colors hover:!text-[#c7da30]"
-                        style="color: black; text-decoration: none;">Contact Us</a>
-                </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-button"
-                        class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#c7da30]">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
+
         </div>
-    </header>
 
-    <!-- Mobile Menu Overlay -->
+    </div>
+</header>
+
     <!-- ================= MOBILE MENU ================= -->
-<div id="mobile-menu" class="fixed inset-0 z-[200] hidden">
+    <div id="mobile-menu" class="fixed inset-0 z-[200] hidden">
+    <div class="fixed inset-0" onclick="toggleMobileMenu()"></div>
 
-    <div class="fixed inset-0 bg-black bg-opacity-50" onclick="toggleMobileMenu()"></div>
-
-    <div id="mobile-menu-slide"
-        class="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-in-out">
-
+  <div id="mobile-menu-slide"
+    class="fixed top-0 right-0 z-10 h-full w-64 bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-in-out">
         <div class="flex items-center justify-start px-4 pt-16 pb-4">
-            <button onclick="toggleMobileMenu()"
-                class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100">
+            <button type="button" onclick="toggleMobileMenu()" class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none">
                 <svg class="h-8 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="3"
-                          d="M6 18L18 6M6 6l12 12"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
         </div>
 
         <nav class="mt-8 px-6 space-y-2 pb-8 text-[17px]">
+              <a href="javascript:void(0);"
+       onclick="window.history.back(); toggleMobileMenu();"class="block py-3 text-[#38b6ff]"> Back</a>
 
-            <a href="javascript:void(0);"
-               onclick="window.history.back(); toggleMobileMenu();"
-               class="block py-3 text-[#38b6ff]">
-                Back
-            </a>
-
-            <a href="{{ route('landing-page') }}"
-               onclick="toggleMobileMenu()"
-               class="block py-3 text-[#38b6ff]">
-                Home
-            </a>
-
-            <a href="{{ route('about-us') }}"
-               onclick="toggleMobileMenu()"
-               class="block py-3 text-[#38b6ff]">
-                About Us
-            </a>
-
-            <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops"
-               onclick="toggleMobileMenu()"
-               class="block py-3 text-[#38b6ff]">
-                Workshops
-            </a>
-
-           
-            <a href="{{ route('contact-us') }}"
-               onclick="toggleMobileMenu()"
-               class="block py-3 text-[#38b6ff]">
-                Contact Us
-            </a>
+            <a href="{{ route('landing-page') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('landing-page') ? 'font-bold' : '' }}">Home</a>
+            <a href="{{ route('about-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('about-us') ? 'font-bold' : '' }}">About Us</a>
+            <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Workshops</a>
+           <a href="{{ route('contact-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('contact-us') ? 'font-bold' : '' }}">Contact Us</a>
 
         </nav>
-
     </div>
 </div>
 
@@ -339,7 +427,6 @@
                             </div>
 
                             {{-- CHANGED: dynamic grade dropdown matching ReportForm exactly --}}
-                             {{-- CHANGED: dynamic grade dropdown matching ReportForm exactly --}}
                             <div wire:key="grade-wrapper-{{ $age }}-{{ $schoolPhase }}">
                                 <label for="grade" class="text-[11px] text-black">Grade <span
                                         class="text-red-500">*</span></label>
@@ -347,14 +434,14 @@
                                     class="w-full h-[50px] border-[3px] border-[#c7da30] rounded-[6px] p-3 text-[14px] text-black bg-white"
                                     required>
                                     <option value="">-- Select Grade --</option>
-                                   @if (!blank($age))
-            {{-- Dynamic Filtered List --}}
-            @foreach ($this->applicableGrades as $gradeOption)
-                <option value="{{ $gradeOption }}" wire:key="edit-grade-{{ $gradeOption }}">
-                    {{ $gradeOption }}
-                </option>
-            @endforeach
-        @else
+                                    @if (!blank($age))
+                                        {{-- Dynamic Filtered List --}}
+                                        @foreach ($this->applicableGrades as $gradeOption)
+                                            <option value="{{ $gradeOption }}" wire:key="edit-grade-{{ $gradeOption }}">
+                                                {{ $gradeOption }}
+                                            </option>
+                                        @endforeach
+                                    @else
                                         <option value="Creche">Creche</option>
                                         <option value="Grade R">Grade R</option>
                                         <option value="Grade 1">Grade 1</option>
@@ -433,7 +520,8 @@
         </div>
     </div>
 
-    <x-site-footer />
+    {{-- CHANGED: added class="page-footer" so the footer matches the Check Status page --}}
+    <x-site-footer class="page-footer" />
 
 
     <script>
@@ -656,47 +744,48 @@
             document.addEventListener('click', function(e) {
                 if (!input.contains(e.target) && !dropdown.contains(e.target)) clearSuggestions();
             });
-            dropdown.addEventListener('click', function(e) {
-                e.stopPropagation();
-            });
         })();
 
+        /* CHANGED: fitReportNav() removed. The nav now scales with container query units (cqw),
+           exactly like the Check Status page, so no JS scaling is needed. */
+
         function toggleMobileMenu() {
-    const menu = document.getElementById('mobile-menu');
-    const slide = document.getElementById('mobile-menu-slide');
+            const menu = document.getElementById('mobile-menu');
+            const slide = document.getElementById('mobile-menu-slide');
 
-    if (!menu || !slide) return;
+            if (!menu || !slide) return;
 
-    if (menu.classList.contains('hidden')) {
+            const isHidden = menu.classList.contains('hidden');
 
-        menu.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
+            if (isHidden) {
+                // Show background overlay and slide panel in sequence
+                menu.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
 
-        setTimeout(() => {
-            slide.classList.remove('translate-x-full');
-            slide.classList.add('translate-x-0');
-        }, 10);
+                // Small timeout to allow display:block to apply before triggering CSS transition
+                setTimeout(() => {
+                    slide.classList.remove('translate-x-full');
+                    slide.classList.add('translate-x-0');
+                }, 10);
+            } else {
+                // Slide panel away first, then hide the wrapper
+                slide.classList.remove('translate-x-0');
+                slide.classList.add('translate-x-full');
+                document.body.style.overflow = '';
 
-    } else {
+                setTimeout(() => {
+                    menu.classList.add('hidden');
+                }, 300); // Matches the 300ms duration-300 transition time
+            }
+        }
 
-        slide.classList.remove('translate-x-0');
-        slide.classList.add('translate-x-full');
+        document.addEventListener('DOMContentLoaded', function () {
+            const btn = document.getElementById('mobile-menu-button');
 
-        document.body.style.overflow = '';
-
-        setTimeout(() => {
-            menu.classList.add('hidden');
-        }, 300);
-    }
-}
-
-document.addEventListener('DOMContentLoaded', function () {
-    const btn = document.getElementById('mobile-menu-button');
-
-    if (btn) {
-        btn.addEventListener('click', toggleMobileMenu);
-    }
-});
+            if (btn) {
+                btn.addEventListener('click', toggleMobileMenu);
+            }
+        });
     </script>
 
 </div>
