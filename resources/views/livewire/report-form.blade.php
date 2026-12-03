@@ -18,6 +18,22 @@
             .report-header > div { padding-left: 1rem !important; padding-right: 1rem !important; }
             .report-header img { width: 120px !important; margin-left: 0 !important; }
         }
+
+        /* DESKTOP ONLY: logo + nav match the "choose report type" page */
+        @media (min-width: 1024px) {
+            .report-header-wrap { position: relative; height: 100px; min-height: 100px; padding: 0 !important; container-type: inline-size; }
+            .report-logo-link { position: absolute !important; left: 30px !important; top: 16px !important; z-index: 40; display: block !important; }
+            .report-logo { width: 260px !important; height: auto !important; object-fit: contain !important; object-position: left center !important; display: block !important; }
+            .report-nav { position: absolute; left: 0; top: 67px; width: 100%; height: 1.786cqw; font-family: Montserrat, sans-serif; font-size: 1.462cqw; line-height: 1.786cqw; font-weight: 400; z-index: 30; }
+            .report-nav a { position: absolute; top: 0; color: #000; text-decoration: none; white-space: nowrap; cursor: pointer; }
+            .report-nav a:hover { color: #c7da30; }
+            .report-nav .back { left: 56.003cqw; }
+            .report-nav .home { left: 62.328cqw; }
+            .report-nav .about { left: 68.521cqw; }
+            .report-nav .workshops { left: 76.852cqw; }
+            .report-nav .contact { left: 86.574cqw; }
+        }
+
         .page-footer { padding-top: 25px !important; padding-bottom: 22px !important; }
         @media (min-width: 1024px) {
             .page-footer p { position: relative !important; left: 50px !important; }
@@ -30,10 +46,10 @@
     <header
     class="report-header fixed top-0 left-0 w-full bg-white z-50 ">
 
-    <div class="flex justify-between items-center w-full px-6 lg:px-12 py-4">
+    <div class="flex justify-between items-center w-full px-6 lg:px-12 py-4 report-header-wrap">
 
         <!-- Logo -->
-        <div class="flex items-center ml-4 lg:ml-10">
+        <div class="flex items-center ml-4 lg:ml-10 report-logo-link">
     <img
         src="{{ asset('images/logo.png') }}"
         alt="Safe Space Logo"
@@ -45,14 +61,23 @@
             xl:w-[300px]
             h-auto
             object-contain
-            flex-shrink-0">
+            flex-shrink-0 report-logo">
 </div>
 
         <!-- Top Right Links -->
         <div class="flex items-center gap-4">
 
+            <nav class="hidden lg:block report-nav" aria-label="Primary">
+                <a href="javascript:void(0);" onclick="window.history.back();"
+                    class="back transition-colors hover:!text-[#c7da30]" style="color: black; text-decoration: none;">Back</a>
+                <a href="{{ route('landing-page') }}" class="home text-black transition-colors hover:!text-[#c7da30]">Home</a>
+                <a href="{{ route('about-us') }}" class="about text-black transition-colors hover:!text-[#c7da30]">About Us</a>
+                <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops" class="workshops text-black transition-colors hover:!text-[#c7da30]">Workshops</a>
+                <a href="{{ route('contact-us') }}" class="contact text-black transition-colors hover:!text-[#c7da30]">Contact Us</a>
+            </nav>
+
             <!-- Desktop Navigation -->
-            <div class="hidden md:flex items-center gap-6 lg:gap-8 xl:gap-10
+            <div class="hidden md:flex lg:hidden items-center gap-6 lg:gap-8 xl:gap-10
             font-[Montserrat]
             text-[18px]
             lg:text-[18px]
@@ -107,10 +132,10 @@
 </header>
 
     <div id="mobile-menu" class="fixed inset-0 z-[200] hidden">
-    <div class="fixed inset-0 bg-black bg-opacity-50" onclick="toggleMobileMenu()"></div>
+    <div class="fixed inset-0" onclick="toggleMobileMenu()"></div>
     
   <div id="mobile-menu-slide"
-    class="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-in-out">    
+    class="fixed top-0 right-0 z-10 h-full w-64 bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-in-out">    
         <div class="flex items-center justify-start px-4 pt-16 pb-4">
             <button type="button" onclick="toggleMobileMenu()" class="p-2 rounded-md text-[#c7da30] hover:bg-gray-100 focus:outline-none">
                 <svg class="h-8 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -123,10 +148,10 @@
               <a href="javascript:void(0);"
        onclick="window.history.back(); toggleMobileMenu();"class="block py-3 text-[#38b6ff]"> Back</a>
 
-            <a href="{{ route('landing-page') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Home</a>
-            <a href="{{ route('about-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">About Us</a>
+            <a href="{{ route('landing-page') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('landing-page') ? 'font-bold' : '' }}">Home</a>
+            <a href="{{ route('about-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('about-us') ? 'font-bold' : '' }}">About Us</a>
             <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Workshops</a>
-           <a href="{{ route('contact-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors">Contact Us</a>
+           <a href="{{ route('contact-us') }}" onclick="toggleMobileMenu()" class="block py-3 text-[#38b6ff] hover:text-[#c7da30] transition-colors {{ request()->routeIs('contact-us') ? 'font-bold' : '' }}">Contact Us</a>
 
         </nav>
     </div>
@@ -858,4 +883,3 @@ clearTimeout(timer);
     </div>
 </div>
 </div>
-

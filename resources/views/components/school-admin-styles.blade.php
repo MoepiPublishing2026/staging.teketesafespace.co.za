@@ -80,9 +80,10 @@ body.sa-app h1 {
 }
 
 body.sa-app h2 {
-    font-size: var(--sa-size-md) !important;
-    font-weight: var(--sa-weight-bold) !important;
-    color: var(--sa-accent) !important;
+    font-size:var(--sa-size-md) !important;
+    font-weight: var(--sa-weight-regular) !important;
+    font-family: 'Montserrat' !important;
+    color:#4a4a4a !important;
     line-height: 1.3 !important;
 }
 body.sa-app h3 {
@@ -97,7 +98,7 @@ body.sa-app .subtitle {
     font-size: 14px !important;
     font-weight: var(--sa-weight-regular) !important;
     color: var(--sa-text-muted) !important;
-    margin-bottom: 2rem !important;
+    margin-bottom: 0,5rem !important;
     text-align: left;
     Width: 484px;
     Height: 22.3px;

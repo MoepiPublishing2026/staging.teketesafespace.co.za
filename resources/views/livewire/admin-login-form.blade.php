@@ -1,13 +1,41 @@
 <div class="min-h-screen bg-white flex flex-col font-[Montserrat] relative w-full">
+    <style>
+        @media (min-width: 900px) {
+            .admin-header-wrap { position: relative; height: 100px; min-height: 100px; padding: 0 !important; container-type: inline-size; }
+            .admin-logo-link { position: absolute !important; left: 30px !important; top: 16px !important; z-index: 40; display: block !important; }
+            .admin-logo { width: 260px !important; height: auto !important; object-fit: contain !important; object-position: left center !important; display: block !important; }
+            .admin-nav { position: absolute; left: 0; top: 67px; width: 100%; height: 1.786cqw; font-family: Montserrat, sans-serif; font-size: 1.462cqw; line-height: 1.786cqw; font-weight: 400; z-index: 30; }
+            .admin-nav a { position: absolute; top: 0; color: #000; text-decoration: none; white-space: nowrap; cursor: pointer; }
+            .admin-nav a:hover { color: #c7da30; }
+            .admin-nav .back { left: 56.003cqw; }
+            .admin-nav .home { left: 62.328cqw; }
+            .admin-nav .about { left: 68.521cqw; }
+            .admin-nav .workshops { left: 76.852cqw; }
+            .admin-nav .contact { left: 86.574cqw; }
+        }
+        @media (max-width: 899px) {
+            .admin-header > div { padding-left: 1rem !important; padding-right: 1rem !important; }
+            .admin-header img { width: 120px !important; margin-left: 0 !important; }
+        }
+
+        /* Footer: match check status */
+        .page-footer { padding-top: 25px !important; padding-bottom: 22px !important; }
+        @media (min-width: 1024px) {
+            .page-footer p { position: relative !important; left: 50px !important; }
+        }
+        @media (min-width: 1440px) {
+            .page-footer img { position: relative !important; left: -15px !important; }
+        }
+    </style>
 
     <!-- Header -->
      <header
-    class="fixed top-0 left-0 w-full bg-white z-50 ">
+    class="admin-header fixed top-0 left-0 w-full bg-white z-50 ">
 
-    <div class="flex justify-between items-center w-full px-6 lg:px-8 py-2">
+    <div class="flex justify-between items-center w-full px-6 lg:px-12 py-4 admin-header-wrap">
 
         <!-- Logo -->
-        <div class="flex items-center">
+        <div class="flex items-center ml-4 lg:ml-10 admin-logo-link">
     <img
         src="{{ asset('images/logo.png') }}"
         alt="Safe Space Logo"
@@ -20,46 +48,41 @@
             2xl:w-[300px]
             h-auto
             object-contain
-            flex-shrink-0">
+            flex-shrink-0 admin-logo">
 </div>
 
         <!-- Top Right Links -->
         <div class="flex items-center gap-4">
 
             <!-- Desktop Navigation -->
-            <div class="hidden md:flex items-center gap-6 lg:gap-8 xl:gap-10
-            font-[Montserrat]
-            text-[18px]
-            lg:text-[18px]
-            xl:text-[20px]
-            ">
+            <nav class="hidden md:block admin-nav" aria-label="Primary">
 
              <a href="javascript:void(0);" onclick="window.history.back();"
-                        class="transition-colors hover:!text-[#c7da30]" style="color: black; text-decoration: none;">
+                        class="back transition-colors hover:!text-[#c7da30]" style="color: black; text-decoration: none;">
                         Back
                     </a>
 
                <a href="{{ route('landing-page') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="home text-black transition-colors hover:!text-[#c7da30]">
                     Home
                 </a>
 
                 <a href="{{ route('about-us') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="about text-black transition-colors hover:!text-[#c7da30]">
                     About Us
                 </a>
 
                 <a href="{{ rtrim(config('tekete.workshop_booking_url'), '/') }}/workshops"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="workshops text-black transition-colors hover:!text-[#c7da30]">
                     Workshops
                 </a>
 
                 <a href="{{ route('contact-us') }}"
-                    class="text-black transition-colors hover:!text-[#c7da30]">
+                    class="contact text-black transition-colors hover:!text-[#c7da30]">
                     Contact Us
                 </a>
 
-            </div>
+            </nav>
 
             <!-- Mobile Hamburger Menu -->
             <div class="md:hidden">
@@ -312,7 +335,7 @@
         </div>
     </div>
 
-            <x-site-footer />
+            <x-site-footer class="page-footer" />
             <script>
     function togglePasswordVisibility() {
         const passwordInput = document.getElementById('password');

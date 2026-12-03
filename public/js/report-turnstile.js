@@ -51,8 +51,9 @@ window.reportTurnstile = function (wire, root) {
                 if (this.disposed) return;
                 if (this.widget !== null) { this.reset(); return; }
                 this.size = root.clientWidth < 300 ? 'compact' : 'flexible';
+                const theme = root.dataset.theme === 'light' ? 'light' : 'auto';
                 this.widget = provider.render(challenge, {
-                    sitekey, action, size: this.size,
+                    sitekey, action, size: this.size, theme,
                     callback: async token => {
                         // A widget can callback more than once; allow only one Livewire verification at a time.
                         if (this.disposed || this.cancelled || this.inFlight) return;
