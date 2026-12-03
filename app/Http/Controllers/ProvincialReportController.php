@@ -2,30 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Barryvdh\DomPDF\Facade\Pdf; // ✅ Proper alias for PDF
 use App\Models\Report;
 use App\Models\Province;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Auth;
 
 class ProvincialReportController extends Controller
 {
-    public function exportPDF()
+    public function exportPDF(int $province)
     {
         $user = Auth::user();
 
-        //  Only provincial admins allowed
-        if (!$user || $user->role !== 'provincial') {
+        // Provincial administrators may export only their assigned province.
+        if (!$user || $user->role !== 'provincial' || (int) $user->province_id !== $province) {
             abort(403, 'Unauthorized');
         }
 
-        //  Get province name via the relationship
-        $province = Province::find($user->province_id);
-        $provinceName = $province ? $province->province_name : 'Unknown Province';
+        $provinceRecord = Province::find($province);
+        $provinceName = $provinceRecord ? $provinceRecord->province_name : 'Unknown Province';
 
         // Fetch reports for this province
         $reports = Report::with(['school', 'abuseType'])
-            ->where('province_id', $user->province_id)
+            ->where('province_id', $province)
             ->orderBy('created_at', 'desc')
             ->get();
 

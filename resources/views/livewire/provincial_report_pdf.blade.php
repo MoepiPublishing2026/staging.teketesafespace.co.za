@@ -80,7 +80,9 @@
 </head>
 <body>
     <header>
-        <img src="{{ public_path('images/favicon.png') }}" alt="Logo">
+        @if (extension_loaded('gd'))
+            <img src="{{ public_path('images/favicon.png') }}" alt="Logo">
+        @endif
         <div class="header-text">
             <h1>Provincial Report</h1>
             <p><strong>Province:</strong> {{ $provinceName }}</p>
