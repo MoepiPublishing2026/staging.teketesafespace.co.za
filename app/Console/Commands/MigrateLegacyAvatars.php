@@ -37,7 +37,7 @@ class MigrateLegacyAvatars extends Command
             }
         }
         $originals = [];
-        $tally = ['migrated' => 0, 'already_private' => 0, 'missing' => 0, 'blocked' => 0];
+        $tally = ['migrated' => 0, 'already_private' => 0, 'missing' => 0, 'ambiguous' => 0, 'blocked' => 0];
 
         User::whereNotNull('profile_picture')->where('profile_picture', '!=', '')
             ->chunkById(100, function ($users) use ($store, $dry, $backup, $backups, &$originals, &$tally) {
@@ -55,6 +55,15 @@ class MigrateLegacyAvatars extends Command
                     if (! $sources) {
                         $this->warn("user {$user->id}: file not found on disk ({$current})");
                         $tally['missing']++;
+
+                        continue;
+                    }
+
+                    $digests = $backups->distinctDigests($sources);
+                    if ($digests === null || count($digests) !== 1) {
+                        $this->error("user {$user->id}: AMBIGUOUS {$current} - public copies contain different originals");
+                        $tally['ambiguous']++;
+                        $tally['blocked']++;
 
                         continue;
                     }
